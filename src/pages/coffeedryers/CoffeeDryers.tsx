@@ -81,19 +81,19 @@ const coffeeDryer: Product = {
   highlights: [
     {
       title: 'Cool, even heat',
-      desc: 'an indirect heat exchanger holds the chamber below 40°C for the whole batch'
+      desc: 'An indirect heat exchanger holds the chamber below 40°C for the whole batch'
     },
     {
       title: 'No mould',
-      desc: 'even drying removes the damp spots that spoil a batch.'
+      desc: 'Even drying removes the damp spots that spoil a batch.'
     },
     {
       title: 'Runs itself',
-      desc: 'automatic firing keeps the batch on schedule with little supervision.'
+      desc: 'Automatic firing keeps the batch on schedule with little supervision.'
     },
     {
       title: 'Fuel choice',
-      desc: 'diesel or biomass, whichever you have on site.'
+      desc: 'Diesel or biomass, whichever you have on site.'
     }
   ],
 
@@ -166,7 +166,6 @@ export default function CofeeDryers ({
 }: {
   product?: Product
 }) {
-
   return (
     <>
       <KardiBackground>

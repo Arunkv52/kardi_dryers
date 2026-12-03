@@ -61,7 +61,7 @@ const basic25: Product = {
   highlights: [
     {
       title: 'Bigger Batches',
-      desc: 'more grain per cycle'
+      desc: 'More  grain per cycle'
     },
     {
       title: 'Fast Drying',
@@ -74,7 +74,7 @@ const basic25: Product = {
     },
     {
       title: 'Automatic Burner',
-      desc: ' single-stage, steady heat.'
+      desc: ' Single-stage, steady heat.'
     }
   ],
 
@@ -201,7 +201,7 @@ export default function ProductPage ({
               />
               <StatBlock
                 value={`${speedMultiple.toFixed(1)}×`}
-                label=' faster than sun drying'
+                label=' Faster than sun drying'
               />
             </div>
           </motion.section>

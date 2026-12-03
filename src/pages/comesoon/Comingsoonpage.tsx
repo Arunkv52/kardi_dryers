@@ -92,9 +92,9 @@ export default function ComingSoonPage () {
           <section className='border-b border-black/[0.08 bg-white'>
             <div className='mx-auto grid max-w-5xl grid-cols-1 divide-y divide-black/8 sm:grid-cols-3 sm:divide-x sm:divide-y-0'>
               {[
-                { big: 'Every crop', small: 'built to dry it' },
-                { big: 'Any scale', small: 'farm to mill' },
-                { big: 'Any fuel', small: 'diesel, electric or hybrid' }
+                { big: 'Every crop', small: 'Built to dry it' },
+                { big: 'Any scale', small: 'Farm to mill' },
+                { big: 'Any fuel', small: 'Diesel, electric or hybrid' }
               ].map(s => (
                 <div key={s.small} className='px-8 py-10 text-center'>
                   <p className='text-2xl md:text-3xl' style={displayFont}>

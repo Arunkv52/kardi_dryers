@@ -61,7 +61,7 @@ const basic35: Product = {
   highlights: [
     {
       title: 'Highest capacity',
-      desc: 'built for high-volume drying'
+      desc: 'Built for high-volume drying'
     },
     {
       title: 'Fast Drying',
@@ -74,7 +74,7 @@ const basic35: Product = {
     },
     {
       title: 'Automatic Burner',
-      desc: ' single-stage, steady heat.'
+      desc: ' Single-stage, steady heat.'
     }
   ],
 
@@ -200,7 +200,7 @@ export default function ProductPage ({
               />
               <StatBlock
                 value={`${speedMultiple.toFixed(1)}×`}
-                label=' faster than sun drying'
+                label=' Faster than sun drying'
               />
             </div>
           </motion.section>

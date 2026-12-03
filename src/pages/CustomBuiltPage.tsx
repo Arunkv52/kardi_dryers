@@ -54,7 +54,7 @@ export default function CustomBuiltPage () {
             <div className='mx-auto mt-14 max-w-5xl border-y border-black/8 px-6 md:px-10 '>
               <div className='grid grid-cols-1 divide-y divide-black/8 sm:grid-cols-3 sm:divide-x sm:divide-y-0'>
                 {[
-                  { big: '3 inputs', small: 'crop, scale, fuel' },
+                  { big: '3 inputs', small: 'Crop, scale, fuel' },
                   { big: '100%', small: ' Written spec sheet for your project' },
                   { big: 'Nationwide', small: ' Install and service across India' }
                 ].map(s => (

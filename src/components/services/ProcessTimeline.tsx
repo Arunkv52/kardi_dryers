@@ -3,27 +3,27 @@ import { motion } from 'framer-motion'
 const steps = [
   {
     title: 'Enquiry and Site Visit',
-    desc: 'tell us your crop and location. An engineer usually visits before design begins.'
+    desc: 'Tell us your crop and location. An engineer usually visits before design begins.'
   },
   {
     title: 'Design and Proposal',
-    desc: 'we size the dryer to your crop, volume and fuel, and put capacity, drying time and cost in writing.'
+    desc: 'We size the dryer to your crop, volume and fuel, and put capacity, drying time and cost in writing.'
   },
   {
     title: 'Manufacturing',
-    desc: ' built in Chennai or Kerala to the agreed specification.'
+    desc: ' Built in Chennai or Kerala to the agreed specification.'
   },
   {
     title: 'Installation',
-    desc: 'our team assembles it on site and runs a supervised first batch before handover.'
+    desc: 'Our team assembles it on site and runs a supervised first batch before handover.'
   },
   {
     title: 'Training',
-    desc: ' your operators learn on the real machine, with your crop, before we leave.'
+    desc: 'Your operators learn on the real machine, with your crop, before we leave.'
   },
   {
     title: 'Support',
-    desc: ' spares, scheduled maintenance and AMC for the years ahead.'
+    desc: 'Spares, scheduled maintenance and AMC for the years ahead.'
   }
 ]
 

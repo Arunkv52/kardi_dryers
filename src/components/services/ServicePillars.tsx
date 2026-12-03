@@ -1,27 +1,27 @@
 const pillars = [
   {
     title: 'Site Assessment',
-    desc: ' we visit first, checking crop, volume, climate and existing facilities, then recommend a system'
+    desc: ' We visit first, checking crop, volume, climate and existing facilities, then recommend a system'
   },
   {
     title: 'Custom Design',
-    desc: ' capacity, airflow and heat source built around your crop, from 50 kg/hr trial units to 170 t/day industrial lines.'
+    desc: ' Capacity, airflow and heat source built around your crop, from 50 kg/hr trial units to 170 t/day industrial lines.'
   },
   {
     title: 'Our Own Factories',
-    desc: 'every dryer is built in Chennai or Kerala by the team that designed it.'
+    desc: 'Every dryer is built in Chennai or Kerala by the team that designed it.'
   },
   {
     title: 'Installation',
-    desc: ' on-site assembly, calibration and a supervised first run on your crop.'
+    desc: ' On-site assembly, calibration and a supervised first run on your crop.'
   },
   {
     title: 'Support and AMC',
-    desc: 'scheduled maintenance, spares and upgrades to keep dryers running for decades.'
+    desc: 'Scheduled maintenance, spares and upgrades to keep dryers running for decades.'
   },
   {
     title: 'Training and Community Drying Centres',
-    desc: ' shared centres, such as the Kardi Cardamom Curing House in Kerala, give small farmers access to drying capacity they could not afford alone.'
+    desc: ' Shared centres, such as the Kardi Cardamom Curing House in Kerala, give small farmers access to drying capacity they could not afford alone.'
   }
 ]
 

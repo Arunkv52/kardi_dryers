@@ -7,23 +7,22 @@ import Brochure from '../../assets/brochure/Kardi Dryers - A4_final.pdf'
 const companyStats = [
   {
     value: '4,000+',
-    title: 'installed worldwide',
+    title: 'Installed Worldwide',
     icon: Factory
   },
   {
     value: '35+',
-    title: 'crops dried',
+    title: 'Crops Dried',
     icon: Wheat
   },
   {
     value: '8+',
-    title: ' Indian states & International Presence',
-
+    title: ' Indian States & International Presence',
     icon: Globe
   },
   {
     value: '25+',
-    title: ' years of experience (since 2001)',
+    title: ' Years of Experience (Since 2001)',
     icon: CalendarDays
   }
 ]
@@ -40,17 +39,17 @@ const About = () => {
         <div className='md:flex justify-between items-center gap-0'>
           <div className='mb-10 max-w-2xl md:mb-14'>
             <p className='mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-[#e95435]'>
-              Kardi Dryers: Agro Crop Dryers Since 2001
+              Agro Crop Dryers Since 2001
             </p>
             <h2
               id='about-stats-title'
-              className='text-3xl font-semibold leading-tight tracking-tight  sm:text-4xl md:text-4xl'
+              className=' font-semibold leading-tight tracking-tight text-4xl md:text-3xl'
             >
               Kardi Dryers builds custom crop dryers for farmers, plantations
               and processors in India and abroad. Our engineering protects
               harvest quality and cuts drying losses.
             </h2>
-            <p>Find the right dryer for your crop, climate and capacity.</p>
+            <p className='py-4'>Find the right dryer for your crop, climate and capacity.</p>
           </div>
           <div>
             <Link

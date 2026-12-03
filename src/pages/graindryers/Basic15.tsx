@@ -60,7 +60,7 @@ const basic15: Product = {
   highlights: [
     {
       title: 'Compact',
-      desc: ' easy to move between farms and simple to run'
+      desc: ' Easy to move between farms and simple to run'
     },
     {
       title: 'Fast Drying',
@@ -73,7 +73,7 @@ const basic15: Product = {
 
     {
       title: 'Automatic Burner',
-      desc: ' single-stage, steady heat.'
+      desc: ' Single-stage, steady heat.'
     }
   ],
 
@@ -186,7 +186,7 @@ export default function ProductPage ({
                 value={`${product.dryingTimeHrs} * hrs`}
                 label='Drying Time depends on ambion temperature'
               />
-              <StatBlock value='6.0 x' label='faster than sun drying' />
+              <StatBlock value='6.0 x' label='Faster than sun drying' />
             </div>
           </motion.section>
 
