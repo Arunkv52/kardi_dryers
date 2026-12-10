@@ -211,11 +211,13 @@ const Footer = () => {
       </footer>
       <div className=''>
         <a href='https://wa.me/919791664050'>
-          <div className='floating-icon bg-green-500 max-w-fit md:text-3xl text-4xl p-2 rounded-sm fixed bottom-10 right-3'>
+          <div className='floating-icon bg-green-500 max-w-fit md:text-3xl text-4xl p-2 rounded-sm fixed bottom-10 left-5'>
             <FaWhatsapp />
           </div>
         </a>
       </div>
+
+
     </>
   )
 }
