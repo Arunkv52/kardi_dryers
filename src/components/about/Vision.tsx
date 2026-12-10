@@ -16,12 +16,12 @@ const Vision = () => {
               <h4 className='text-5xl py-5 text-[#52813b] '>
                 Two decades of drying innovation
               </h4>
-              <p className='py-5 text-base leading-6 font-inter'>
+              <p className='py-5 text-base leading-6 font-inter text-justify'>
                 From pioneering cardamom dryers to large grain and sago systems,
                 we engineer dryers that improve quality, save energy and reduce
                 post-harvest loss.
               </p>
-              <p>
+              <p className='text-justify'>
                 4,000+ installations, from 50 kg/batch units to 170 T/batch
                 system, in India, Sri Lanka, Africa, the Middle East and beyond.
               </p>

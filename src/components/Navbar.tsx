@@ -58,13 +58,13 @@ const menuItems: MenuItem[] = [
       {
         name: 'Spices',
 
-        children: [{ name: 'Hot Air Dryers', link: '/spices' }]
+        children: [{ name: 'Cardamom Dryers', link: '/spices' }]
       },
 
       {
         name: 'Coffee',
 
-        children: [{ name: 'Hot Air Dryers', link: '/cofeedryers' }]
+        children: [{ name: 'Coffee Dryers', link: '/cofeedryers' }]
       },
 
       {
@@ -75,7 +75,7 @@ const menuItems: MenuItem[] = [
 
           {
             name: 'Starch and Flash Dryers (Custom-Built Dryers)',
-            link: '/custombuilt'
+            link: '/sagoflash'
           }
         ]
       },
@@ -83,7 +83,7 @@ const menuItems: MenuItem[] = [
       {
         name: 'Vegetables, Herbs and Leaves',
 
-        link: '/comesoon'
+        link: '/traydryers'
       },
 
       {
@@ -93,13 +93,7 @@ const menuItems: MenuItem[] = [
       },
 
       {
-        name: 'Chilli',
-
-        children: [{ name: 'Custom-Built Dryers', link: '/custombuilt' }]
-      },
-
-      {
-        name: 'Groundnut',
+        name: 'Chilli / Groundnut',
 
         children: [{ name: 'Custom-Built Dryers', link: '/custombuilt' }]
       }

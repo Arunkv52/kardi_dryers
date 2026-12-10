@@ -4,6 +4,7 @@ import Navbar from '../../components/Navbar'
 import Footer from '../../components/Footer'
 import KardiBackground from '../../components/KardiBackground'
 import ProdImage from '../../assets/products/spices-products.png'
+import SpicesImg from '../../assets/products/cardomom-dryer.jpg'
 
 const crops = [
   'Cardamom',
@@ -34,11 +35,6 @@ const highlights = [
     title: 'Fuel options',
     description:
       'Select from biomass, firewood, fuel oils, or gas, according to your requirements.'
-  },
-  {
-    title: 'Special rotary dryer',
-    description:
-      'A special rotary dryer is offered for coffee, ginger, and turmeric.'
   }
 ]
 
@@ -48,7 +44,7 @@ const specifications = [
   { label: 'Fuel options', value: fuelOptions.join(', ') },
   {
     label: 'Special dryer',
-    value: 'Rotary dryer for coffee, ginger, and turmeric'
+    value: 'Coffee, ginger, and turmeric'
   },
   {
     label: 'Operating requirement',
@@ -69,6 +65,9 @@ const fadeUp = {
 export default function ProductPage () {
   return (
     <KardiBackground>
+      <div className=''>
+          <img src={SpicesImg} alt="" className='w-full h-112.5 object-cover' />
+        </div>
       <Navbar />
 
       <main className='pt-20 text-white'>

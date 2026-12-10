@@ -43,7 +43,7 @@ const About = () => {
             </p>
             <h2
               id='about-stats-title'
-              className=' font-semibold leading-tight tracking-tight text-4xl md:text-3xl'
+              className=' font-semibold leading-tight tracking-tight text-4xl md:text-3xl capitalize'
             >
               Kardi Dryers builds custom crop dryers for farmers, plantations
               and processors in India and abroad. Our engineering protects

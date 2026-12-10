@@ -16,6 +16,8 @@ import CofeeDryers from '../pages/coffeedryers/CoffeeDryers'
 import BlogComingSoon from '../pages/comesoon/BlogComingSoon'
 import GrainDryers from '../pages/GrainDryers'
 import Spices from '../pages/spicesdryers/Spices'
+import FlashDryerPage from '../pages/sagodryers/FlashDryerPage'
+import TrayDryerPage from '../pages/traydryers/TrayDryerPage'
 
 const route = () => {
   return (
@@ -34,11 +36,13 @@ const route = () => {
           <Route path='/basic35' element={<Basic35 />} />
           <Route path='/custombuilt' element={<CustomBuiltPage />} />
           <Route path='/sagopearl' element={<SagoPearl />} />
+          <Route path='/sagoflash' element={<FlashDryerPage />} />
           <Route path='/comesoon' element={<ComingSoonPage/>}/>
           <Route path='/cofeedryers' element={<CofeeDryers />}/>
           <Route path='/blogsoon' element={<BlogComingSoon/>}/>
           <Route path='/mobilepaddydryers' element={<GrainDryers/>}/>
           <Route path='/spices' element={<Spices />}/>
+          <Route path='/traydryers' element={<TrayDryerPage />}/>
         </Routes>
       </BrowserRouter>
     </>

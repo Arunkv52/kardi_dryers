@@ -9,6 +9,7 @@ import driedCherry from '../../assets/products/coffee/crop-dried-cherry.png'
 import greenPepper from '../../assets/products/coffee/crop-green-pepper.jpg'
 import blackPepper from '../../assets/products/coffee/crop-black-pepper.jpg'
 import KardiBackground from '../../components/KardiBackground'
+import CoffeImg from '../../assets/products/coffee-dryers.jpg'
 
 type Product = {
   slug: string
@@ -169,9 +170,18 @@ export default function CofeeDryers ({
   return (
     <>
       <KardiBackground>
+         <div className=''>
+            <img
+              src={CoffeImg}
+              alt=''
+              className='w-full h-112.5 object-cover'
+            />
+          </div>
         <Navbar />
 
-        <main className='  pt-20'>
+        <main className=''>
+         
+
           {/* Benefits */}
           {product.benefits && (
             <section className='px-6 py-15 lg:px-12'>

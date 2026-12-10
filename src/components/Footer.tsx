@@ -6,6 +6,7 @@ import { BsInstagram } from 'react-icons/bs'
 import { FaXTwitter } from 'react-icons/fa6'
 import { AiFillYoutube } from 'react-icons/ai'
 import Brochure from '../assets/brochure/Kardi Dryers - A4_final.pdf'
+import { FaWhatsapp } from 'react-icons/fa'
 
 const Footer = () => {
   const FooterItem = [
@@ -23,18 +24,16 @@ const Footer = () => {
   ]
 
   const ProductItem = [
-    { name: 'Cardamom Dryers', link: '/spices' },
-    { name: 'Coffee Dryers', link: '/cofeedryers' },
-    { name: 'Paddy Dryers', link: '/basic15' },
-
     {
       name: 'Mobile Paddy Dryers',
       link: '/mobilepaddydryers'
     },
+    { name: 'Cardamom Dryers', link: '/spices' },
+    { name: 'Coffee Dryers', link: '/cofeedryers' },
     { name: 'Sago and Starch Dryers', link: '/sagopearl' },
-    { name: ' Chilli and Spice Dryers ', link: '/spices' },
-    { name: 'Tray Dryers', link: '/comesoon' },
-    { name: 'Custom Drying Systems', link: '/custombuilt' }
+    { name: 'Vegetables, Herbs and Leaves ', link: '/comesoon' },
+    { name: 'Dehydrators ', link: '/custombuilt' },
+    { name: 'Chilli / Groundnut Dryers', link: '/custombuilt' }
   ]
 
   return (
@@ -148,8 +147,8 @@ const Footer = () => {
             <ul className='text-white text-base'>
               <li className='mb-2 text-sm text-white/80'>Admin Office</li>
               <li className='mb-2 text-sm cursor-pointer  hover:text-[#ff5938] transition-all duration-300'>
-                SP79, 1st Main Road, Ambattur Industrial Estate, Ambattur,
-                Chennai – 600058
+                SP79, 1<sup>st</sup> Floor, 1<sup>st</sup> Main Road, Ambattur
+                Industrial Estate, Ambattur, Chennai – 600058
               </li>
             </ul>
             <ul className='text-white text-base'>
@@ -166,11 +165,14 @@ const Footer = () => {
                 Phone : +91 97916 64050
               </li>
               <li className='mb-2 text-sm cursor-pointer  hover:text-[#ff5938] transition-all duration-300'>
+                Phone : +91 94449 25940
+              </li>
+              <li className='mb-2 text-sm cursor-pointer  hover:text-[#ff5938] transition-all duration-300'>
                 Phone : +91 90940 13375
               </li>
               <li className='mb-2 text-sm cursor-pointer  hover:text-[#ff5938] transition-all duration-300'>
-                Email: vijayakumar@kardidryers.com, sales@kardidryers.com &
-                info@kardidryers.com
+                Email: sales@kardidryers.com & info@kardidryers.com,
+                vijayakumar@kardidryers.com
               </li>
             </ul>
           </div>
@@ -207,6 +209,13 @@ const Footer = () => {
           </div>
         </div>
       </footer>
+      <div className=''>
+        <a href='https://wa.me/919791664050'>
+          <div className='floating-icon bg-green-500 max-w-fit md:text-3xl text-4xl p-2 rounded-sm fixed bottom-10 right-3'>
+            <FaWhatsapp />
+          </div>
+        </a>
+      </div>
     </>
   )
 }

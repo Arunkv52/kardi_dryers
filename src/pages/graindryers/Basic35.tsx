@@ -46,7 +46,7 @@ const basic35: Product = {
 
   crops: ['Paddy', 'Maize'],
 
-  capacityRange: ' 3 to 3.5 t',
+  capacityRange: ' 3 to 3.5 Ton',
 
   dryingTimeHrs: 3,
 
@@ -89,11 +89,11 @@ const basic35: Product = {
 
     {
       label: 'Average Daily Output (Paddy)',
-      value: '18* t/day'
+      value: '18* Ton/Day'
     },
     {
       label: 'Average Daily Output (Maize)',
-      value: '21* t/day'
+      value: '21* Ton/Day'
     },
     { label: 'Electric Motors', value: '5' },
     { label: 'Fan Type', value: 'Centrifugal' },
@@ -101,7 +101,9 @@ const basic35: Product = {
     {
       label: 'Burner Diesel Automatic Single Stage',
       value: 'Yes'
-    }
+    },
+    { label: 'Loading', value: '30 Mins' },
+    { label: 'Unloading', value: '20 Mins' }
   ]
 }
 
@@ -196,7 +198,7 @@ export default function ProductPage ({
               <StatBlock value={product.capacityRange} label='Capacity' />
               <StatBlock
                 value={`${product.dryingTimeHrs} * hrs`}
-                label='Drying Time depends on ambion temperature'
+                label='Drying Time depends on ambient temperature'
               />
               <StatBlock
                 value={`${speedMultiple.toFixed(1)}×`}

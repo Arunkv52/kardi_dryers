@@ -25,102 +25,60 @@ const Leadership = () => {
   ]
 
   return (
-    <div className='md:py-20 py-10 '>
-      <div className='mx-auto px-10'>
-        {/* Section header — matches the timeline's masthead language */}
-        <div className='py-10 mb-4'>
-          <h4 className='text-4xl font-semibold'>Leadership · Meet the team</h4>
-          <div
-            style={{ backgroundColor: '#A6824F' }}
-            className='w-12 h-px mt-6'
-          />
+    <section className='py-10 md:py-20'>
+      <div className='mx-auto max-w-7xl px-5 md:px-10'>
+        {/* Section header */}
+        <div className='py-6 md:py-10 mb-4 md:text-center text-left'>
+          <h4 className='text-3xl sm:text-4xl font-semibold'>
+            Leadership · Meet the team
+          </h4>
+         
         </div>
 
-        <div className='grid md:grid-cols-2 lg:grid-cols-3 gap-8'>
+        {/* Cards */}
+        <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 md:gap-8 lg:gap-12'>
           {Foundercard.map((item, index) => (
             <div
               key={index}
-              tabIndex={0}
-              className='group relative h-87.5 overflow-hidden cursor-pointer w-full outline-none'
+              className='flex flex-col items-center text-center'
             >
-              {/* Photo */}
-              <img
-                src={item.Image}
-                alt={item.OwnerName}
-                className='absolute inset-0 w-full h-full object-cover transition-all duration-700 group-hover:scale-105 group-focus:scale-105'
+              {/* Circular photo */}
+              <div
+                style={{ borderColor: '#A6824F' }}
+                className='w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 shrink-0 rounded-full overflow-hidden border-2 p-1'
+              >
+                <img
+                  src={item.Image}
+                  alt={item.OwnerName}
+                  className='w-full h-full rounded-full object-cover object-top'
+                />
+              </div>
+
+              {/* Name + role */}
+              <h3
+                style={{ fontFamily: 'var(--font-serif, Georgia, serif)' }}
+                className='mt-5 text-xl sm:text-2xl font-normal'
+              >
+                {item.OwnerName}
+              </h3>
+              <p className='mt-1 text-white/80 text-[11px] uppercase tracking-[0.12em] max-w-xs'>
+                {item.Role}
+              </p>
+
+              <div
+                style={{ backgroundColor: '#A6824F' }}
+                className='w-8 h-px my-4'
               />
 
-              {/* Dimming veil on hover */}
-              <div className='absolute inset-0 bg-black/70 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus:opacity-100' />
-
-              {/* Resting state: name + role */}
-              <div
-                style={{
-                  background:
-                    'linear-gradient(to top, rgba(20,20,18,0.92), transparent)'
-                }}
-                className='absolute bottom-0 left-0 w-full p-6 pt-16 transition-opacity duration-500 group-hover:opacity-0 group-focus:opacity-0'
-              >
-                <h3
-                  style={{
-                    fontFamily: 'var(--font-serif, Georgia, serif)',
-                    color: '#F0EEE8'
-                  }}
-                  className='text-2xl font-normal mb-1'
-                >
-                  {item.OwnerName}
-                </h3>
-                <p className='text-[#53823c] text-[11px] uppercase tracking-[0.12em]'>
-                  {item.Role}
-                </p>
-              </div>
-
-              {/* Hover state: bio panel */}
-              <div className='leadership-bio-scroll absolute inset-0 p-6 overflow-y-auto opacity-0 translate-y-4 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0 group-focus:opacity-100 group-focus:translate-y-0'>
-                <h3
-                  style={{
-                    fontFamily: 'var(--font-serif, Georgia, serif)',
-                    color: '#F0EEE8'
-                  }}
-                  className='text-xl font-normal mb-1'
-                >
-                  {item.OwnerName}
-                </h3>
-                <p className='text-[#53823c] text-[11px] uppercase tracking-[0.12em] mb-3'>
-                  {item.Role}
-                </p>
-                <div
-                  style={{ backgroundColor: '#A6824F' }}
-                  className='w-8 h-px mb-3'
-                />
-                <p className='text-sm leading-relaxed text-[#F0EEE8]/90'>
-                  {item.desc}
-                </p>
-              </div>
+              {/* Description */}
+              <p className='text-sm leading-relaxed text-white max-w-md'>
+                {item.desc}
+              </p>
             </div>
           ))}
         </div>
       </div>
-
-      {/* Slim custom scrollbar for the bio panel — kept understated, bronze
-          thumb on transparent track, consistent with the rest of the palette. */}
-      <style>{`
-        .leadership-bio-scroll::-webkit-scrollbar {
-          width: 3px;
-        }
-        .leadership-bio-scroll::-webkit-scrollbar-track {
-          background: transparent;
-        }
-        .leadership-bio-scroll::-webkit-scrollbar-thumb {
-          background-color: rgba(201, 168, 106, 0.5);
-          border-radius: 2px;
-        }
-        .leadership-bio-scroll {
-          scrollbar-width: thin;
-          scrollbar-color: rgba(201, 168, 106, 0.5) transparent;
-        }
-      `}</style>
-    </div>
+    </section>
   )
 }
 

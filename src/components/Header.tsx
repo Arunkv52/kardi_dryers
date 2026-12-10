@@ -15,7 +15,7 @@ interface HeaderProps {
 
 const heroTexts = [
   {
-    line1: "Dryers that grow ",
+    line1: "Dryers to grow ",
     line2: 'with your harvest.'
    
   },
@@ -83,7 +83,7 @@ const Header = ({ scrollContainer }: HeaderProps) => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -60 }}
               transition={{ duration: 0.8 }}
-              className='text-white text-5xl md:text-7xl font-light leading-[1.05] max-w-6xl'
+              className='text-white bg-black/50 text-5xl md:text-6xl font-semibold leading-[1.05] max-w-fit'
             >
               {heroTexts[currentText].line1}
               <br />

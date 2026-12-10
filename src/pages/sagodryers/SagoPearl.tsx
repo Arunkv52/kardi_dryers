@@ -3,6 +3,7 @@ import Navbar from '../../components/Navbar'
 import Footer from '../../components/Footer'
 import ProdImage from '../../assets/products/sago-dryer.png'
 import KardiBackground from '../../components/KardiBackground'
+import SagoImg from '../../assets/products/sago-banner-img.png'
 
 type Product = {
   slug: string
@@ -77,7 +78,10 @@ const basic15: Product = {
 
   specifications: [
     { label: 'Type', value: ' Continuous conveyor' },
-    { label: 'Rated Capacity', value: '500 to 2,000 kg/hr or 6 to 28 bags/hr (±10%) ' },
+    {
+      label: 'Rated Capacity',
+      value: '500 to 2,000 kg/hr or 6 to 28 bags/hr (±10%) '
+    },
     { label: 'Input Moisture (Wet)', value: 'up to 40%' },
     { label: 'Output Moisture (Dry)', value: '11%' },
     {
@@ -111,7 +115,11 @@ export default function SagoPearl ({
   return (
     <>
       <KardiBackground>
+        <div className=''>
+          <img src={SagoImg} alt='' className='w-full h-112.5 object-cover' />
+        </div>
         <Navbar />
+
         <main className='  pt-20'>
           {/* Breadcrumb */}
           <div className='mx-auto max-w-6xl px-6 pt-10 md:px-0'>
@@ -136,7 +144,7 @@ export default function SagoPearl ({
                   />
                 </div>
                 <p className='mt-3 text-xs tracking-widest'>
-                   KDF-SG sago conveyor dryer at Kardi Dryers
+                  KDF-SG sago conveyor dryer at Kardi Dryers
                 </p>
               </motion.div>
 
@@ -173,37 +181,6 @@ export default function SagoPearl ({
                   </a>
                 </div>
               </motion.div>
-            </div>
-          </section>
-
-        
-          {/* Highlights */}
-          <section className='px-6 py-24 lg:px-12'>
-            <div className='mx-auto max-w-6xl'>
-              <div className='grid gap-10 md:grid-cols-3 md:gap-12'>
-                {product.highlights.map((h, i) => (
-                  <motion.div
-                    key={h.title}
-                    {...fadeUp}
-                    transition={
-                      { ...fadeUp.transition, delay: i * 0.08 } as any
-                    }
-                    className='border-t border-[#A6824F] pt-6'
-                  >
-                    <h3
-                      className='text-xl'
-                      style={{
-                        fontFamily: 'var(--font-serif, Georgia, serif)'
-                      }}
-                    >
-                      {h.title}
-                    </h3>
-                    <p className='mt-3 text-[15px] leading-[1.8]'>
-                      {h.desc}
-                    </p>
-                  </motion.div>
-                ))}
-              </div>
             </div>
           </section>
 
@@ -271,9 +248,7 @@ function SpecRow ({
 }) {
   return (
     <div className='grid gap-4 border-b border-[#D8D2C2] py-7 sm:grid-cols-[160px_1fr] sm:items-center'>
-      <span className='text-sm uppercase tracking-widest'>
-        {label}
-      </span>
+      <span className='text-sm uppercase tracking-widest'>{label}</span>
       <div>{children}</div>
     </div>
   )

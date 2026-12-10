@@ -9,7 +9,7 @@ const pillars = [
   },
   {
     title: 'Our Own Factories',
-    desc: 'Every dryer is built in Chennai or Kerala by the team that designed it.'
+    desc: 'Every dryer is built in Chennai by the team that designed it.'
   },
   {
     title: 'Installation',
@@ -21,7 +21,7 @@ const pillars = [
   },
   {
     title: 'Training and Community Drying Centres',
-    desc: ' Shared centres, such as the Kardi Cardamom Curing House in Kerala, give small farmers access to drying capacity they could not afford alone.'
+    desc: 'Give small farmers access to drying capacity they could not afford alone.'
   }
 ]
 

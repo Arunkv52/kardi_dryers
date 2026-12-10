@@ -2,28 +2,28 @@ import { motion } from 'framer-motion'
 
 const steps = [
   {
-    title: 'Enquiry and Site Visit',
-    desc: 'Tell us your crop and location. An engineer usually visits before design begins.'
+    title: 'Enquiry and Site Assessment',
+    desc: 'Share your crop, volume and location with us. Our engineers will typically visit your site to understand your process and operating conditions before any design work begins.'
   },
   {
     title: 'Design and Proposal',
-    desc: 'We size the dryer to your crop, volume and fuel, and put capacity, drying time and cost in writing.'
+    desc: 'We engineer the dryer around your crop, throughput and available fuel, then provide a detailed written proposal covering capacity, drying time and investment.'
   },
   {
     title: 'Manufacturing',
-    desc: ' Built in Chennai or Kerala to the agreed specification.'
+    desc: 'Your dryer is fabricated at our Chennai facility to the agreed specification, with quality checks at each stage of production.'
   },
   {
-    title: 'Installation',
-    desc: 'Our team assembles it on site and runs a supervised first batch before handover.'
+    title: 'Installation and Commissioning',
+    desc: 'Our technicians install the dryer at your site and commission it with a supervised trial batch before formal handover.'
   },
   {
-    title: 'Training',
-    desc: 'Your operators learn on the real machine, with your crop, before we leave.'
+    title: 'Operator Training',
+    desc: 'Your team is trained on the installed machine using your own crop, so they are confident in operation, safety and routine upkeep from day one.'
   },
   {
-    title: 'Support',
-    desc: 'Spares, scheduled maintenance and AMC for the years ahead.'
+    title: 'After-Sales Support',
+    desc: 'We provide genuine spares, scheduled maintenance visits and Annual Maintenance Contracts (AMC) to keep your dryer performing reliably for years.'
   }
 ]
 

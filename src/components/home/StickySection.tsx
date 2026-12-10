@@ -35,7 +35,7 @@ const stickcards = [
     link: '/cofeedryers',
     tint: '#ffffff',
     crops: ['Coffee beans', 'Plantations', 'Processing units'],
-    description: 'Controlled airflow and temperature dry cherry and parchment to the right moisture, with flavour intact. For estates of any size.'
+    description: 'Controlled airflow and temperature, dry cherry and parchment to the right moisture, with flavour intact. For estates of any size.'
   },
   {
     image: Image4,

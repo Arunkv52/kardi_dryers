@@ -16,7 +16,7 @@ type Product = {
   type: string
   crops: string[]
   capacityRange: string
-  dryingTimeHrs: number
+  dryingTimeHrs: string
   sunDriedHrs: number
   fuel: string
   locations: string[]
@@ -48,7 +48,7 @@ const basic25: Product = {
 
   capacityRange: '2 - 2.5 t',
 
-  dryingTimeHrs: 3,
+  dryingTimeHrs: '2.5 ~ 3',
 
   sunDriedHrs: 18,
 
@@ -74,7 +74,7 @@ const basic25: Product = {
     },
     {
       title: 'Automatic Burner',
-      desc: ' Single-stage, steady heat.'
+      desc: ' Single-stage, Steady heat.'
     }
   ],
 
@@ -89,11 +89,11 @@ const basic25: Product = {
 
     {
       label: 'Average Daily Output (Paddy)',
-      value: '12* t/day'
+      value: '12* Ton/Day'
     },
     {
       label: 'Average Daily Output (Maize)',
-      value: '15* t/day'
+      value: '15* Ton/Day'
     },
     { label: 'Electric Motors', value: '5' },
     { label: 'Fan Type', value: 'Centrifugal' },
@@ -101,7 +101,9 @@ const basic25: Product = {
     {
       label: 'Burner Diesel Automatic Single Stage',
       value: 'Yes'
-    }
+    },
+    { label: 'Loading', value: '30 Mins' },
+    { label: 'Unloading', value: '20 Mins' }
   ]
 }
 
@@ -197,7 +199,7 @@ export default function ProductPage ({
               <StatBlock value={product.capacityRange} label='Capacity' />
               <StatBlock
                 value={`${product.dryingTimeHrs} * hrs`}
-                label='Drying Time depends on ambion temperature'
+                label='Drying Time depends on ambient temperature'
               />
               <StatBlock
                 value={`${speedMultiple.toFixed(1)}×`}

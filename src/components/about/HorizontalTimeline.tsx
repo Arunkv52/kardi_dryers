@@ -1,4 +1,3 @@
-
 import { motion } from 'framer-motion'
 import { useState } from 'react'
 
@@ -13,13 +12,13 @@ const timeline = [
     year: '2005',
     chapter: 'II',
     title: 'Dryer launch',
-    desc: "Launched the first small-scale dryer for cardamom and pepper"
+    desc: 'Launched the first small-scale dryer for cardamom and pepper'
   },
   {
     year: '2010',
     chapter: 'III',
     title: '1,000+ dryers supplied',
-    desc: 'Passed 1,000 dryers supplied across India'
+    desc: 'Surpassed 1,000 Dryer Sales in India'
   },
   {
     year: '2014',
@@ -36,46 +35,46 @@ const timeline = [
   {
     year: '2018',
     chapter: 'VI',
-    title: 'Kerala operations',
-    desc: 'Began manufacturing in Kerala and opened the Kardi Cardamom Curing House, a community drying centre'
+    title: 'Inaugurated Cardomom Curing Centre',
+    desc: `Established a
+community drying centre for Cardomom in Kerala
+to support small farmers`
   },
   {
     year: '2020',
     chapter: 'VII',
-    title: '3,000+ dryers globally',
-    desc: '3,000+ dryers installed; entered Sri Lanka, the Far East, the Middle East and Africa.'
+    title: 'Surpassed 3,000 dryer Sales globally',
+    desc: 'Achieved Sales of over 3,000 dryers globally. Entered Sri Lanka, the Far East, the Middle East and Africa.'
   },
   {
     year: '2023',
     chapter: 'VIII',
-    title: 'Pedrotti joint venture',
-    desc: 'Formed Kardi Pedrotti Dryers Pvt. Ltd. with Fratelli Pedrotti of Italy to build mobile grain dryers.'
+    title: 'JV with Fratelli Pedrotti Dryers',
+    desc: 'Formed Kardi Pedrotti Dryers Pvt. Ltd. A JV with Fratelli Pedrotti of Italy to manufacture and sell mobile grain dryers.'
   },
   {
     year: '2025',
     chapter: 'IX',
-    title: '4,000+ dryers',
-    desc: '4,000+ dryers serving 35 crops in 8 states and several countries.'
+    title: 'Surpassed 4,000 dryer Sales globally',
+    desc: 'Achieved Sales of over 4,000 dryers globally. serving 35 crops in 8 states and several countries.'
   }
 ]
 
-export default function VerticalTimeline() {
+export default function VerticalTimeline () {
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
 
   return (
-    <section className="relative ] py-28 px-6">
+    <section className='relative ] py-28 px-6'>
       {/* Section label */}
-      <div className="max-w-3xl mx-auto mb-20 text-center">
-        <p className="text-sm tracking-[0.25em] uppercase">
-          Our Journey
-        </p>
-        <div className="w-12 h-px bg-[#ffffff] mx-auto mt-4" />
+      <div className='max-w-3xl mx-auto mb-20 text-center'>
+        <p className='text-sm tracking-[0.25em] uppercase'>Our Journey</p>
+        <div className='w-12 h-px bg-[#ffffff] mx-auto mt-4' />
       </div>
 
       {/* Timeline */}
-      <div className="relative max-w-3xl mx-auto">
+      <div className='relative max-w-3xl mx-auto'>
         {/* spine — center aligns with marker midpoint at every breakpoint */}
-        <div className="absolute left-7 md:left-8 top-2 bottom-2 w-px bg-[#D8D2C2]" />
+        <div className='absolute left-7 md:left-8 top-2 bottom-2 w-px bg-[#D8D2C2]' />
 
         {timeline.map((item, i) => (
           <TimelineRow
@@ -83,8 +82,8 @@ export default function VerticalTimeline() {
             item={item}
             isActive={activeIndex === i}
             onEnter={() => setActiveIndex(i)}
-            onLeave={() => setActiveIndex((curr) => (curr === i ? null : curr))}
-            onToggle={() => setActiveIndex((curr) => (curr === i ? null : i))}
+            onLeave={() => setActiveIndex(curr => (curr === i ? null : curr))}
+            onToggle={() => setActiveIndex(curr => (curr === i ? null : i))}
           />
         ))}
       </div>
@@ -92,14 +91,14 @@ export default function VerticalTimeline() {
   )
 }
 
-function TimelineRow({
+function TimelineRow ({
   item,
   isActive,
   onEnter,
   onLeave,
   onToggle
 }: {
-  item: (typeof timeline)[number]
+  item: typeof timeline[number]
   isActive: boolean
   onEnter: () => void
   onLeave: () => void
@@ -113,7 +112,7 @@ function TimelineRow({
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       onMouseEnter={onEnter}
       onMouseLeave={onLeave}
-      className="relative pl-20 md:pl-28 pb-16 md:pb-20 last:pb-0"
+      className='relative pl-20 md:pl-28 pb-16 md:pb-20 last:pb-0'
     >
       {/* chapter marker, sits on the spine */}
       <div
@@ -125,7 +124,6 @@ function TimelineRow({
           className={`text-sm transition-colors duration-500 ${
             isActive ? 'text-[#A6824F]' : 'text-[#8C8678]'
           }`}
-          
         >
           {item.chapter}
         </span>
@@ -133,32 +131,30 @@ function TimelineRow({
 
       {/* year — dormant by default, wakes up on hover/tap */}
       <button
-        type="button"
+        type='button'
         onClick={onToggle}
         aria-expanded={isActive}
-        className="group flex w-full items-baseline gap-4 text-left focus:outline-none"
+        className='group flex w-full items-baseline gap-4 text-left focus:outline-none'
       >
         <span
           className={`text-5xl md:text-6xl leading-none transition-colors duration-500 ${
             isActive ? 'text-[#ffffff]' : 'text-[#ffffff]'
           }`}
-          
         >
           {item.year}
         </span>
 
-        
         {/* plus → × hint that something opens here */}
         <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
+          viewBox='0 0 24 24'
+          fill='none'
+          stroke='currentColor'
           strokeWidth={1.5}
           className={`ml-auto h-3 w-3 shrink-0 transition-all duration-500 ${
             isActive ? 'rotate-45 text-[#A6824F]' : 'text-[#C9B98F]'
           }`}
         >
-          <path d="M12 5v14M5 12h14" strokeLinecap="round" />
+          <path d='M12 5v14M5 12h14' strokeLinecap='round' />
         </svg>
       </button>
 
@@ -167,11 +163,12 @@ function TimelineRow({
         initial={false}
         animate={{ height: isActive ? 'auto' : 0, opacity: isActive ? 1 : 0 }}
         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        className="overflow-hidden"
+        className='overflow-hidden'
       >
-        <div className="mt-5 max-w-xl rounded-sm border-l-2 border-[#A6824F] bg-white/60 px-7 py-6 shadow-[0_8px_30px_rgba(43,43,38,0.06)]">
-        
-          <p className="text-[15px] leading-[1.8] text-[#030303]">{item.desc}</p>
+        <div className='mt-5 max-w-xl rounded-sm border-l-2 border-[#A6824F] bg-white/60 px-7 py-6 shadow-[0_8px_30px_rgba(43,43,38,0.06)]'>
+          <p className='text-[15px] leading-[1.8] text-[#030303]'>
+            {item.desc}
+          </p>
         </div>
       </motion.div>
     </motion.div>

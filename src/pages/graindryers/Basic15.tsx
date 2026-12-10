@@ -46,7 +46,7 @@ const basic15: Product = {
 
   crops: ['Paddy', 'Maize'],
 
-  capacityRange: '1 to 1.25 t ',
+  capacityRange: '1 to 1.25 Ton ',
 
   dryingTimeHrs: '2 ~ 3',
 
@@ -73,7 +73,7 @@ const basic15: Product = {
 
     {
       title: 'Automatic Burner',
-      desc: ' Single-stage, steady heat.'
+      desc: ' Single-stage, Steady heat.'
     }
   ],
 
@@ -86,14 +86,14 @@ const basic15: Product = {
     { label: 'Power Required', value: '10 kW (25 PTO HP)' },
     { label: 'Batch Capacity (Maize)', value: '1.25 Ton' },
     { label: 'Batch Capacity (Paddy)', value: '1 Ton' },
-    { label: 'Average Daily Output (Paddy)', value: '12* t/day' },
-    { label: 'Average Daily Output (Maize)', value: '15* t/day' },
+    { label: 'Average Daily Output (Paddy)', value: '8* Ton/Day' },
+    { label: 'Average Daily Output (Maize)', value: '10* Ton/Day' },
     { label: 'Electric Motors', value: '5' },
     { label: 'Fan Type', value: 'Centrifugal' },
     { label: 'Agitator', value: 'Yes' },
     { label: 'Burner Diesel Automatic Single Stage', value: 'Yes' },
-    { label: 'Loading', value: '10 Min' },
-    { label: 'Unloading', value: '5 Min' }
+    { label: 'Loading', value: '20 Mins' },
+    { label: 'Unloading', value: '15 Mins' }
   ]
 }
 
@@ -184,7 +184,7 @@ export default function ProductPage ({
               <StatBlock value={product.capacityRange} label='Capacity' />
               <StatBlock
                 value={`${product.dryingTimeHrs} * hrs`}
-                label='Drying Time depends on ambion temperature'
+                label='Drying Time depends on ambient temperature'
               />
               <StatBlock value='6.0 x' label='Faster than sun drying' />
             </div>
@@ -201,7 +201,7 @@ export default function ProductPage ({
                     transition={
                       { ...fadeUp.transition, delay: i * 0.08 } as any
                     }
-                    className='border-t border-[#A6824F] pt-6'
+                    className='border-t border-[#A6824F] pt-6 text-justify'
                   >
                     <h3
                       className='text-xl text-white'
