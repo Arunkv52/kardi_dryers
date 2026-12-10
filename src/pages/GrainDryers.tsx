@@ -19,7 +19,7 @@ const specifications = [
   },
   {
     model: 'BASIC 25',
-    height: '4,4',
+    height: '4,400',
     width: '2,903',
     workingLength: '(6,105)',
     power: '11.2 kW (30 PTO HP)',
@@ -28,7 +28,7 @@ const specifications = [
   },
   {
     model: 'BASIC 35',
-    height: '4,4',
+    height: '4,400',
     width: '2,903',
     workingLength: '(6,105)',
     power: '16.4 kW (35 PTO HP)',
