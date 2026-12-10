@@ -9,51 +9,37 @@ import { Link } from 'react-router'
 
 const specifications = [
   {
-    model: 'BASIC 55',
-    height: '3,47',
-    workingPositionHeight: '3,47',
-    width: '2,5',
-    workingLength: '(7,82)',
-    power: '22.5 kW (30 HP)',
-    batchCapacity: '5.5',
-    dailyOutput: '25'
+    model: 'BASIC 15',
+    height: '3,975',
+    width: '2,010',
+    workingLength: '(5,718)',
+    power: '10 kW (25 PTO HP)',
+    batchCapacity: '1 Ton',
+    dailyOutput: '8* Ton / Day'
   },
   {
-    model: 'BASIC 90',
-    height: '4,37',
-    workingPositionHeight: '4,37',
-    width: '2,5',
-    workingLength: '(7,82)',
-    power: '30 kW (40 HP)',
-    batchCapacity: '9',
-    dailyOutput: '35'
+    model: 'BASIC 25',
+    height: '4,4',
+    width: '2,903',
+    workingLength: '(6,105)',
+    power: '11.2 kW (30 PTO HP)',
+    batchCapacity: '2 Ton',
+    dailyOutput: '12* Ton / Day'
   },
   {
-    model: 'JUNIOR 120',
-    height: '7,09',
-    workingPositionHeight: '7,09',
-    width: '2,5',
-    workingLength: '(7,72)',
-    power: '30 kW (40 HP)',
-    batchCapacity: '12',
-    dailyOutput: '42'
-  },
-  {
-    model: 'BASIC 140',
-    height: '4,72',
-    workingPositionHeight: '4,72',
-    width: '3',
-    workingLength: '(7,79)',
-    power: '30 kW (40 HP)',
-    batchCapacity: '13,5',
-    dailyOutput: '55'
+    model: 'BASIC 35',
+    height: '4,4',
+    width: '2,903',
+    workingLength: '(6,105)',
+    power: '16.4 kW (35 PTO HP)',
+    batchCapacity: '3 Ton',
+    dailyOutput: '18* Ton / Day'
   }
 ]
 
 const tableHeadings = [
   'Model',
   'Height',
-  'Height working position',
   'Width',
   'Total length working (rest)',
   'Power req. kW (PTO drive HP)',
@@ -64,7 +50,6 @@ const tableHeadings = [
 const specificationKeys: (keyof typeof specifications[number])[] = [
   'model',
   'height',
-  'workingPositionHeight',
   'width',
   'workingLength',
   'power',
