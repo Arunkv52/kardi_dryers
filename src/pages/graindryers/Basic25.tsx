@@ -16,7 +16,7 @@ type Product = {
   type: string
   crops: string[]
   capacityRange: string
-  dryingTimeHrs: string
+  dryingTimeHrs: any
   sunDriedHrs: number
   fuel: string
   locations: string[]
