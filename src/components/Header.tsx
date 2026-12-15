@@ -56,6 +56,7 @@ const Header = ({ scrollContainer }: HeaderProps) => {
             muted
             playsInline
             className='w-full h-full object-cover'
+            preload='metadata'
           >
             <source src={HeroVideo} type='video/mp4' />
           </video>
