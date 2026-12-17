@@ -7,13 +7,12 @@ import About from '../components/home/About'
 import StickySection from '../components/home/StickySection'
 import WorldWide from '../components/home/WorldWide'
 import KardiBackground from '../components/KardiBackground'
-import LeadQuoteForm from '../components/LeadQuoteForm'
 import Service from '../components/home/Service'
 
 const Home = () => {
   useEffect(() => {
     // SEO Title
-    document.title = 'Kardi Dryers – Agricultural & Industrial Drying Solutions'
+    document.title = 'Kardi Dryers: Agro Crop Dryers Since 2001'
 
     // Meta Description
     const description =
@@ -50,8 +49,8 @@ const Home = () => {
           className='h-screen overflow-y-auto snap-y snap-proximity scroll-smooth'
         >
           {/* Header — must match Header's own h-[200vh] */}
-          <section className='snap-start h-[200vh]'>
-            <Header scrollContainer={scrollRef} />
+          <section className='snap-start '>
+            <Header/>
           </section>
 
           {/* About */}

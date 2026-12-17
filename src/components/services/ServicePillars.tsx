@@ -3,11 +3,11 @@ const icons = [MapPin, Settings, Factory, Wrench, LifeBuoy, Users]
 const pillars = [
   {
     title: 'Site Assessment',
-    desc: ' We visit first, checking crop, volume, climate and existing facilities, then recommend a system'
+    desc: ' We visit first, checking crop, volume, climate and existing facilities, then recommend a system.'
   },
   {
     title: 'Custom Design',
-    desc: ' Capacity, airflow and heat source built around your crop, from 50 kg/hr trial units to 170 tonnes/day industrial lines.'
+    desc: ' capacity, airflow and heat source built around your crop, from 50 kg/hr trial units to 170 t/day industrial lines.'
   },
   {
     title: 'Our Own Factories',

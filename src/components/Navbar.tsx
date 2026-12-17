@@ -74,7 +74,7 @@ const menuItems: MenuItem[] = [
           { name: 'Sago Pearl Dryers (Sabudana)', link: '/sagopearl' },
 
           {
-            name: 'Starch and Flash Dryers (Custom-Built Dryers)',
+            name: 'Starch and Flash Dryers (Custom Built)',
             link: '/sagoflash'
           }
         ]

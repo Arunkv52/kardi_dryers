@@ -71,12 +71,7 @@ export default function LeadQuoteForm ({
             : 'rounded-2xl border border-white/15 bg-white/5 p-6 sm:p-8'
         }
       >
-        <h2
-          id='quick-quote-title'
-          className='text-2xl font-medium text-white sm:text-3xl'
-        >
-          Talk to an Engineer
-        </h2>
+        
         <p className='mt-2 text-sm text-white/70'>
           Share a few details and our team will get in touch.
         </p>

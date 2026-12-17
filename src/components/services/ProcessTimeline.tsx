@@ -2,28 +2,40 @@ import { motion } from 'framer-motion'
 
 const steps = [
   {
-    title: 'Enquiry and Site Assessment',
-    desc: 'Share your crop, volume and location with us. Our engineers will typically visit your site to understand your process and operating conditions before any design work begins.'
+    title: 'Enquiry and Site Visit',
+    desc: ` tell us your 
+crop and loca on. An engineer 
+usually visits before design begins.`
   },
   {
     title: 'Design and Proposal',
-    desc: 'We engineer the dryer around your crop, throughput and available fuel, then provide a detailed written proposal covering capacity, drying time and investment.'
+    desc: `we size the 
+dryer to your crop, volume and fuel, 
+and put capacity, drying me and cost 
+in wri ng.`
   },
   {
     title: 'Manufacturing',
-    desc: 'Your dryer is fabricated at our Chennai facility to the agreed specification, with quality checks at each stage of production.'
+    desc: ` built in Chennai or 
+Kerala to the agreed specifica on.`
   },
   {
-    title: 'Installation and Commissioning',
-    desc: 'Our technicians install the dryer at your site and commission it with a supervised trial batch before formal handover.'
+    title: 'Installation',
+    desc: `our team assembles it on 
+site and runs a supervised first batch 
+before handover.`
   },
   {
-    title: 'Operator Training',
-    desc: 'Your team is trained on the installed machine using your own crop, so they are confident in operation, safety and routine upkeep from day one.'
+    title: 'Training',
+    desc: ` your operators learn on the 
+real machine, with your crop, before 
+we leave.`
   },
   {
-    title: 'After-Sales Support',
-    desc: 'We provide genuine spares, scheduled maintenance visits and Annual Maintenance Contracts (AMC) to keep your dryer performing reliably for years.'
+    title: 'Support',
+    desc: `spares, scheduled 
+maintenance and AMC for the years 
+ahead.`
   }
 ]
 
@@ -31,12 +43,11 @@ const ProcessTimeline = () => {
   return (
     <section className='px-6 py-24 md:px-10'>
       <div className=''>
-        <p className='mb-4 text-xs font-medium uppercase tracking-[0.18em] text-white/70'>
+        <p className='mb-4 text-xs font-medium tracking-[0.18em] text-white/70'>
           How It Works
         </p>
 
         <h2 className='mb-16  font-serif text-4xl leading-tight text-white md:text-5xl'>
-          
           From enquiry to your first dried batch
         </h2>
 

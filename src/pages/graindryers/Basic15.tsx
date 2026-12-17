@@ -5,6 +5,7 @@ import ProdImage from '../../assets/products/Kardi-Dryers.jpg'
 import KardiBackgroundGray from '../../components/KardiBackgroundGray'
 import { useEffect } from 'react'
 import Brochure from '../../assets/brochure/Kardi Dryers - A4_final.pdf'
+import { Link } from 'react-router'
 
 type Product = {
   slug: string
@@ -62,7 +63,7 @@ const basic15: Product = {
   highlights: [
     {
       title: 'Compact',
-      desc: ' Easy to move between farms and simple to run'
+      desc: 'easy to move between farms and simple to run'
     },
     {
       title: 'Fast Drying',
@@ -70,7 +71,7 @@ const basic15: Product = {
     },
     {
       title: 'Fuel Efficient',
-      desc: 'Runs on a 10 kW (Min 25 HP) tractor PTO drive or 3 Phase Power Supply. With efficient fuel consumption.'
+      desc: 'Runs on a 10 kW (25 PTO HP) tractor drive. Add diesel use per tonne '
     },
 
     {
@@ -82,19 +83,22 @@ const basic15: Product = {
   specifications: [
     { label: 'Height', value: '3975 mm' },
     { label: 'Width', value: '2010 mm' },
-    { label: 'Total Length', value: '5718 mm' },
+    { label: 'Length', value: '5718 mm' },
     { label: 'Weight', value: '1500 kg' },
-    { label: 'Power Required', value: '10 kW (25 PTO HP or 3 Phase Power Supply)' },
-    { label: 'Batch Capacity (Maize)', value: '1.25 Ton' },
-    { label: 'Batch Capacity (Paddy)', value: '1 Ton' },
-    { label: 'Average Daily Output (Paddy)', value: '12* Ton/Day' },
-    { label: 'Average Daily Output (Maize)', value: '10* Ton/Day' },
+    {
+      label: 'Power required',
+      value: '10 kW (25 PTO HP or 3 Phase Power Supply)'
+    },
+    { label: 'Batch size, maize', value: '1.25 Ton' },
+    { label: 'Batch size, paddy', value: '1 Ton' },
+    { label: 'Loading time', value: '20 Mins' },
+    { label: 'Unloading time', value: '15 Mins' },
+    { label: 'Daily output, paddy (tonnes/day)', value: '12* t/day' },
+    { label: 'Daily output, maize (tonnes/day)', value: '10* t/day' },
     { label: 'Electric Motors', value: '5' },
     { label: 'Fan Type', value: 'Centrifugal' },
     { label: 'Agitator', value: 'Yes' },
-    { label: 'Burner Diesel Automatic Single Stage', value: 'Yes' },
-    { label: 'Loading', value: '20 Mins' },
-    { label: 'Unloading', value: '15 Mins' }
+    { label: 'Burner', value: 'Yes' }
   ]
 }
 
@@ -147,12 +151,12 @@ export default function ProductPage ({
         <main className=' text-white pt-20'>
           {/* Breadcrumb */}
           <div className='mx-auto max-w-6xl px-6 pt-10 md:px-0'>
-            <a
-              href='/products'
-              className='text-xs uppercase tracking-[0.2em]  transition-colors hover:text-[#A6824F]'
+            <Link
+              to='/mobilepaddydryers'
+              className='text-xs tracking-[0.2em]  transition-colors hover:text-[#A6824F]'
             >
               ← All Dryers
-            </a>
+            </Link>
           </div>
 
           {/* Hero */}
@@ -168,7 +172,7 @@ export default function ProductPage ({
                   />
                 </div>
                 <p className='mt-3 text-xs tracking-widest '>
-                  **Images for reference purpose only
+                  Basic 15 — Basic Range reference image; actual model may vary.
                 </p>
               </motion.div>
 
@@ -177,7 +181,7 @@ export default function ProductPage ({
                 transition={{ ...fadeUp.transition, delay: 0.1 } as any}
                 className='flex flex-col justify-center lg:col-span-7'
               >
-                <p className='mb-5 text-sm font-medium tracking-[0.2em] uppercase text-[#ffffff]/70'>
+                <p className='mb-5 text-sm font-medium tracking-[0.2em] text-[#ffffff]/70'>
                   {product.category}
                 </p>
                 <h1 className='text-5xl leading-none tracking-tight text-white md:text-6xl'>
@@ -216,7 +220,6 @@ export default function ProductPage ({
                 value={`${product.dryingTimeHrs} * hrs`}
                 label='Drying Time depends on ambient temperature'
               />
-              
             </div>
           </motion.section>
 
@@ -281,8 +284,32 @@ export default function ProductPage ({
               </a>
             </div>
           </section>
+          {/* CTA band */}
+          <section
+            id='enquire'
+            className='bg-white px-6 py-24 text-black lg:px-12'
+          >
+            <motion.div
+              {...(fadeUp as any)}
+              className='mx-auto max-w-6xl text-center'
+            >
+              <h2 className='text-3xl md:text-4xl'>
+                Want this dryer on your farm?
+              </h2>
+              <p className='mx-auto mt-4 max-w-xl text-black/60'>
+                 Tell us 
+your crop, volume and loca on. We'll 
+recommend the right setup.
+              </p>
+              <a
+                href='/contact'
+                className='mt-9 inline-block bg-[#145947] text-white px-8 py-4 text-sm tracking-wider  transition-colors duration-300  hover:text-white hover:bg-black'
+              >
+                Get a Quote
+              </a>
+            </motion.div>
+          </section>
 
-          
           <Footer />
         </main>
       </KardiBackgroundGray>
@@ -313,9 +340,7 @@ function SpecRow ({
 }) {
   return (
     <div className='grid gap-4 border-b border-[#D8D2C2] py-7 sm:grid-cols-[160px_1fr] sm:items-center'>
-      <span className='text-sm uppercase tracking-widest text-white/80'>
-        {label}
-      </span>
+      <span className='text-sm tracking-widest text-white/80'>{label}</span>
       <div>{children}</div>
     </div>
   )

@@ -6,47 +6,57 @@ import { useState } from 'react'
 const fuels = [
   {
     name: 'Briquettes',
-    note: 'Compressed biomass logs. Slow, steady burn and easy bulk storage.'
+    note: `Compressed biomass logs. Slow, steady 
+burn and easy bulk storage.`
   },
   {
     name: 'Wood Pellets',
-    note: 'Uniform, dry pellets that feed automatically for steady heat.'
+    note: `Uniform, dry pellets that feed 
+automa cally for steady heat.`
   },
   {
     name: 'Wood Chips',
-    note: 'Low-cost, steady fuel for larger dryers.'
+    note: `Low-cost, steady fuel for larger dryers.`
   },
   {
     name: 'Firewood',
-    note: 'Split logs. The simplest fuel, available almost everywhere'
+    note: `Split logs. The simplest fuel, available 
+almost everywhere.`
   },
   {
     name: 'Diesel',
-    note: 'Clean-burning, with precise control and quick start-up'
+    note: `Clean-burning, with precise control and 
+quick start-up.`
   },
   {
     name: 'Kerosene',
-    note: 'A lighter fuel that is easy to handle for small dryers'
+    note: `A lighter fuel that is easy to handle for 
+small dryers.`
   },
   {
     name: 'LPG',
-    note: 'Bottled or piped gas. Instant ignition and fine heat control.'
+    note: `Bo led or piped gas. Instant igni on and 
+fine heat control.`
   },
   {
     name: 'Thermic Fluid',
-    note: 'Closed-loop heat-transfer oil that gives steady, indirect heat.'
+    note: `Closed-loop heat-transfer oil that gives 
+steady, indirect heat.`
   },
   {
     name: 'Natural Gas',
-    note: 'Piped gas for continuous running with no on-site storage.'
+    note: `Piped gas for con nuous running with no 
+on-site storage.`
   },
   {
     name: 'Hot Water',
-    note: 'Circulated hot water for gentle, indirect drying.'
+    note: `Circulated hot water for gentle, indirect 
+drying.`
   },
   {
     name: 'Steam',
-    note: 'High-temperature steam for fast, intense heating'
+    note: `High-temperature steam for fast, intense 
+heating.`
   }
 ]
 
@@ -59,7 +69,7 @@ export default function LearnMore () {
         {/* Heading row */}
         <div className='grid gap-12 lg:grid-cols-12'>
           <div className='lg:col-span-3'>
-            <p className='text-sm font-medium tracking-[0.2em] uppercase text-[#A6824F]'>
+            <p className='text-sm font-medium tracking-[0.2em] text-[#A6824F]'>
               Fuel Flexibility
             </p>
           </div>
@@ -73,7 +83,7 @@ export default function LearnMore () {
             </h2>
             <p className='mt-5 max-w-xl text-[15px] leading-[1.8] text-[#5B564B]'>
               We build each dryer around the fuel you can get locally, from
-              biomass pellets to thermic fluid.
+              biomass pellets to thermic fluid
             </p>
           </div>
         </div>

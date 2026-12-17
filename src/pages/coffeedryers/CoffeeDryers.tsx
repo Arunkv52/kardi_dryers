@@ -70,9 +70,9 @@ const coffeeDryer: Product = {
 
   crops: ['Coffee Parchment', 'Coffee Cherry', 'Green Pepper', 'Black Pepper'],
 
-  capacityRange: '500 - 4000 kg / per batch',
+  capacityRange: '500 to 4,000 kg per batch',
 
-  dryingTimeHrs: 18,
+  dryingTimeHrs: 24,
   sunDriedHrs: 168, // sun drying typically runs 5-7 days vs 24 hrs harvest-to-storage
 
   fuel: 'Diesel / Biomass',
@@ -83,7 +83,7 @@ const coffeeDryer: Product = {
   highlights: [
     {
       title: 'Cool, even heat',
-      desc: 'An indirect heat exchanger holds the chamber below 40°C for the whole batch'
+      desc: 'An indirect heat exchanger holds the chamber below 40°C for the whole batch.'
     },
     {
       title: 'No mould',
@@ -168,51 +168,44 @@ export default function CofeeDryers ({
 }: {
   product?: Product
 }) {
+  useEffect(() => {
+    // SEO Title
+    document.title = 'Coffee Dryers | Kardi Dryers'
 
-   useEffect(() => {
-      // SEO Title
-      document.title = 'Coffee Dryers | Kardi Dryers'
-  
-      // Meta Description
-      const description =
-        'Discover the story of Kardi Dryers, our leadership, vision and journey in agricultural and industrial drying solutions since 2001.'
-  
-      let metaDescription = document.querySelector('meta[name="description"]')
-  
-      if (!metaDescription) {
-        metaDescription = document.createElement('meta')
-        metaDescription.setAttribute('name', 'description')
-        document.head.appendChild(metaDescription)
-      }
-  
-      metaDescription.setAttribute('content', description)
-  
-      // Canonical URL
-      let canonical = document.querySelector('link[rel="canonical"]')
-  
-      if (!canonical) {
-        canonical = document.createElement('link')
-        canonical.setAttribute('rel', 'canonical')
-        document.head.appendChild(canonical)
-      }
-  
-      canonical.setAttribute('href', 'https://kardi-dryers.vercel.app/about')
-    }, [])
+    // Meta Description
+    const description =
+      'Discover the story of Kardi Dryers, our leadership, vision and journey in agricultural and industrial drying solutions since 2001.'
+
+    let metaDescription = document.querySelector('meta[name="description"]')
+
+    if (!metaDescription) {
+      metaDescription = document.createElement('meta')
+      metaDescription.setAttribute('name', 'description')
+      document.head.appendChild(metaDescription)
+    }
+
+    metaDescription.setAttribute('content', description)
+
+    // Canonical URL
+    let canonical = document.querySelector('link[rel="canonical"]')
+
+    if (!canonical) {
+      canonical = document.createElement('link')
+      canonical.setAttribute('rel', 'canonical')
+      document.head.appendChild(canonical)
+    }
+
+    canonical.setAttribute('href', 'https://kardi-dryers.vercel.app/about')
+  }, [])
   return (
     <>
       <KardiBackground>
-         <div className=''>
-            <img
-              src={CoffeImg}
-              alt=''
-              className='w-full h-112.5 object-cover'
-            />
-          </div>
+        <div className=''>
+          <img src={CoffeImg} alt='' className='w-full h-112.5 object-cover' />
+        </div>
         <Navbar />
 
         <main className=''>
-         
-
           {/* Benefits */}
           {product.benefits && (
             <section className='px-6 py-15 lg:px-12'>
@@ -228,7 +221,7 @@ export default function CofeeDryers ({
                   className='mb-12 max-w-2xl text-3xl  md:text-4xl'
                   style={{ fontFamily: 'var(--font-serif, Georgia, serif)' }}
                 >
-                  Why processors choose the {product.name.toLowerCase()}
+                  Why coffee processors choose Kardi
                 </motion.h2>
 
                 <div className='grid gap-x-10 gap-y-6 sm:grid-cols-2'>
@@ -426,7 +419,7 @@ export default function CofeeDryers ({
                     {...(fadeUp as any)}
                     className='mt-8 border border-[#D8D2C2] bg-white/40 p-7'
                   >
-                    <p className='mb-4 text-xs tracking-[0.15em]'>
+                    <p className='mb-6 text-xs tracking-[0.15em]'>
                       Shared Specifications
                     </p>
                     <ul className='space-y-2.5'>
@@ -441,9 +434,32 @@ export default function CofeeDryers ({
               </div>
             </section>
           )}
-
-         
         </main>
+        {/* CTA band */}
+        <section
+          id='enquire'
+          className='bg-white px-6 py-24 text-black lg:px-12'
+        >
+          <motion.div
+            {...(fadeUp as any)}
+            className='mx-auto max-w-6xl text-center'
+          >
+            <h2 className='text-3xl md:text-4xl'>
+              Want this dryer at your estate?
+            </h2>
+            <p className='mx-auto mt-4 max-w-xl text-black/60'>
+              Tell us your crop, volume and loca on. We'll recommend the right
+              setup.
+            </p>
+            <a
+              href='/contact'
+              className='mt-9 inline-block bg-[#145947] text-white px-8 py-4 text-sm tracking-wider  transition-colors duration-300  hover:text-white hover:bg-black'
+            >
+              Get a Quote
+            </a>
+          </motion.div>
+        </section>
+
         <Footer />
       </KardiBackground>
     </>

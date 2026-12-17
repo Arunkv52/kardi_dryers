@@ -109,7 +109,7 @@ export default function YouTubeShowcase () {
         />
 
         <header className='relative mx-auto max-w-3xl px-6 text-center'>
-          <p className='mb-5 text-sm font-medium uppercase tracking-[0.25em] text-[#A6824F]'>
+          <p className='mb-5 text-sm font-medium tracking-[0.25em] text-[#A6824F]'>
             Watch
           </p>
 

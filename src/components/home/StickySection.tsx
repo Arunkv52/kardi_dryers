@@ -19,8 +19,10 @@ const stickcards = [
     link: '/mobilepaddydryers',
     tint: '#ffffff',
     crops: ['Rice', 'Maize', 'Pulses', 'Oilseeds'],
-    description:
-      ' Even, efficient drying for paddy, maize, pulses and oilseeds.'
+    description: `Even, efficient drying for 
+paddy, maize, pulses and oilseeds. 
+Prevents mould and storage loss, and 
+helps you get a be er price.`
   },
   {
     image: Image2,
@@ -28,8 +30,10 @@ const stickcards = [
     link: '/spices',
     tint: '#ffffff',
     crops: ['Cardamom', 'Pepper', 'Turmeric', 'Ginger', 'Chilli'],
-    description:
-      'Gentle, low-temperature drying that preserves colour, aroma and oils for export-ready quality.'
+    description: ` Gentle, low-temperature 
+drying that keeps the colour, aroma and 
+oils of cardamom, pepper, turmeric, 
+ginger and chilli. Export-ready quality.`
   },
   {
     image: Image3,
@@ -37,8 +41,10 @@ const stickcards = [
     link: '/coffee-dryers',
     tint: '#ffffff',
     crops: ['Coffee beans', 'Plantations', 'Processing units'],
-    description:
-      'Controlled airflow dries cherry and parchment to the right moisture, with flavour intact.'
+    description: `Controlled airflow and 
+temperature dry cherry and parchment 
+to the right moisture, with flavour 
+intact. For estates of any size.`
   },
   {
     image: Image4,
@@ -46,8 +52,10 @@ const stickcards = [
     link: '/sagopearl',
     tint: '#ffffff',
     crops: ['Sago starch', 'Sago pearls', 'Continuous operation'],
-    description:
-      'Hygienic, continuous drying for sago and starch with uniform moisture and lower fuel cost.'
+    description: ` Hygienic, con nuous 
+drying for sago and starch. Uniform 
+moisture, longer shelf life, lower fuel 
+cost.`
   }
 ]
 
@@ -124,7 +132,6 @@ const StickySection = () => {
             }}
             className='group relative md:sticky mb-10 origin-top overflow-hidden  shadow-[0_-12px_40px_-12px_rgba(3,28,20,0.25)] will-change-transform md:mb-16 md:flex'
             style={{
-              
               top: STICK_TOP + i * STEP,
               backgroundColor: item.tint
             }}
@@ -148,7 +155,38 @@ const StickySection = () => {
               <p className='mt-6 text-base leading-relaxed tracking-tight text-[#031c14]/80'>
                 {item.description}
               </p>
-              <dl className='mt-4 grid gap-2 text-sm text-[#031c14]'><div><dt className='inline font-semibold'>Crops: </dt><dd className='inline'>{item.crops.join(', ')}</dd></div><div><dt className='inline font-semibold'>Capacity: </dt><dd className='inline'>{['1–70 t','50 kg–1.5 t','500–4,000 kg/batch','500–2,000 kg/hr'][i]}</dd></div><div><dt className='inline font-semibold'>Fuel: </dt><dd className='inline'>{['Diesel','Biomass, diesel or firewood','Diesel or biomass','Firewood, furnace oil, biogas, coal or briquettes'][i]}</dd></div></dl>
+              <dl className='mt-4 grid gap-2 text-sm text-[#031c14]'>
+                <div>
+                  <dt className='inline font-semibold'>Crops: </dt>
+                  <dd className='inline'>{item.crops.join(', ')}</dd>
+                </div>
+                <div>
+                  <dt className='inline font-semibold'>Capacity: </dt>
+                  <dd className='inline'>
+                    {
+                      [
+                        '1–70 t',
+                        '50 kg–1.5 t',
+                        '500–4,000 kg/batch',
+                        '500–2,000 kg/hr'
+                      ][i]
+                    }
+                  </dd>
+                </div>
+                <div>
+                  <dt className='inline font-semibold'>Fuel: </dt>
+                  <dd className='inline'>
+                    {
+                      [
+                        'Diesel',
+                        'Biomass, diesel or firewood',
+                        'Diesel or biomass',
+                        'Firewood, furnace oil, biogas, coal or briquettes'
+                      ][i]
+                    }
+                  </dd>
+                </div>
+              </dl>
 
               <Link
                 to={item.link}

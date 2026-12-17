@@ -1,109 +1,31 @@
-import type { RefObject } from 'react'
-import { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router'
 import Navbar from './Navbar'
 import HeroVideo from '../assets/kardi-hero-bg.mp4'
-import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion'
-import { Link } from 'react-router'
-import { ArrowDownToLine, Phone } from 'lucide-react'
 import Brochure from '../assets/brochure/Kardi Dryers - A4_final.pdf'
-
-interface HeaderProps {
-  scrollContainer: RefObject<HTMLElement | null>
-}
-
-const heroTexts = [
-  {
-    line1: 'Dryers that grow',
-    line2: 'with your harvest'
-  },
-  {
-    line1: 'Leading the Post ',
-    line2: 'Harvest Value Addition'
-  }
-]
-
-const Header = ({ scrollContainer }: HeaderProps) => {
-  const { scrollY } = useScroll({ container: scrollContainer })
-
-  const scale = useTransform(scrollY, [0, 800], [1, 1])
-  const textY = useTransform(scrollY, [0, 500], [0, -100])
-  const textOpacity = useTransform(scrollY, [0, 400], [1, 0])
-
-  const [currentText, setCurrentText] = useState(0)
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentText(prev => (prev + 1) % heroTexts.length)
-    }, 4000)
-
-    return () => clearInterval(interval)
-  }, [])
-
-  return (
-    <section className='relative h-[200vh]'>
-      <div className='sticky top-0 h-screen overflow-hidden'>
-        {/* Background Video */}
-        <motion.div style={{ scale }} className='absolute inset-0'>
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            className='w-full h-full object-cover'
-            preload='metadata'
-          >
-            <source src={HeroVideo} type='video/mp4' />
-          </video>
-        </motion.div>
-
-        {/* Bubble Effect */}
-
-        {/* Navbar */}
-        <div className='relative z-50'>
-          <Navbar />
-        </div>
-
-        {/* Hero Content */}
-        <motion.div
-          style={{ y: textY, opacity: textOpacity }}
-          className='relative z-30 h-full flex flex-col justify-center px-6 md:px-10'
-        >
-          <AnimatePresence mode='wait'>
-            <motion.h1
-              key={currentText}
-              initial={{ opacity: 0, y: 60 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -60 }}
-              transition={{ duration: 0.8 }}
-              className='text-white bg-black/50 text-5xl md:text-6xl font-semibold leading-[1.05] max-w-fit'
-            >
-              {heroTexts[currentText].line1}
-              <br />
-              {heroTexts[currentText].line2}
-              
-            </motion.h1>
-          </AnimatePresence>
-          <div className='py-5'>
-            <Link
-              to='/contact'
-              className='hidden lg:inline-flex items-center gap-2 rounded-full bg-[#ff5938] px-6 py-3 text-sm font-semibold text-white  shadow-[#ff5938]/30 transition hover:bg-[#e54d2c] hover:-translate-y-0.5 mx-3'
-            >
-              <Phone size={16} />
-              Get a Quote
-            </Link>
-            <a
-              href={Brochure}
-              download='Kardi-Dryers-Brochure.pdf'
-              className='download hidden lg:inline-flex items-center gap-2 rounded-full border border-white px-6 py-3 text-sm font-semibold bg-white text-black  transition hover:bg-[#e54d2c] hover:-translate-y-0.5'
-            >
-              <ArrowDownToLine size={16} />
-              Download Brochure
-            </a>
-          </div>
-        </motion.div>
+import { motion, useScroll, useTransform } from 'framer-motion'
+export default function Header() {
+  const { scrollY } = useScroll()
+  const y = useTransform(scrollY,[0,500],[0,-100])
+  const [still,setStill] = useState(true)
+  useEffect(()=>{
+    const media = matchMedia('(max-width: 767px), (prefers-reduced-motion: reduce)')
+    const update=()=>setStill(media.matches)
+    update();media.addEventListener('change',update);return ()=>media.removeEventListener('change',update)
+  },[])
+  return <section className={'relative min-h-[100svh] '+(still?'':'md:h-[160vh]')}>
+    <div className='relative md:sticky top-0 min-h-[100svh] md:h-screen overflow-hidden'>
+      <div className='absolute inset-0'>
+        {still ? <img src='/hero-poster.webp' alt='Rice growing in a paddy field' className='w-full h-full object-cover'/> : <video autoPlay loop muted playsInline poster='/hero-poster.webp' preload='metadata' className='w-full h-full object-cover' aria-hidden='true'><source src={HeroVideo} type='video/mp4'/></video>}
+        <div className='absolute inset-0 bg-black/45'/>
       </div>
-    </section>
-  )
+      <Navbar/>
+      <motion.div style={still ? undefined : {y}} className='relative z-30 min-h-[100svh] flex flex-col justify-center px-6 md:px-10 pt-24 pb-12 text-white'>
+        <h1 className='text-4xl sm:text-5xl md:text-6xl font-semibold leading-[1.05] max-w-3xl'>Dryers that grow with your harvest.</h1>
+        <p className='mt-5 max-w-xl text-lg'>Custom-built dryers for grain, spices, coffee and sago, designed in Chennai and trusted worldwide.</p>
+        <p className='mt-2 max-w-xl'>Find the right dryer for your crop, climate and capacity.</p>
+        <div className='mt-7 flex flex-wrap gap-3'><Link to='/contact' className='rounded-full bg-[#ff5938] px-6 py-3 font-semibold'>Get a Quote</Link><a href={Brochure} download='Kardi-Dryers-Brochure.pdf' className='rounded-full border border-white px-6 py-3 font-semibold'>Download Brochure</a></div>
+      </motion.div>
+    </div>
+  </section>
 }
-
-export default Header

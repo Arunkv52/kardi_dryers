@@ -6,57 +6,73 @@ const timeline = [
     year: '2001',
     chapter: 'I',
     title: 'Founded',
-    desc: 'Founded in Chennai to bring small-scale crop drying to farmers.'
+    desc: `Founded in Chennai to bring 
+small-scale crop drying to 
+farmers.`
   },
   {
     year: '2005',
     chapter: 'II',
     title: 'Dryer launch',
-    desc: 'Launched the first small-scale dryer for cardamom and pepper'
+    desc: `Launched the first small-scale 
+dryer for cardamom and pepper.`
   },
   {
     year: '2010',
     chapter: 'III',
     title: '1,000+ dryers supplied',
-    desc: 'Surpassed 1,000 Dryer Sales in India'
+    desc: `Passed 1,000 dryers supplied 
+across India.`
   },
   {
     year: '2014',
     chapter: 'IV',
     title: 'Government recognition',
-    desc: 'Mobile Paddy Dryer tested and approved by Acharya N.G. Ranga Agricultural University.'
+    desc: `Mobile Paddy Dryer tested and 
+approved by Acharya N.G. Ranga 
+Agricultural University.`
   },
   {
     year: '2016',
     chapter: 'V',
     title: 'AP Chief Minister inauguration',
-    desc: 'Andhra Pradesh Chief Minister N. Chandrababu Naidu dedicated the Mobile Paddy Dryer to the state.'
+    desc: `Andhra Pradesh Chief Minister 
+N. Chandrababu Naidu 
+dedicated the Mobile Paddy 
+Dryer to the state.`
   },
   {
     year: '2018',
     chapter: 'VI',
     title: 'Inaugurated Cardomom Curing Centre',
-    desc: `Established a
-community drying centre for Cardomom in Kerala
-to support small farmers`
+    desc: `Began manufacturing in Kerala 
+and opened the Kardi 
+Cardamom Curing House, a 
+community drying centre.`
   },
   {
     year: '2020',
     chapter: 'VII',
     title: 'Surpassed 3,000 dryer Sales globally',
-    desc: 'Achieved Sales of over 3,000 dryers globally. Entered Sri Lanka, the Far East, the Middle East and Africa.'
+    desc: `3,000+ dryers installed; entered 
+Sri Lanka, the Far East, the 
+Middle East and Africa.`
   },
   {
     year: '2023',
     chapter: 'VIII',
     title: 'JV with Fratelli Pedrotti Dryers',
-    desc: 'Formed Kardi Pedrotti Dryers Pvt. Ltd. A JV with Fratelli Pedrotti of Italy to manufacture and sell mobile grain dryers.'
+    desc: `Formed Kardi Pedro Dryers 
+Pvt. Ltd. with Fratelli Pedro of 
+Italy to build mobile grain 
+dryers.`
   },
   {
     year: '2025',
     chapter: 'IX',
     title: 'Surpassed 4,000 dryer Sales globally',
-    desc: 'Achieved Sales of over 4,000 dryers globally. serving 35 crops in 8 states and several countries.'
+    desc: `4,000+ dryers serving 35 crops in 
+8 states and several countries.`
   }
 ]
 

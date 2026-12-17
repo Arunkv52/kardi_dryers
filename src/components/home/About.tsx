@@ -7,7 +7,7 @@ import Brochure from '../../assets/brochure/Kardi Dryers - A4_final.pdf'
 const companyStats = [
   {
     value: '4,000+',
-    title: 'Installed Worldwide',
+    title: 'Dryers Installed Worldwide',
     icon: Factory
   },
   {
@@ -21,7 +21,7 @@ const companyStats = [
     icon: Globe
   },
   {
-    value: '25+',
+    value: '25',
     title: ' Years of Experience (Since 2001)',
     icon: CalendarDays
   }

@@ -6,6 +6,7 @@ import KardiBackgroundgray from '../../components/KardiBackgroundGray'
 import Certificates from './Certificates'
 import { useEffect } from 'react'
 import Brochure from '../../assets/brochure/Kardi Dryers - A4_final.pdf'
+import { Link } from 'react-router'
 
 type Product = {
   slug: string
@@ -76,39 +77,39 @@ const basic35: Product = {
     },
     {
       title: 'Automatic Burner',
-      desc: ' Single-stage, steady heat.'
+      desc: ' Single-stage, Steady heat.'
     }
   ],
 
   specifications: [
     { label: 'Height', value: '4400 mm' },
     { label: 'Width', value: '2903 mm' },
-    { label: 'Total Length', value: '6105 mm' },
+    { label: 'Length', value: '6105 mm' },
     { label: 'Weight', value: '2700 Kg' },
     {
-      label: 'Power Required',
+      label: 'Power required',
       value: '16.4 kW (35 PTO HP or 3 Phase Power Supply)'
     },
-    { label: 'Batch Capacity (Maize)', value: '3.5 Ton' },
-    { label: 'Batch Capacity (Paddy)', value: '3 Ton' },
+    { label: 'Batch size, maize', value: '3.5 Ton' },
+    { label: 'Batch size, paddy', value: '3 Ton' },
+    { label: 'Loading time', value: '30 Mins' },
+    { label: 'Unloading time', value: '20 Mins' },
 
     {
-      label: 'Average Daily Output (Paddy)',
-      value: '18* tonnes/day'
+      label: 'Daily output, paddy (tonnes/day)',
+      value: '18 t/day'
     },
     {
-      label: 'Average Daily Output (Maize)',
-      value: '21* tonnes/day'
+      label: ' Daily output, maize (tonnes/day)',
+      value: '21 t/day'
     },
     { label: 'Electric Motors', value: '5' },
     { label: 'Fan Type', value: 'Centrifugal' },
     { label: 'Agitator', value: 'Yes' },
     {
-      label: 'Burner Diesel Automatic Single Stage',
+      label: 'Burner',
       value: 'Yes'
-    },
-    { label: 'Loading', value: '30 Mins' },
-    { label: 'Unloading', value: '20 Mins' }
+    }
   ]
 }
 
@@ -124,8 +125,6 @@ export default function ProductPage ({
 }: {
   product?: Product
 }) {
-  
-
   useEffect(() => {
     // SEO Title
     document.title = 'Basic 35 Mobile Paddy Dryer | Kardi Dryers'
@@ -162,12 +161,12 @@ export default function ProductPage ({
         <main className=' text-white pt-20'>
           {/* Breadcrumb */}
           <div className='mx-auto max-w-6xl px-6 pt-10 md:px-0'>
-            <a
-              href='/products'
-              className='text-xs uppercase tracking-[0.2em] text-white transition-colors hover:text-white'
+            <Link
+              to='/mobilepaddydryers'
+              className='text-xs tracking-[0.2em]  transition-colors hover:text-[#A6824F]'
             >
               ← All Dryers
-            </a>
+            </Link>
           </div>
 
           {/* Hero */}
@@ -183,7 +182,7 @@ export default function ProductPage ({
                   />
                 </div>
                 <p className='mt-3 text-xs tracking-widest '>
-                  **Images for reference purpose only
+                  Basic 35 — Basic Range reference image; actual model may vary.
                 </p>
               </motion.div>
 
@@ -192,7 +191,7 @@ export default function ProductPage ({
                 transition={{ ...fadeUp.transition, delay: 0.1 }}
                 className='flex flex-col justify-center lg:col-span-7'
               >
-                <p className='mb-5 text-sm font-medium tracking-[0.2em] uppercase text-white'>
+                <p className='mb-5 text-sm font-medium tracking-[0.2em]  text-white'>
                   {product.category}
                 </p>
                 <h1
@@ -234,7 +233,6 @@ export default function ProductPage ({
                 value={`${product.dryingTimeHrs} * hrs`}
                 label='Drying Time depends on ambient temperature'
               />
-              
             </div>
           </motion.section>
 
@@ -283,7 +281,7 @@ export default function ProductPage ({
                   </SpecRow>
                 ))}
               </div>
-               <p className='mt-4 text-sm text-white'>
+              <p className='mt-4 text-sm text-white'>
                 * Average daily output assumes 24-hour operation, paddy moisture
                 from 22% to 11% and maize from 28% to 14%; subject to ambient
                 temperature, climate, grain moisture, manpower and external
@@ -317,8 +315,9 @@ export default function ProductPage ({
                 Want this dryer on your farm?
               </h2>
               <p className='mx-auto mt-4 max-w-xl text-black/60'>
-                Tell us your crop, volume and location. We'll recommend the
-                right configuration.
+                 Tell us 
+your crop, volume and loca on. We'll 
+recommend the right setup.
               </p>
               <a
                 href='/contact'
@@ -358,9 +357,7 @@ function SpecRow ({
 }) {
   return (
     <div className='grid gap-4 border-b border-[#D8D2C2] py-7 sm:grid-cols-[160px_1fr] sm:items-center'>
-      <span className='text-sm uppercase tracking-widest text-white'>
-        {label}
-      </span>
+      <span className='text-sm  tracking-widest text-white'>{label}</span>
       <div>{children}</div>
     </div>
   )

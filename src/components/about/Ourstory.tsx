@@ -18,8 +18,9 @@ const Ourstory = () => {
             grain dryers in India.
           </p>
           <p className='py-2'>
-            Kardi has been serving the Indian agricultural industry since 2001. The result is European technology,
-            made locally, tuned for Indian crops and conditions.
+            Kardi brings 25 years of Indian farm experience. Pedro adds 60 years
+            of grain-drying know how. The result is European technology, made
+            locally, tuned for Indian crops and condi ons.
           </p>
         </div>
       </div>

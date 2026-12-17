@@ -58,11 +58,23 @@ const Services = () => {
             >
               sales@kardidryers.com
             </a>
+             <a
+              href='mailto:info@kardidryers.com'
+              className='bg-black text-white px-6 py-3 rounded-lg hover:bg-[#1d5b33] transition-colors'
+            >
+              info@kardidryers.com
+            </a>
             <a
               href='tel:+919791664050'
               className='border border-leaf text-leaf px-6 py-3 rounded-lg hover:bg-leaf hover:bg-[#1d5b33] hover:text-white transition-colors'
             >
               +91 97916 64050
+            </a>
+             <a
+              href='tel:+919094013375'
+              className='border border-leaf text-leaf px-6 py-3 rounded-lg hover:bg-leaf hover:bg-[#1d5b33] hover:text-white transition-colors'
+            >
+               +91 90940 13375
             </a>
           </div>
         </section>

@@ -6,7 +6,7 @@ import { ArrowUpRight, ArrowLeftRight, X } from 'lucide-react'
 import CofferDryerImg from '../../assets/products/coffee-dryer.png'
 import KardiPedrottiMobileDryerImg from '../../assets/products/mobile-dryer.png'
 import SagoDryerImg from '../../assets/products/sago-dryer.png'
-import NylonSagoDryerImg from '../../assets/products/nylon.png'
+import NylonSagoDryerImg from '../../assets/products/maize-new.webp'
 import TrayDryerImg from '../../assets/products/trap.png'
 import CardomomDryerImg from '../../assets/products/cardomam.png'
 import BabyDryerImg from '../../assets/products/baby-dryer.png'
@@ -28,6 +28,7 @@ interface Product {
   Capacity: string
   Dryingtime: string
   Fuel: string
+  Locations : string
   detailsRoute?: string
 }
 
@@ -41,13 +42,14 @@ const FILTERS: Array<'All Products' | Category> = [
 const ProdData: Product[] = [
   {
     Image: SagoDryerImg,
-    title: 'Sago Dryers',
-    Type: 'Dryer type only',
+    title: 'Sago Dryer',
+    Type: 'Conveyor-bed dryer for sago',
     Category: 'Industrial and Processing',
-    Crops: '',
-    Capacity: '8 Bags to 28 Bags / hr (90kg/Bag)',
-    Dryingtime: '',
+    Crops: ' chilli, bell pepper, herbs and leaves',
+    Capacity: ' 500 kg to 1.8 t/hr',
+    Dryingtime: 'Dries in 2.5 hrs against 8 hrs in the sun',
     Fuel: 'Wood or biomass fuel',
+    Locations : 'Installed in Tamil Nadu',
     detailsRoute: '/sagopearl'
   },
   {
@@ -56,31 +58,34 @@ const ProdData: Product[] = [
     Type: 'Flat-bed dryer for coffee cherry',
     Category: 'Crop Dryers',
     Crops: 'Parchment and pepper',
-    Capacity: '500 to 4000 kg/batch',
-    Dryingtime: '8 to 14 hrs against 6 to 14 days in the sun',
-    Fuel: 'Wood chips or biomass pellets.',
+    Capacity: ' 2 to 4 t of parchment.',
+    Dryingtime: 'Dries in 8 to 14 hrs against 6 to 14 days in the sun',
+    Fuel: ' Wood chips or biomass pellets',
+    Locations : 'Installed in Karnataka',
     detailsRoute: '/coffee-dryers'
   },
   {
     Image: KardiPedrottiMobileDryerImg,
     title: 'Kardi-Pedrotti Mobile Dryer',
-    Type: 'Paddy Mobile Dryer - Dual Mode (Electricity / Tractor PTO Drive)',
+    Type: 'Mobile or sta onary flat-bed batch dryer for paddy, maize and other grains',
     Category: 'Mobile Dryers',
     Crops: 'Paddy, Maize, Wheat, Soybean, Sunflower, Millet, Pulses, Oilseeds',
-    Capacity: '1 T – 70 T',
-    Dryingtime: 'Dries in 2.30 hrs* to 3 hrs* against 3 to 4 Days in the sun.',
-    Fuel: 'Diesel',
+    Capacity: ' 5 t per batch',
+    Dryingtime: 'Dries in 3 to 4 hrs against 24 to 48 hrs in the sun',
+    Fuel: 'Diesel or kerosene',
+    Locations : 'Installed in Andhra Pradesh',
     detailsRoute: '/mobilepaddydryers'
   },
   {
     Image: NylonSagoDryerImg,
-    title: 'Nylon Sago Dryer',
-    Type: 'Multi Layered Conveyor Bed',
+    title: 'Maize Seed Dryer',
+    Type: 'Flat-bed dryer for ',
     Category: 'Industrial and Processing',
-    Crops: '',
-    Capacity: '8 Bags to 28 Bags / hr (90kg/Bag)',
+    Crops: 'maize seed, dried to protect germination',
+    Capacity: '3 t per batch',
     Dryingtime: '',
-    Fuel: 'Wood / Biomass.'
+    Fuel: ' Wood or biomass fuel',
+    Locations : 'Installed in Tamil Nadu.'
   },
   {
     Image: TrayDryerImg,
@@ -88,61 +93,67 @@ const ProdData: Product[] = [
     Type: 'Tray dryer for herbs, leaves, fruit and vegetables',
     Category: 'Crop Dryers',
     Crops: 'Herbs, Leaves, Fruits & Vegetables',
-    Capacity: '50 to 300 kgs.',
-    Dryingtime: 'Drying time based on your product.',
+    Capacity: '50 to 300 kg',
+    Dryingtime: 'Drying me set to your product',
     Fuel: 'Wood or biomass fuel',
+    Locations : 'Installed in Nagaland and Sri Lanka',
     detailsRoute: '/traydryers'
   },
   {
     Image: CardomomDryerImg,
     title: 'Cardamom Dryer',
-    Type: 'Flat-bed dryer, mixer optional, for small and large cardamom and pepper.',
+    Type: 'Flat-bed dryer, mixer optional, for small and large cardamom and pepper',
     Category: 'Crop Dryers',
     Crops: 'Small & Large Cardamom, Pepper',
-    Capacity: '50 kg to 1.5 Ton.',
+    Capacity: '50 kg to 1.5 t',
     Dryingtime: 'Custom',
     Fuel: 'Biomass, diesel or firewood',
+    Locations : 'Installed in eight states, from Kerala to Arunachal Pradesh',
     detailsRoute: '/spices'
   },
   {
     Image: BabyDryerImg,
     title: 'Baby Dryer',
-    Type: 'Flat Bed',
+    Type: 'Flat-bed dryer',
     Category: 'Crop Dryers',
-    Crops: 'Ginger, turmeric',
+    Crops: 'Large cardamom, ginger, turmeric',
     Capacity: 'Compact 50 kg',
     Dryingtime: 'Custom',
-    Fuel: 'Firewood fuel.'
+    Fuel: 'Firewood fuel',
+    Locations : ' Installed in the North-East'
   },
   {
     Image: ChilliDryerImg,
     title: 'Chilli Dryer',
     Type: 'Flat-bed dryer',
     Category: 'Crop Dryers',
-    Crops: '',
-    Capacity: '2 to 4 Ton',
+    Crops: 'Red chilli',
+    Capacity: '2 to 4 t',
     Dryingtime: 'Custom',
-    Fuel: 'Firewood fuel'
+    Fuel: 'Firewood fuel',
+    Locations : '. Installed in Andhra Pradesh'
   },
   {
     Image: GroundnutDryerImg,
     title: 'Groundnut Dryer',
-    Type: 'Re-circulating dryer for groundnut.',
+    Type: 'Re-circulating dryer for groundnut',
     Category: 'Industrial and Processing',
     Crops: 'Groundnut',
-    Capacity: '7.5 Ton/Hr',
+    Capacity: '7.5 t/hr',
     Dryingtime: 'Custom',
-    Fuel: 'Fired by a firewood gasifier'
+    Fuel: 'Fired by a firewood gasifier',
+    Locations : 'Installed in Virudhunagar, Tamil Nadu'
   },
   {
     Image: FlashDryerImg,
     title: 'Flash Dryer',
     Type: 'Flash',
     Category: 'Industrial and Processing',
-    Crops: 'Flash dryer for starch and maize flour.',
-    Capacity: '1,000 to 1,500 kg/hr.',
-    Dryingtime: 'Very fast drying.',
-    Fuel: 'Runs on thermic fluid, biomass, firewood, fuel oil or gas.',
+    Crops: 'Flash dryer for starch and maize flour',
+    Capacity: '1,000 to 1,500 kg/hr',
+    Dryingtime: 'Very fast drying',
+    Fuel: 'Runs on thermic fluid, biomass, firewood, fuel oil or gas',
+    Locations : 'Installed in Tamil Nadu',
     detailsRoute: '/sagoflash'
   }
 ]
@@ -153,7 +164,8 @@ const SPECIFICATIONS = [
   { label: 'Crops', key: 'Crops' },
   { label: 'Capacity', key: 'Capacity' },
   { label: 'Drying time', key: 'Dryingtime' },
-  { label: 'Fuel', key: 'Fuel' }
+  { label: 'Fuel', key: 'Fuel' },
+   { label: 'Locations', key: 'Locations' }
 ] as const
 
 const MAX_COMPARE = 3
@@ -350,6 +362,9 @@ const ProductDetails = () => {
 
                         <dt className='text-white/80'>Fuel</dt>
                         <dd className='text-white'>{item.Fuel}</dd>
+
+                        <dt className='text-white/80'>Locations</dt>
+                        <dd className='text-white'>{item.Locations}</dd>
 
                       </dl>
 

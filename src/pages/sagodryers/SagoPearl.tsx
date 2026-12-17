@@ -78,25 +78,25 @@ const basic15: Product = {
   ],
 
   specifications: [
-    { label: 'Type', value: ' Continuous conveyor' },
+    { label: 'Type', value: ' Continuous conveyor dryer' },
     {
       label: 'Rated Capacity',
       value: '500 to 2,000 kg/hr (±10%) '
     },
-    { label: 'Input Moisture (Wet)', value: 'up to 40%' },
-    { label: 'Output Moisture (Dry)', value: '11%' },
+    { label: 'Input moisture', value: 'up to 40%' },
+    { label: 'Output moisture', value: '11%' },
     {
-      label: 'Fuel Type',
-      value: 'Firewood, furnace oil, biogas, coal or briquettes.'
+      label: 'Fuel',
+      value: 'Firewood, furnace oil, biogas, coal or briquettes'
     },
     {
-      label: 'Capacity Options',
+      label: 'Capacity options',
       value: '500, 1,000, 1,200, 1,500, 2,000 kg/hr'
     },
-    { label: 'Power Required', value: '10, 15, 19, 29 or 37 kW' },
+    { label: 'Power', value: '10, 15, 19, 29 or 37 kW' },
     {
       label: 'Series',
-      value: 'KDF - SG 0807 / KDF - SG 1012 / KDF - SG 1516 / KDF - SG 2122'
+      value: 'KDF-SG 0807, 1012, 1516, 2122'
     }
   ]
 }
@@ -155,7 +155,7 @@ export default function SagoPearl ({
           <div className='mx-auto max-w-6xl px-6 pt-10 md:px-0'>
             <a
               href='/products'
-              className='text-xs uppercase tracking-[0.2em] transition-colors'
+              className='text-xs  tracking-[0.2em] transition-colors'
             >
               ← All Dryers
             </a>
@@ -174,7 +174,7 @@ export default function SagoPearl ({
                   />
                 </div>
                 <p className='mt-3 text-xs tracking-widest'>
-                  KDF-SG sago conveyor dryer at Kardi Dryers
+                  KDF-SG sago conveyor dryer (reference image)
                 </p>
               </motion.div>
 
@@ -183,7 +183,7 @@ export default function SagoPearl ({
                 transition={{ ...fadeUp.transition, delay: 0.1 } as any}
                 className='flex flex-col justify-center lg:col-span-7'
               >
-                <p className='mb-5 text-sm font-medium tracking-[0.2em] uppercase '>
+                <p className='mb-5 text-sm font-medium tracking-[0.2em] '>
                   {product.category}
                 </p>
                 <h1
@@ -214,7 +214,7 @@ export default function SagoPearl ({
             </div>
           </section>
 
-           <section className='px-6 py-14 lg:px-12'>
+          <section className='px-6 py-14 lg:px-12'>
             <div className='max-w-6xl mx-auto'>
               <h2 className='text-3xl font-medium'>
                 Continuous conveyor drying
@@ -314,7 +314,7 @@ function SpecRow ({
 }) {
   return (
     <div className='grid gap-4 border-b border-[#D8D2C2] py-7 sm:grid-cols-[160px_1fr] sm:items-center'>
-      <span className='text-sm uppercase tracking-widest'>{label}</span>
+      <span className='text-sm  tracking-widest'>{label}</span>
       <div>{children}</div>
     </div>
   )

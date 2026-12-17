@@ -17,18 +17,18 @@ const Footer = () => {
       link: '/products'
     },
     { name: 'Services', link: '/services' },
-    { name: 'Videos', link: '/videos' },
-    { name: 'Contact us', link: '/contact' },
-    { name: 'Download Brochure', link: Brochure }
+    { name: 'Download Brochure', link: Brochure },
+        { name: 'Contact us', link: '/contact' }
   ]
 
   const ProductItem = [
+    
+    { name: 'Cardamom Dryers', link: '/spices' },
+    { name: 'Coffee Dryers', link: '/coffee-dryers' },
     {
-      name: 'Mobile Paddy Dryers',
+      name: 'Paddy Dryers',
       link: '/mobilepaddydryers'
     },
-    { name: 'Cardamom Dryers', link: '/spices' },
-    { name: 'Coffee Dryers', link: '/cofeedryers' },
     { name: 'Sago and Starch Dryers', link: '/sagopearl' },
     { name: 'Tray Dryers', link: '/traydryers' },
     { name: 'Custom Drying Systems ', link: '/custombuilt' }
@@ -200,8 +200,8 @@ const Footer = () => {
         </div>
         <div className='footer-bottom mt-10 border-t border-white/20 pt-6 flex flex-col md:flex-row items-center justify-between'>
           <p className='text-sm text-gray-300'>
-            © 2026 Kardi Dryers Pvt. Ltd. All rights reserved. Website by{' '}
-            <a href='https://prismadverto.com/' className='hover:underline'> Prism Adverto Pvt Ltd </a>
+            © 2026 Kardi Dryers Pvt. Ltd. All rights reserved. Website by 
+            <a href='https://prismadverto.com/' className='hover:underline'> Prism Adverto</a>
           </p>
 
           <div className='bt-left md:mt-0 mt-3'>
@@ -220,12 +220,7 @@ const Footer = () => {
                   <FaXTwitter /> X{' '}
                 </a>
               </li>
-              <li className='cursor-pointer hover:text-green-400 transition-all duration-300'>
-                <a href='https://youtu.be/N9-Nq5g_-uo?si=q83wvsdYXxZGgBRv'>
-                  {' '}
-                  <AiFillYoutube /> Youtube
-                </a>
-              </li>
+              
             </ul>
           </div>
         </div>
