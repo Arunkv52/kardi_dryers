@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Keep unfinished placeholder pages out of search results.
+Disallow: /blogsoon
+Disallow: /comesoon
+
+Sitemap: https://kardi-dryers.vercel.app/sitemap.xml

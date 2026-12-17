@@ -10,6 +10,7 @@ import greenPepper from '../../assets/products/coffee/crop-green-pepper.jpg'
 import blackPepper from '../../assets/products/coffee/crop-black-pepper.jpg'
 import KardiBackground from '../../components/KardiBackground'
 import CoffeImg from '../../assets/products/coffee-dryers.jpg'
+import { useEffect } from 'react'
 
 type Product = {
   slug: string
@@ -167,6 +168,36 @@ export default function CofeeDryers ({
 }: {
   product?: Product
 }) {
+
+   useEffect(() => {
+      // SEO Title
+      document.title = 'Coffee Dryers | Kardi Dryers'
+  
+      // Meta Description
+      const description =
+        'Discover the story of Kardi Dryers, our leadership, vision and journey in agricultural and industrial drying solutions since 2001.'
+  
+      let metaDescription = document.querySelector('meta[name="description"]')
+  
+      if (!metaDescription) {
+        metaDescription = document.createElement('meta')
+        metaDescription.setAttribute('name', 'description')
+        document.head.appendChild(metaDescription)
+      }
+  
+      metaDescription.setAttribute('content', description)
+  
+      // Canonical URL
+      let canonical = document.querySelector('link[rel="canonical"]')
+  
+      if (!canonical) {
+        canonical = document.createElement('link')
+        canonical.setAttribute('rel', 'canonical')
+        document.head.appendChild(canonical)
+      }
+  
+      canonical.setAttribute('href', 'https://kardi-dryers.vercel.app/about')
+    }, [])
   return (
     <>
       <KardiBackground>
@@ -411,30 +442,7 @@ export default function CofeeDryers ({
             </section>
           )}
 
-          {/* CTA band */}
-          <section id='enquire' className=' px-6 py-24 text-white lg:px-12'>
-            <motion.div
-              {...(fadeUp as any)}
-              className='mx-auto max-w-6xl text-center'
-            >
-              <h2
-                className='text-3xl md:text-4xl'
-                style={{ fontFamily: 'var(--font-serif, Georgia, serif)' }}
-              >
-                Want this dryer at your estate?
-              </h2>
-              <p className='mx-auto mt-4 max-w-xl text-white/60'>
-                Tell us your crop, volume and location. We'll recommend the
-                right setup.
-              </p>
-              <a
-                href='/contact'
-                className='mt-9 inline-block bg-[#A6824F] px-8 py-4 text-sm tracking-wider text-[#15140F] transition-colors duration-300 hover:bg-white'
-              >
-                Get a Quote
-              </a>
-            </motion.div>
-          </section>
+         
         </main>
         <Footer />
       </KardiBackground>

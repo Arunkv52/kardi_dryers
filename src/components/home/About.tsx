@@ -17,7 +17,7 @@ const companyStats = [
   },
   {
     value: '8+',
-    title: ' Indian States & International Presence',
+    title: 'Indian states',
     icon: Globe
   },
   {
@@ -49,7 +49,7 @@ const About = () => {
               and processors in India and abroad. Our engineering protects
               harvest quality and cuts drying losses.
             </h2>
-            <p className='py-4'>Find the right dryer for your crop, climate and capacity.</p>
+            <Link  to='/about' className='inline-flex py-3 underline'>Our Story</Link>
           </div>
           <div>
             <Link

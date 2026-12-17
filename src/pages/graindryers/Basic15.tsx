@@ -3,6 +3,8 @@ import Navbar from '../../components/Navbar'
 import Footer from '../../components/Footer'
 import ProdImage from '../../assets/products/Kardi-Dryers.jpg'
 import KardiBackgroundGray from '../../components/KardiBackgroundGray'
+import { useEffect } from 'react'
+import Brochure from '../../assets/brochure/Kardi Dryers - A4_final.pdf'
 
 type Product = {
   slug: string
@@ -78,15 +80,14 @@ const basic15: Product = {
   ],
 
   specifications: [
-
     { label: 'Height', value: '3975 mm' },
     { label: 'Width', value: '2010 mm' },
     { label: 'Total Length', value: '5718 mm' },
     { label: 'Weight', value: '1500 kg' },
-    { label: 'Power Required', value: '10 kW (25 PTO HP)' },
+    { label: 'Power Required', value: '10 kW (25 PTO HP or 3 Phase Power Supply)' },
     { label: 'Batch Capacity (Maize)', value: '1.25 Ton' },
     { label: 'Batch Capacity (Paddy)', value: '1 Ton' },
-    { label: 'Average Daily Output (Paddy)', value: '8* Ton/Day' },
+    { label: 'Average Daily Output (Paddy)', value: '12* Ton/Day' },
     { label: 'Average Daily Output (Maize)', value: '10* Ton/Day' },
     { label: 'Electric Motors', value: '5' },
     { label: 'Fan Type', value: 'Centrifugal' },
@@ -109,6 +110,35 @@ export default function ProductPage ({
 }: {
   product?: Product
 }) {
+  useEffect(() => {
+    // SEO Title
+    document.title = 'Basic 15 Mobile Paddy Dryer | Kardi Dryers'
+
+    // Meta Description
+    const description =
+      'Discover the story of Kardi Dryers, our leadership, vision and journey in agricultural and industrial drying solutions since 2001.'
+
+    let metaDescription = document.querySelector('meta[name="description"]')
+
+    if (!metaDescription) {
+      metaDescription = document.createElement('meta')
+      metaDescription.setAttribute('name', 'description')
+      document.head.appendChild(metaDescription)
+    }
+
+    metaDescription.setAttribute('content', description)
+
+    // Canonical URL
+    let canonical = document.querySelector('link[rel="canonical"]')
+
+    if (!canonical) {
+      canonical = document.createElement('link')
+      canonical.setAttribute('rel', 'canonical')
+      document.head.appendChild(canonical)
+    }
+
+    canonical.setAttribute('href', 'https://kardi-dryers.vercel.app/about')
+  }, [])
   return (
     <>
       <KardiBackgroundGray>
@@ -180,13 +210,13 @@ export default function ProductPage ({
             {...(fadeUp as any)}
             className='border-y border-[#D8D2C2] bg-white/40'
           >
-            <div className='mx-auto grid max-w-6xl grid-cols-1 divide-y divide-[#D8D2C2] px-6 sm:grid-cols-3 sm:divide-y-0 sm:divide-x lg:px-12'>
+            <div className='mx-auto grid max-w-6xl grid-cols-1 divide-y divide-[#D8D2C2] px-6 sm:grid-cols-2 sm:divide-y-0 sm:divide-x lg:px-12'>
               <StatBlock value={product.capacityRange} label='Capacity' />
               <StatBlock
                 value={`${product.dryingTimeHrs} * hrs`}
                 label='Drying Time depends on ambient temperature'
               />
-              <StatBlock value='6.0 x' label='Faster than sun drying' />
+              
             </div>
           </motion.section>
 
@@ -236,34 +266,23 @@ export default function ProductPage ({
                   </SpecRow>
                 ))}
               </div>
+              <p className='mt-4 text-sm text-white'>
+                * Average daily output assumes 24-hour operation, paddy moisture
+                from 22% to 11% and maize from 28% to 14%; subject to ambient
+                temperature, climate, grain moisture, manpower and external
+                resource availability.
+              </p>
+              <a
+                href={Brochure}
+                download
+                className='mt-5 inline-block rounded bg-white px-5 py-3 text-[#135846] font-semibold'
+              >
+                Download Basic Range Spec Sheet (PDF)
+              </a>
             </div>
           </section>
 
-          {/* CTA band */}
-          <section
-            id='enquire'
-            className='bg-white px-6 py-24 text-black lg:px-12'
-          >
-            <motion.div
-              {...(fadeUp as any)}
-              className='mx-auto max-w-6xl text-center'
-            >
-              <h2 className='text-3xl md:text-4xl'>
-                Want this dryer on your farm?
-              </h2>
-              <p className='mx-auto mt-4 max-w-xl text-black/60'>
-                Tell us your crop, volume and location. We'll recommend the
-                right configuration.
-                
-              </p>
-              <a
-                href='/contact'
-                className='mt-9 inline-block bg-[#145947] text-white px-8 py-4 text-sm tracking-wider  transition-colors duration-300  hover:text-white hover:bg-black'
-              >
-                Get a Quote
-              </a>
-            </motion.div>
-          </section>
+          
           <Footer />
         </main>
       </KardiBackgroundGray>
@@ -280,9 +299,7 @@ function StatBlock ({ value, label }: { value: string; label: string }) {
       >
         {value}
       </span>
-      <span className='text-xs tracking-[0.15em] text-white'>
-        {label}
-      </span>
+      <span className='text-xs tracking-[0.15em] text-white'>{label}</span>
     </div>
   )
 }

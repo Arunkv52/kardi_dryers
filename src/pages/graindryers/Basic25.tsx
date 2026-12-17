@@ -4,6 +4,9 @@ import Footer from '../../components/Footer'
 import ProdImage from '../../assets/products/Kardi-Dryers.jpg'
 import KardiBackgroundGray from '../../components/KardiBackgroundGray'
 import Certificates from './Certificates'
+import { useEffect } from 'react'
+import Brochure from '../../assets/brochure/Kardi Dryers - A4_final.pdf'
+
 
 type Product = {
   slug: string
@@ -83,17 +86,17 @@ const basic25: Product = {
     { label: 'Width', value: '2903 mm' },
     { label: 'Total Length', value: '6105 mm' },
     { label: 'Weight', value: '2000 Kg' },
-    { label: 'Power Required', value: '11.2KW (30 PTO HP)' },
+    { label: 'Power Required', value: '11.2 kW (30 PTO HP or 3 Phase Power Supply)' },
     { label: 'Batch Capacity (Maize)', value: '2.5 Ton' },
     { label: 'Batch Capacity (Paddy)', value: '2 Ton' },
 
     {
       label: 'Average Daily Output (Paddy)',
-      value: '12* Ton/Day'
+      value: '12* tonnes/day'
     },
     {
       label: 'Average Daily Output (Maize)',
-      value: '15* Ton/Day'
+      value: '15* tonnes/day'
     },
     { label: 'Electric Motors', value: '5' },
     { label: 'Fan Type', value: 'Centrifugal' },
@@ -119,8 +122,39 @@ export default function ProductPage ({
 }: {
   product?: Product
 }) {
-  const speedMultiple = product.sunDriedHrs / product.dryingTimeHrs
+ 
 
+
+  
+    useEffect(() => {
+        // SEO Title
+        document.title = 'Basic 25 Mobile Paddy Dryer | Kardi Dryers'
+    
+        // Meta Description
+        const description =
+          'Discover the story of Kardi Dryers, our leadership, vision and journey in agricultural and industrial drying solutions since 2001.'
+    
+        let metaDescription = document.querySelector('meta[name="description"]')
+    
+        if (!metaDescription) {
+          metaDescription = document.createElement('meta')
+          metaDescription.setAttribute('name', 'description')
+          document.head.appendChild(metaDescription)
+        }
+    
+        metaDescription.setAttribute('content', description)
+    
+        // Canonical URL
+        let canonical = document.querySelector('link[rel="canonical"]')
+    
+        if (!canonical) {
+          canonical = document.createElement('link')
+          canonical.setAttribute('rel', 'canonical')
+          document.head.appendChild(canonical)
+        }
+    
+        canonical.setAttribute('href', 'https://kardi-dryers.vercel.app/about')
+      }, [])
   return (
     <>
       <KardiBackgroundGray>
@@ -195,16 +229,13 @@ export default function ProductPage ({
             {...(fadeUp as any)}
             className='border-y border-[#D8D2C2] bg-white/40'
           >
-            <div className='mx-auto grid max-w-6xl grid-cols-1 divide-y divide-[#D8D2C2] px-6 sm:grid-cols-3 sm:divide-y-0 sm:divide-x lg:px-12'>
+            <div className='mx-auto grid max-w-6xl grid-cols-1 divide-y divide-[#D8D2C2] px-6 sm:grid-cols-2 sm:divide-y-0 sm:divide-x lg:px-12'>
               <StatBlock value={product.capacityRange} label='Capacity' />
               <StatBlock
                 value={`${product.dryingTimeHrs} * hrs`}
                 label='Drying Time depends on ambient temperature'
               />
-              <StatBlock
-                value={`${speedMultiple.toFixed(1)}×`}
-                label=' Faster than sun drying'
-              />
+              
             </div>
           </motion.section>
 
@@ -251,6 +282,19 @@ export default function ProductPage ({
                   </SpecRow>
                 ))}
               </div>
+               <p className='mt-4 text-sm text-white'>
+                * Average daily output assumes 24-hour operation, paddy moisture
+                from 22% to 11% and maize from 28% to 14%; subject to ambient
+                temperature, climate, grain moisture, manpower and external
+                resource availability.
+              </p>
+              <a
+                href={Brochure}
+                download
+                className='mt-5 inline-block rounded bg-white px-5 py-3 text-[#135846] font-semibold'
+              >
+                Download Basic Range Spec Sheet (PDF)
+              </a>
             </div>
           </section>
           <section>

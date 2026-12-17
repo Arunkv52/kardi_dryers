@@ -1,12 +1,12 @@
 import { Link } from 'react-router'
 import Logo from '../assets/logo/logo.png'
-import Button from './myui/Button'
 import { RiFacebookFill } from 'react-icons/ri'
 import { BsInstagram } from 'react-icons/bs'
 import { FaXTwitter } from 'react-icons/fa6'
 import { AiFillYoutube } from 'react-icons/ai'
 import Brochure from '../assets/brochure/Kardi Dryers - A4_final.pdf'
 import { FaWhatsapp } from 'react-icons/fa'
+import LeadQuoteForm from './LeadQuoteForm'
 
 const Footer = () => {
   const FooterItem = [
@@ -18,7 +18,6 @@ const Footer = () => {
     },
     { name: 'Services', link: '/services' },
     { name: 'Videos', link: '/videos' },
-    { name: 'News', link: '/blogsoon' },
     { name: 'Contact us', link: '/contact' },
     { name: 'Download Brochure', link: Brochure }
   ]
@@ -31,9 +30,8 @@ const Footer = () => {
     { name: 'Cardamom Dryers', link: '/spices' },
     { name: 'Coffee Dryers', link: '/cofeedryers' },
     { name: 'Sago and Starch Dryers', link: '/sagopearl' },
-    { name: 'Vegetables, Herbs and Leaves ', link: '/comesoon' },
-    { name: 'Dehydrators ', link: '/custombuilt' },
-    { name: 'Chilli / Groundnut Dryers', link: '/custombuilt' }
+    { name: 'Tray Dryers', link: '/traydryers' },
+    { name: 'Custom Drying Systems ', link: '/custombuilt' }
   ]
 
   return (
@@ -63,21 +61,25 @@ const Footer = () => {
             </div>
 
             {/* Content */}
-            <div className='relative z-10 max-w-3xl'>
-              <h1 className='text-white text-4xl md:text-4xl leading-tight font-light md:mt-0 mt-5'>
-                Dry smarter.
-                <span className='text-[#ff5938]'>
-                  <strong> Protect quality. </strong>
-                </span>
-                Grow with confidence.
-              </h1>
-            </div>
+            <div className='flex flex-col'>
+              <div className='relative z-10 max-w-3xl pb-5'>
+                <p className='text-white text-4xl md:text-4xl leading-tight font-light md:mt-0 mt-5'>
+                  Dry smarter.
+                  <span className='text-[#ff5938]'>
+                    <strong> Protect quality. </strong>
+                  </span>
+                  Grow with confidence.
+                </p>
+              </div>
 
-            {/* Button */}
-            <div className='relative z-10 mt-10 md:mt-0'>
-              <Link to='/contact'>
-                <Button text='Get a Quote' variant='orange' />
-              </Link>
+              {/* Button */}
+              <div className='relative z-10 w-full'>
+                <LeadQuoteForm
+                  compact
+                  title='Talk to an Engineer'
+                  action='Talk to an Engineer'
+                />
+              </div>
             </div>
           </div>
         </section>
@@ -96,7 +98,7 @@ const Footer = () => {
 
             {FooterItem.map(item => (
               <ul key={item.name} className='text-white text-base'>
-                <li className='mb-0'>
+                <li className='mb-1'>
                   {item.name === 'Download Brochure' ? (
                     <a
                       href={item.link}
@@ -124,7 +126,7 @@ const Footer = () => {
             {ProductItem.map(item => (
               <>
                 <ul className='text-white text-base'>
-                  <li key={item.name} className='mb-0'>
+                  <li key={item.name} className='mb-1'>
                     <Link
                       to={item.link}
                       className='cursor-pointer text-sm transition-all duration-300 hover:text-[#ff5938]'
@@ -141,38 +143,57 @@ const Footer = () => {
             <ul className='text-white text-base'>
               <li className='mb-2 text-sm text-white/80'>Registered Office</li>
               <li className='mb-2 text-sm cursor-pointer  hover:text-[#ff5938] transition-all duration-300'>
-                284, Avvai Shanmugam Salai, Gopalapuram, <br /> Chennai 600 086
+                284, Avvai Shanmugam Salai, Gopalapuram, <br /> Chennai –
+                600086, INDIA
               </li>
             </ul>
             <ul className='text-white text-base'>
               <li className='mb-2 text-sm text-white/80'>Admin Office</li>
               <li className='mb-2 text-sm cursor-pointer  hover:text-[#ff5938] transition-all duration-300'>
                 SP79, 1<sup>st</sup> Floor, 1<sup>st</sup> Main Road, Ambattur
-                Industrial Estate, Ambattur, Chennai – 600058
+                Industrial Estate, Ambattur, Chennai – 600058, INDIA
               </li>
             </ul>
             <ul className='text-white text-base'>
               <li className='mb-2 text-sm text-white/80'>Factory</li>
               <li className='mb-2 text-sm cursor-pointer  hover:text-[#ff5938] transition-all duration-300'>
                 No. 16, AUETAA Industrial Estate, Morai, Veerapuram, Chennai –
-                600055
+                600055, INDIA
               </li>
             </ul>
 
             <ul className='text-white text-base md:mt-5'>
-              <li className='mb-2 text-sm text-white/80'>Call us</li>
+              <li className='mb-2 text-sm text-white/80'>Call</li>
               <li className='mb-2 text-sm cursor-pointer  hover:text-[#ff5938] transition-all duration-300'>
-                Phone : +91 97916 64050
+                <a href='tel:+919791664050' className='hover:underline'>
+                  +91 97916 64050
+                </a>
+              </li>
+
+              <li className='mb-2 text-sm cursor-pointer  hover:text-[#ff5938] transition-all duration-300'>
+                <a href='tel:+919094013375' className='hover:underline'>
+                  +91 90940 13375
+                </a>
+              </li>
+            </ul>
+            <ul className='text-white text-base md:mt-5'>
+              <li className='mb-2 text-sm text-white/80'>Email</li>
+              <li className='mb-2 text-sm cursor-pointer  hover:text-[#ff5938] transition-all duration-300'>
+                <a href='mailto:sales@kardidryers.com'>sales@kardidryers.com</a>
               </li>
               <li className='mb-2 text-sm cursor-pointer  hover:text-[#ff5938] transition-all duration-300'>
-                Phone : +91 94449 25940
+                <a href='mailto:info@kardidryers.com'>info@kardidryers.com</a>
               </li>
+            </ul>
+
+            <ul className='text-white text-base md:mt-5'>
               <li className='mb-2 text-sm cursor-pointer  hover:text-[#ff5938] transition-all duration-300'>
-                Phone : +91 90940 13375
-              </li>
-              <li className='mb-2 text-sm cursor-pointer  hover:text-[#ff5938] transition-all duration-300'>
-                Email: sales@kardidryers.com & info@kardidryers.com,
-                vijayakumar@kardidryers.com
+                <a
+                  className='block py-2 hover:underline'
+                  href='https://www.kardidryers.com'
+                >
+                  www.kardidryers.com
+                </a>
               </li>
             </ul>
           </div>
@@ -180,7 +201,7 @@ const Footer = () => {
         <div className='footer-bottom mt-10 border-t border-white/20 pt-6 flex flex-col md:flex-row items-center justify-between'>
           <p className='text-sm text-gray-300'>
             © 2026 Kardi Dryers Pvt. Ltd. All rights reserved. Website by{' '}
-            <a href='www.prismadverto.com'> Prism Adverto Pvt Ltd </a>
+            <a href='https://prismadverto.com/' className='hover:underline'> Prism Adverto Pvt Ltd </a>
           </p>
 
           <div className='bt-left md:mt-0 mt-3'>
@@ -216,8 +237,6 @@ const Footer = () => {
           </div>
         </a>
       </div>
-
-
     </>
   )
 }

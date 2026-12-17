@@ -1,5 +1,6 @@
 import Footer from '../components/Footer'
 import KardiBackground from '../components/KardiBackground'
+import LeadQuoteForm from '../components/LeadQuoteForm-custom'
 import Navbar from '../components/Navbar'
 
 const displayFont = { fontFamily: "'Fraunces', ui-serif, Georgia, serif" }
@@ -27,7 +28,7 @@ export default function CustomBuiltPage () {
           </header>
 
           {/* ---------------- Intro + stat strip ---------------- */}
-          <section className='mx-auto max-w-3xl px-6 pt-14 md:px-0 text-center '>
+          <section className='mx-auto max-w-4xl px-6 pt-14 md:px-0 text-center '>
             <p className='text-xs font-medium tracking-[0.2em] text-[#E2572B]'>
               CUSTOM ENGINEERED
             </p>
@@ -37,17 +38,17 @@ export default function CustomBuiltPage () {
             >
               Custom Built
             </h2>
-            <p className='mt-4 max-w-2xl text-sm leading-relaxed  md:text-base text-white'>
-             Share your crop, scale and fuel and we will reply within one business day
+            <p className='mt-4 mx-auto max-w-2xl text-sm leading-relaxed text-center  md:text-base text-white'>
+              Every harvest is different. Tell us your crop, scale and fuel, and we will design the dryer around them, using the same proven engineering as our standard range.
             </p>
-            <div className='mt-3 flex flex-wrap items-center justify-center gap-3'>
-              <a
-                href='/contact'
-                className='rounded-sm border bg-white px-6 py-3 text-sm font-medium transition hover:border-black/30'
-              >
-                Send Brief
-              </a>
-            </div>
+            <section id='brief' className='px-6 py-14'>
+              <LeadQuoteForm
+                includeFuel
+                includeLocation
+                title='Ready to start? Share your crop, scale and fuel'
+                action='Send Brief'
+              />
+            </section>
           </section>
 
           <section className='bg-white'>
@@ -55,8 +56,14 @@ export default function CustomBuiltPage () {
               <div className='grid grid-cols-1 divide-y divide-black/8 sm:grid-cols-3 sm:divide-x sm:divide-y-0'>
                 {[
                   { big: '3 inputs', small: 'Crop, scale, fuel' },
-                  { big: '100%', small: ' Written spec sheet for your project' },
-                  { big: 'Nationwide', small: ' Install and service across India' }
+                  {
+                    big: 'Written specs',
+                    small: ' Written spec sheet for your project'
+                  },
+                  {
+                    big: 'Nationwide',
+                    small: ' Install and service across India'
+                  }
                 ].map(s => (
                   <div key={s.small} className='px-6 py-10 text-center'>
                     <p className='text-2xl md:text-3xl' style={displayFont}>
@@ -70,25 +77,6 @@ export default function CustomBuiltPage () {
               </div>
             </div>
           </section>
-
-          {/* <section className='bg-[#0B1912] px-6 py-20 text-center md:py-24'>
-            <h2
-              className='mx-auto max-w-xl text-3xl text-white md:text-4xl'
-              style={displayFont}
-            >
-              Ready to bring this to your facility?
-            </h2>
-            <p className='mx-auto mt-3 max-w-md text-sm text-white/60'>
-              Send us your build above and our team will follow up within one
-              business day.
-            </p>
-            <a
-              href='/contact'
-              className='mt-8 inline-block rounded-sm bg-[#C08A3E] px-7 py-3 text-sm font-medium text-white transition hover:bg-[#a97733]'
-            >
-              Talk to our team
-            </a>
-          </section> */}
         </div>
         <div>
           {/* Footer */}

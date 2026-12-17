@@ -22,8 +22,9 @@ const Vision = () => {
                 post-harvest loss.
               </p>
               <p className='text-justify'>
-                4,000+ installations, from 50 kg/batch units to 170 T/batch
-                system, in India, Sri Lanka, Africa, the Middle East and beyond.
+                4,000+ installations, from 50 kg/hr units to 170 tonnes/day
+                systems, in India, Sri Lanka, Africa, the Middle East and
+                beyond.
               </p>
             </div>
           </div>

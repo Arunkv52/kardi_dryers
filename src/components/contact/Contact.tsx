@@ -3,15 +3,16 @@ import EnquiryForm from './EnquiryForm'
 
 /* ---------- content (edit here) ---------- */
 const HEAD_OFFICE =
-  '284, Avvai Shanmugam Salai, Gopalapuram, Chennai 600 086, Tamil Nadu, India'
+  '284, Avvai Shanmugam Salai, Gopalapuram, Chennai – 600086, INDIA'
+  const ADMIN =
+  'SP79, 1st Floor, 1st Main Road, Ambattur Industrial Estate, Ambattur, Chennai – 600058, INDIA'
 const FACTORY =
-  ' No. 16, AUETAA Industrial Estate, Morai, Veerapuram, Chennai – 600055'
+  'No. 16, AUETAA Industrial Estate, Morai, Veerapuram, Chennai – 600055, INDIA'
 const PHONE_DISPLAY = '+91 97916 64050'
-const PHONE_TEL = '+919791664050'
+const PHONE_TEL = '+91 97916 64050'
 const PHONE_DISPLAY1 = '+91 90940 13375'
 const PHONE_TEL1 = '+919094013375'
 const WHATSAPP_NUMBER = '919791664050'
-const EMAIL0 = 'vijayakumar@kardidryers.com'
 const EMAIL = 'sales@kardidryers.com'
 const EMAIL1 = 'info@kardidryers.com'
 const MAP_SRC = `https://www.google.com/maps?q=${encodeURIComponent(
@@ -122,8 +123,11 @@ export default function Contact () {
                   </h3>
 
                   <div className='mt-8 flex flex-col gap-8'>
-                    <InfoRow icon={<PinIcon />} label='Head Office'>
+                    <InfoRow icon={<PinIcon />} label='Registered Office'>
                       {HEAD_OFFICE}
+                    </InfoRow>
+                    <InfoRow icon={<PinIcon />} label='Admin Office'>
+                      {ADMIN}
                     </InfoRow>
                     <InfoRow icon={<PinIcon />} label='Factory'>
                       {FACTORY}
@@ -144,9 +148,7 @@ export default function Contact () {
                     </a>
                   </InfoRow>
                   <InfoRow icon={<MailIcon />} label='Email'>
-                   <a href={`mailto:${EMAIL}`} className='hover:underline'>
-                      {EMAIL0} <br />
-                    </a> 
+                   
                     <a href={`mailto:${EMAIL}`} className='hover:underline'>
                       {EMAIL}
                     </a> <br />

@@ -64,7 +64,7 @@ const menuItems: MenuItem[] = [
       {
         name: 'Coffee',
 
-        children: [{ name: 'Coffee Dryers', link: '/cofeedryers' }]
+        children: [{ name: 'Coffee Dryers', link: '/coffee-dryers' }]
       },
 
       {
@@ -87,24 +87,19 @@ const menuItems: MenuItem[] = [
       },
 
       {
-        name: 'Dehydrators',
+        name: 'Custom Build Dryers',
+        link: '/custombuilt'
 
-        children: [{ name: 'Custom-Built Dryers', link: '/custombuilt' }]
+        
       },
 
-      {
-        name: 'Chilli / Groundnut',
-
-        children: [{ name: 'Custom-Built Dryers', link: '/custombuilt' }]
-      }
+      
     ]
   },
 
   { name: 'Services', link: '/services' },
 
-  { name: 'Videos', link: '/videos' },
-
-  { name: 'News', link: '/blogsoon' }
+  { name: 'Videos', link: '/videos' }
 ]
 
 const isExternal = (url?: string) => !!url && /^https?:\/\//i.test(url)

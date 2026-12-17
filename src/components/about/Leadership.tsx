@@ -8,19 +8,19 @@ const Leadership = () => {
       Image: FounderImg,
       OwnerName: 'K M Manikandan',
       Role: 'Founder and Managing Director',
-      desc: "An agriculturist and technocrat possessing expertise in Heat & Mass Transfer, Mr. Manikandan started his journey by developing the world's first small-scale dryer for high-value crops like cardamom and pepper. An alumnus of PSG College of Technology, Coimbatore, he holds a degree in Mechanical Engineering with over 4 decades of experience in technology development, global marketing & sales."
+      desc: 'Agriculturist and heat-and-mass-transfer specialist. Built the first small-scale dryer for cardamom and pepper. Mechanical engineer (PSG College of Technology, Coimbatore) with 40+ years in technology development and global sales.'
     },
     {
       Image: BalanImg,
       OwnerName: 'M S Balan',
       Role: 'Director',
-      desc: 'A Mechanical Engineer and Fellow of the Institution of Engineers of India (FIE) with 5 decades of experience in marketing, sales, business strategies & development. He has held senior management roles for marketing, planning & strategizing in various MNCs across cement, power, steel, chemicals & fertiliser industries, and has been mentoring youngsters & entrepreneurs throughout his long career.'
+      desc: 'Mechanical engineer and Fellow of the Institution of Engineers (India). 50 years in marketing, sales and strategy, including senior roles at multinationals in cement, power, steel, chemicals and fertiliser. A long-time mentor to young entrepreneurs.'
     },
     {
       Image: DilipImg,
       OwnerName: 'P Dilipan',
       Role: 'General Manager, Marketing, Sales and Business Development',
-      desc: 'A Mechanical Engineer from Government College of Technology, Coimbatore, with 28 years of experience in marketing & sales, program & product life cycle management, business development & strategies, and CRM across GE Consumer & Industrial (USA), Boston Scientific (USA), KLA-Tencor (USA), HCL Technologies & Americas.'
+      desc: 'Mechanical engineer (Government College of Technology, Coimbatore) with 28 years in marketing, sales, product lifecycle, business development and CRM at GE, Boston Scientific, KLA-Tencor and HCL Technologies.'
     }
   ]
 

@@ -1,71 +1,51 @@
-import ServiceImage from '../../assets/Home/hero-sections.jpg'
-
-const Service = () => {
-  const Cardservice = [
-    {
-      title: 'Trusted Industry Expertise',
-      desc: ' Over 20 years of innovation with 4,000+ installations serving farmers and processors worldwide.'
-    },
-    {
-      title: 'Customized Drying Systems',
-      desc: 'Tailored solutions designed for different crops, capacities, climates, and fuel requirements.'
-    },
-    {
-      title: 'Energy Efficient Technology',
-      desc: 'Advanced drying solutions engineered to reduce fuel consumption while maintaining consistent drying quality.'
-    },
-    {
-      title: 'Advanced Crop Protection Solutions',
-      desc: 'Preserve product quality, color, aroma, and moisture balance with uniform drying performance.'
-    }
-  ]
-
+import { Award, Settings, Flame, ShieldCheck } from 'lucide-react'
+const benefits = [
+  {
+    title: 'Proven Experience',
+    desc: '25 years and 4,000+ installations.',
+    icon: Award
+  },
+  {
+    title: 'Made to Order',
+    desc: 'Sized for your crop, capacity, climate and fuel.',
+    icon: Settings
+  },
+  {
+    title: 'Lower Fuel Cost',
+    desc: 'Designed to use less fuel without compromising quality.',
+    icon: Flame
+  },
+  {
+    title: 'Even Drying',
+    desc: 'Keeps colour, aroma and moisture balance consistent.',
+    icon: ShieldCheck
+  }
+]
+export default function Service () {
   return (
-    <>
-      {/* Service Highlight */}
-      <section className='text-2xl md:my-20 my-20'>
-        <div className='md:flex flex-row'>
-          <div className='md:w-1/2 w-full service-section'>
-            <img src={ServiceImage} alt='' className='w-full md:h-dvh ' />
-          </div>
-          <div className='md:w-1/2 w-full md:p-10 p-5'>
-            <h2 className='md:text-6xl text-4xl text-white'>
-              We deliver advanced agricultural{' '}
-              <span className='text-white/50'>
-                <strong>Drying solutions</strong>
-              </span>{' '}
-            </h2>
-            <p className='text-base font-light mt-5 text-white'>
-              Kardi Dryers designs, manufactures, and supports high-performance
-              drying systems for agricultural commodities across diverse
-              climates and farming conditions. Our solutions help farmers and
-              processors improve product quality, reduce post-harvest losses,
-              and achieve efficient, reliable drying operations.
-            </p>
-            <div className='md:relative md:right-190 md:top-10'>
-              <div className='md:grid md:grid-cols-4 md:gap-90 grid grid-cols-1 gap-10 mt-10'>
-                {Cardservice.map(item => (
-                  <>
-                    <div className='w-87.5 h-62.5 border border-[#083326] rounded-[35px] p-8 bg-white/70'>
-                      {/* Content */}
-                      <div className='mt-5'>
-                        <h2 className='text-2xl font-medium text-black/80 leading-none'>
-                          {item.title}
-                        </h2>
-                        <p className='mt-5 text-base leading-5 text-black font-normal'>
-                          {item.desc}
-                        </p>
-                      </div>
-                    </div>
-                  </>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </>
+    <section className='text-white px-5 py-16 md:px-10 bg-[#031c14]'>
+      <p className='text-sm font-semibold uppercase tracking-widest text-white/80'>
+        Why Kardi
+      </p>
+      <h2 className='mt-3 text-4xl md:text-5xl'>
+        Drying solutions built for the farm
+      </h2>
+      <p className='mt-4 max-w-2xl'>
+        We design, build and service dryers for crops grown in many climates, so
+        you lose less after harvest and dry reliably every batch.
+      </p>
+      <div className='mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4'>
+        {benefits.map(({ title, desc, icon: Icon }) => (
+          <article
+            key={title}
+            className='rounded-3xl bg-white p-6 text-[#031c14]'
+          >
+            <Icon aria-hidden='true' className='text-[#52813b]' size={28} />
+            <h3 className='mt-4 text-xl font-semibold'>{title}</h3>
+            <p className='mt-3'>{desc}</p>
+          </article>
+        ))}
+      </div>
+    </section>
   )
 }
-
-export default Service

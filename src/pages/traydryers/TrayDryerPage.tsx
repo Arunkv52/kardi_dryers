@@ -3,6 +3,8 @@ import Navbar from '../../components/Navbar'
 import Footer from '../../components/Footer'
 import KardiBackground from '../../components/KardiBackground'
 import TrayImg from '../../assets/products/trap.png'
+import { useEffect } from 'react'
+
 
 type Product = {
   slug: string
@@ -32,7 +34,10 @@ const trayDryer: Product = {
   imageCaption: 'Tray dryer by Kardi Dryers',
 
   specifications: [
-    { label: 'Type', value: 'Tray dryer for herbs, leaves, fruit and vegetables' },
+    {
+      label: 'Type',
+      value: 'Tray dryer for herbs, leaves, fruit and vegetables'
+    },
     { label: 'Crops', value: 'Herbs, Leaves, Fruits & Vegetables' },
     { label: 'Capacity', value: '50 to 300 kgs.' },
     { label: 'Drying time', value: 'Drying time based on your product.' },
@@ -56,11 +61,39 @@ export default function TrayDryerPage ({
   const visibleSpecs = product.specifications.filter(
     spec => spec.value.trim() !== ''
   )
+  useEffect(() => {
+    // SEO Title
+    document.title = 'Tray Dryers | Kardi Dryers'
 
+    // Meta Description
+    const description =
+      'Discover the story of Kardi Dryers, our leadership, vision and journey in agricultural and industrial drying solutions since 2001.'
+
+    let metaDescription = document.querySelector('meta[name="description"]')
+
+    if (!metaDescription) {
+      metaDescription = document.createElement('meta')
+      metaDescription.setAttribute('name', 'description')
+      document.head.appendChild(metaDescription)
+    }
+
+    metaDescription.setAttribute('content', description)
+
+    // Canonical URL
+    let canonical = document.querySelector('link[rel="canonical"]')
+
+    if (!canonical) {
+      canonical = document.createElement('link')
+      canonical.setAttribute('rel', 'canonical')
+      document.head.appendChild(canonical)
+    }
+
+    canonical.setAttribute('href', 'https://kardi-dryers.vercel.app/about')
+  }, [])
   return (
     <>
       <KardiBackground>
-       {/* Banner */}
+        {/* Banner */}
         <div>
           <img
             src={product.heroImage}
@@ -136,10 +169,7 @@ export default function TrayDryerPage ({
           </section>
 
           {/* Specifications */}
-          <section
-            id='specifications'
-            className='px-6 py-16 md:py-24 lg:px-12'
-          >
+          <section id='specifications' className='px-6 py-16 md:py-24 lg:px-12'>
             <div className='mx-auto max-w-6xl'>
               <motion.p
                 {...(fadeUp as any)}

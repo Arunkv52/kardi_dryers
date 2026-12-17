@@ -1,15 +1,10 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import Footer from '../components/Footer'
 import Navbar from '../components/Navbar'
 import KardiBackgroundGray from '../components/KardiBackground'
 
-
-type Category =
-  | 'Field Notes'
-  | 'Product Deep Dives'
-  | 'Farmer Stories'
-
+type Category = 'Field Notes' | 'Product Deep Dives' | 'Farmer Stories'
 
 type Article = {
   id: string
@@ -19,8 +14,6 @@ type Article = {
   excerpt: string
   readTime: string
 }
-
-
 
 const ARTICLES: Article[] = [
   {
@@ -50,17 +43,15 @@ const ARTICLES: Article[] = [
     excerpt:
       'Alongside its expanded manufacturing base in Kerala, Kardi Dryers opened the Kardi Cardamom Curing House — a community drying centre giving smallholder spice growers shared access to high-value crop drying equipment.',
     readTime: '2 min read'
-  },
- 
+  }
 ]
 
 const CATEGORIES: Array<'All' | Category> = [
   'All',
- 
+
   'Field Notes',
   'Product Deep Dives',
-  'Farmer Stories',
- 
+  'Farmer Stories'
 ]
 
 const fadeUp = {
@@ -73,12 +64,38 @@ const fadeUp = {
 export default function NewsroomPage () {
   const [active, setActive] = useState<'All' | Category>('All')
 
-
-
   const visible =
     active === 'All' ? ARTICLES : ARTICLES.filter(a => a.category === active)
 
+  useEffect(() => {
+    // SEO Title
+    document.title = 'Newsroom | Kardi Dryers'
 
+    // Meta Description
+    const description =
+      'Discover the story of Kardi Dryers, our leadership, vision and journey in agricultural and industrial drying solutions since 2001.'
+
+    let metaDescription = document.querySelector('meta[name="description"]')
+
+    if (!metaDescription) {
+      metaDescription = document.createElement('meta')
+      metaDescription.setAttribute('name', 'description')
+      document.head.appendChild(metaDescription)
+    }
+
+    metaDescription.setAttribute('content', description)
+
+    // Canonical URL
+    let canonical = document.querySelector('link[rel="canonical"]')
+
+    if (!canonical) {
+      canonical = document.createElement('link')
+      canonical.setAttribute('rel', 'canonical')
+      document.head.appendChild(canonical)
+    }
+
+    canonical.setAttribute('href', 'https://kardi-dryers.vercel.app/about')
+  }, [])
 
   return (
     <>
@@ -98,13 +115,11 @@ export default function NewsroomPage () {
                 News &amp; Announcements
               </h1>
               <p className='mx-auto mt-5 max-w-xl leading-[1.8] text-[#e1e1e1]'>
-                Milestones, partnerships, and updates from Kardi Dryers
-                 straight from our team.
+                Milestones, partnerships, and updates from Kardi Dryers straight
+                from our team.
               </p>
             </motion.div>
           </section>
-
-          
 
           {/* Filters */}
           <section className='px-6 lg:px-12'>
@@ -201,8 +216,6 @@ export default function NewsroomPage () {
               </motion.div>
             </div>
           </section>
-
-         
         </main>
         <Footer />
       </KardiBackgroundGray>
@@ -211,7 +224,6 @@ export default function NewsroomPage () {
 }
 
 function PlaceholderArt ({
-  
   large = false
 }: {
   category: Category
@@ -224,7 +236,6 @@ function PlaceholderArt ({
       }`}
     >
       <div className='absolute inset-0 opacity-[0.07]' style={DIAGONAL_LINES} />
-      
     </div>
   )
 }
@@ -233,8 +244,6 @@ const DIAGONAL_LINES = {
   backgroundImage:
     'repeating-linear-gradient(135deg, #2B2B26 0, #2B2B26 1px, transparent 1px, transparent 14px)'
 }
-
-
 
 function ArrowIcon () {
   return (

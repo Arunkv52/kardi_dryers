@@ -2,12 +2,10 @@ import type { RefObject } from 'react'
 import { useState, useEffect } from 'react'
 import Navbar from './Navbar'
 import HeroVideo from '../assets/kardi-hero-bg.mp4'
-import {
-  motion,
-  useScroll,
-  useTransform,
-  AnimatePresence
-} from 'framer-motion'
+import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion'
+import { Link } from 'react-router'
+import { ArrowDownToLine, Phone } from 'lucide-react'
+import Brochure from '../assets/brochure/Kardi Dryers - A4_final.pdf'
 
 interface HeaderProps {
   scrollContainer: RefObject<HTMLElement | null>
@@ -15,14 +13,12 @@ interface HeaderProps {
 
 const heroTexts = [
   {
-    line1: "Dryers to grow ",
-    line2: 'with your harvest.'
-   
+    line1: 'Dryers that grow',
+    line2: 'with your harvest'
   },
   {
-    line1: 'Leading the ',
-    line2: 'Post Harvest',
-    line3: 'Value Addition'
+    line1: 'Leading the Post ',
+    line2: 'Harvest Value Addition'
   }
 ]
 
@@ -32,8 +28,6 @@ const Header = ({ scrollContainer }: HeaderProps) => {
   const scale = useTransform(scrollY, [0, 800], [1, 1])
   const textY = useTransform(scrollY, [0, 500], [0, -100])
   const textOpacity = useTransform(scrollY, [0, 400], [1, 0])
-
-
 
   const [currentText, setCurrentText] = useState(0)
 
@@ -62,10 +56,7 @@ const Header = ({ scrollContainer }: HeaderProps) => {
           </video>
         </motion.div>
 
-       
-
         {/* Bubble Effect */}
-
 
         {/* Navbar */}
         <div className='relative z-50'>
@@ -89,13 +80,27 @@ const Header = ({ scrollContainer }: HeaderProps) => {
               {heroTexts[currentText].line1}
               <br />
               {heroTexts[currentText].line2}
-              <br />
-              {heroTexts[currentText].line3}
+              
             </motion.h1>
           </AnimatePresence>
+          <div className='py-5'>
+            <Link
+              to='/contact'
+              className='hidden lg:inline-flex items-center gap-2 rounded-full bg-[#ff5938] px-6 py-3 text-sm font-semibold text-white  shadow-[#ff5938]/30 transition hover:bg-[#e54d2c] hover:-translate-y-0.5 mx-3'
+            >
+              <Phone size={16} />
+              Get a Quote
+            </Link>
+            <a
+              href={Brochure}
+              download='Kardi-Dryers-Brochure.pdf'
+              className='download hidden lg:inline-flex items-center gap-2 rounded-full border border-white px-6 py-3 text-sm font-semibold bg-white text-black  transition hover:bg-[#e54d2c] hover:-translate-y-0.5'
+            >
+              <ArrowDownToLine size={16} />
+              Download Brochure
+            </a>
+          </div>
         </motion.div>
-
-       
       </div>
     </section>
   )

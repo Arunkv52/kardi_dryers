@@ -1,7 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import KardiBackground from '../components/KardiBackground'
+
+
 
 const CHANNEL_URL = 'https://www.youtube.com/@KardiPedrotti'
 
@@ -26,7 +28,35 @@ type Video = typeof videos[number]
 
 function VideoCard ({ video }: { video: Video }) {
   const [isPlaying, setIsPlaying] = useState(false)
+  useEffect(() => {
+    // SEO Title
+    document.title = 'Dryer Videos & Demonstrations | Kardi Dryers'
 
+    // Meta Description
+    const description =
+      'Discover the story of Kardi Dryers, our leadership, vision and journey in agricultural and industrial drying solutions since 2001.'
+
+    let metaDescription = document.querySelector('meta[name="description"]')
+
+    if (!metaDescription) {
+      metaDescription = document.createElement('meta')
+      metaDescription.setAttribute('name', 'description')
+      document.head.appendChild(metaDescription)
+    }
+
+    metaDescription.setAttribute('content', description)
+
+    // Canonical URL
+    let canonical = document.querySelector('link[rel="canonical"]')
+
+    if (!canonical) {
+      canonical = document.createElement('link')
+      canonical.setAttribute('rel', 'canonical')
+      document.head.appendChild(canonical)
+    }
+
+    canonical.setAttribute('href', 'https://kardi-dryers.vercel.app/about')
+  }, [])
   return (
     <article className='overflow-hidden border border-[#A6824F]/25 bg-black/60 p-2'>
       <div className='aspect-video w-full overflow-hidden bg-black'>

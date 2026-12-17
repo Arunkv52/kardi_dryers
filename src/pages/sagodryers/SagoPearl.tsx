@@ -4,6 +4,7 @@ import Footer from '../../components/Footer'
 import ProdImage from '../../assets/products/sago-dryer.png'
 import KardiBackground from '../../components/KardiBackground'
 import SagoImg from '../../assets/products/sago-banner-img.png'
+import { useEffect } from 'react'
 
 type Product = {
   slug: string
@@ -80,19 +81,19 @@ const basic15: Product = {
     { label: 'Type', value: ' Continuous conveyor' },
     {
       label: 'Rated Capacity',
-      value: '500 to 2,000 kg/hr or 6 to 28 bags/hr (±10%) '
+      value: '500 to 2,000 kg/hr (±10%) '
     },
     { label: 'Input Moisture (Wet)', value: 'up to 40%' },
     { label: 'Output Moisture (Dry)', value: '11%' },
     {
       label: 'Fuel Type',
-      value: 'Thermic fluid, firewood or biomass.'
+      value: 'Firewood, furnace oil, biogas, coal or briquettes.'
     },
     {
-      label: 'Kilograms',
-      value: '500 kgs/1000 kgs / 1200 kgs / 1500 kgs/2000 kgs'
+      label: 'Capacity Options',
+      value: '500, 1,000, 1,200, 1,500, 2,000 kg/hr'
     },
-    { label: 'Power Required', value: '10KW / 15KW / 19KW / 29KW / 37KW' },
+    { label: 'Power Required', value: '10, 15, 19, 29 or 37 kW' },
     {
       label: 'Series',
       value: 'KDF - SG 0807 / KDF - SG 1012 / KDF - SG 1516 / KDF - SG 2122'
@@ -112,6 +113,35 @@ export default function SagoPearl ({
 }: {
   product?: Product
 }) {
+  useEffect(() => {
+    // SEO Title
+    document.title = 'Sago Pearl Dryers | Kardi Dryers'
+
+    // Meta Description
+    const description =
+      'Discover the story of Kardi Dryers, our leadership, vision and journey in agricultural and industrial drying solutions since 2001.'
+
+    let metaDescription = document.querySelector('meta[name="description"]')
+
+    if (!metaDescription) {
+      metaDescription = document.createElement('meta')
+      metaDescription.setAttribute('name', 'description')
+      document.head.appendChild(metaDescription)
+    }
+
+    metaDescription.setAttribute('content', description)
+
+    // Canonical URL
+    let canonical = document.querySelector('link[rel="canonical"]')
+
+    if (!canonical) {
+      canonical = document.createElement('link')
+      canonical.setAttribute('rel', 'canonical')
+      document.head.appendChild(canonical)
+    }
+
+    canonical.setAttribute('href', 'https://kardi-dryers.vercel.app/about')
+  }, [])
   return (
     <>
       <KardiBackground>
@@ -181,6 +211,42 @@ export default function SagoPearl ({
                   </a>
                 </div>
               </motion.div>
+            </div>
+          </section>
+
+           <section className='px-6 py-14 lg:px-12'>
+            <div className='max-w-6xl mx-auto'>
+              <h2 className='text-3xl font-medium'>
+                Continuous conveyor drying
+              </h2>
+              <p className='mt-4'>
+                Controlled airflow removes moisture evenly. Multiple fuel
+                configurations are available.
+              </p>
+              <div
+                className='mt-8 grid grid-cols-1 sm:grid-cols-4 gap-3'
+                aria-label='Conceptual conveyor drying process'
+              >
+                {[
+                  'Wet sago input (up to 40% moisture)',
+                  'Continuous conveyor bed',
+                  'Controlled drying airflow',
+                  'Dry sago output (11% moisture)'
+                ].map((step, i) => (
+                  <div
+                    className='rounded border border-white/30 p-6 text-center'
+                    key={step}
+                  >
+                    <span className='text-[#ff9a83] font-bold'>
+                      Step {i + 1}
+                    </span>
+                    <p className='mt-2'>{step}</p>
+                  </div>
+                ))}
+              </div>
+              <p className='mt-3 text-white/80 text-sm'>
+                Conceptual process diagram; not an engineering drawing.
+              </p>
             </div>
           </section>
 

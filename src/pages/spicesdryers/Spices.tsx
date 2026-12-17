@@ -5,6 +5,8 @@ import Footer from '../../components/Footer'
 import KardiBackground from '../../components/KardiBackground'
 import ProdImage from '../../assets/products/spices-products.png'
 import SpicesImg from '../../assets/products/cardomom-dryer.jpg'
+import { useEffect } from 'react'
+
 
 const crops = [
   'Cardamom',
@@ -63,6 +65,36 @@ const fadeUp = {
 }
 
 export default function ProductPage () {
+
+   useEffect(() => {
+        // SEO Title
+        document.title = 'Spices Dryers | Kardi Dryers'
+    
+        // Meta Description
+        const description =
+          'Discover the story of Kardi Dryers, our leadership, vision and journey in agricultural and industrial drying solutions since 2001.'
+    
+        let metaDescription = document.querySelector('meta[name="description"]')
+    
+        if (!metaDescription) {
+          metaDescription = document.createElement('meta')
+          metaDescription.setAttribute('name', 'description')
+          document.head.appendChild(metaDescription)
+        }
+    
+        metaDescription.setAttribute('content', description)
+    
+        // Canonical URL
+        let canonical = document.querySelector('link[rel="canonical"]')
+    
+        if (!canonical) {
+          canonical = document.createElement('link')
+          canonical.setAttribute('rel', 'canonical')
+          document.head.appendChild(canonical)
+        }
+    
+        canonical.setAttribute('href', 'https://kardi-dryers.vercel.app/about')
+      }, [])
   return (
     <KardiBackground>
       <div className=''>

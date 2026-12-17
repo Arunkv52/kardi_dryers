@@ -4,8 +4,38 @@ import HeroSection from '../components/services/HeroSection'
 import ServicePillars from '../components/services/ServicePillars'
 import ProcessTimeline from '../components/services/ProcessTimeline'
 import KardiBackground from '../components/KardiBackground'
+import { useEffect } from 'react'
 
 const Services = () => {
+  useEffect(() => {
+    // SEO Title
+    document.title = 'Dryer Installation & Support Services | Kardi Dryers'
+
+    // Meta Description
+    const description =
+      'Discover the story of Kardi Dryers, our leadership, vision and journey in agricultural and industrial drying solutions since 2001.'
+
+    let metaDescription = document.querySelector('meta[name="description"]')
+
+    if (!metaDescription) {
+      metaDescription = document.createElement('meta')
+      metaDescription.setAttribute('name', 'description')
+      document.head.appendChild(metaDescription)
+    }
+
+    metaDescription.setAttribute('content', description)
+
+    // Canonical URL
+    let canonical = document.querySelector('link[rel="canonical"]')
+
+    if (!canonical) {
+      canonical = document.createElement('link')
+      canonical.setAttribute('rel', 'canonical')
+      document.head.appendChild(canonical)
+    }
+
+    canonical.setAttribute('href', 'https://kardi-dryers.vercel.app/about')
+  }, [])
   return (
     <>
       <KardiBackground>
@@ -19,7 +49,7 @@ const Services = () => {
           second heavy panel competing for the same attention. */}
         <section className='bg-white text-black py-20 px-6 md:px-10 text-center'>
           <p className='text-charcoal text-2xl md:text-3xl font-serif mb-8 max-w-lg mx-auto'>
-           Ready to discuss your crop, capacity or site? 
+            Ready to discuss your crop, capacity or site?
           </p>
           <div className='flex flex-wrap items-center justify-center gap-4'>
             <a
