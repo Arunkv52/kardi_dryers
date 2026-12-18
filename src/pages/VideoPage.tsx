@@ -78,7 +78,7 @@ function VideoCard ({ video }: { video: Video }) {
           >
             <img
               src={`https://img.youtube.com/vi/${video.id}/hqdefault.jpg`}
-              alt=''
+              alt='Kardi Dryers'
               loading='lazy'
               className='h-full w-full object-cover transition duration-300 group-hover:scale-105'
             />

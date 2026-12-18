@@ -98,7 +98,7 @@ export default function ProductPage () {
   return (
     <KardiBackground>
       <div className=''>
-          <img src={SpicesImg} alt="" className='w-full h-112.5 object-cover' />
+          <img src={SpicesImg} alt="Kardi Dryers" className='w-full h-112.5 object-cover' />
         </div>
       <Navbar />
 

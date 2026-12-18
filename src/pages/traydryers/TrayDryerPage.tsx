@@ -97,7 +97,7 @@ export default function TrayDryerPage ({
         <div>
           <img
             src={product.heroImage}
-            alt=''
+            alt='Kardi Dryers'
             className='w-full h-56 sm:h-80 md:h-112.5 object-cover object-center'
           />
         </div>

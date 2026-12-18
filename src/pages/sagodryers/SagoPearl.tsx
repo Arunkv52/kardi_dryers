@@ -146,7 +146,7 @@ export default function SagoPearl ({
     <>
       <KardiBackground>
         <div className=''>
-          <img src={SagoImg} alt='' className='w-full h-112.5 object-cover' />
+          <img src={SagoImg} alt='Kardi Dryers' className='w-full h-112.5 object-cover' />
         </div>
         <Navbar />
 

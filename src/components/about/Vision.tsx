@@ -6,7 +6,7 @@ const Vision = () => {
       <div className='md:px-10 px-5'>
         <div className='bg-[#f4f1ea] md:flex justify-start items-center gap-3 '>
           <div className='md:w-1/2 w-full'>
-            <img src={VisionImg} alt='' className='h-150 w-full object-cover' />
+            <img src={VisionImg} alt='Kardi brings 25 years of Indian farm experience' className='h-150 w-full object-cover' />
           </div>
           <div className='md:w-1/2 w-full md:px-20 px-5 md:py-0 py-10'>
             <div className='text-black'>

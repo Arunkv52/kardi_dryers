@@ -201,7 +201,7 @@ export default function CofeeDryers ({
     <>
       <KardiBackground>
         <div className=''>
-          <img src={CoffeImg} alt='' className='w-full h-112.5 object-cover' />
+          <img src={CoffeImg} alt='Kardi Dryers' className='w-full h-112.5 object-cover' />
         </div>
         <Navbar />
 

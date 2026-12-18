@@ -19,62 +19,63 @@ export default function LeadQuoteForm ({
   includeLocation = false
 }: Props) {
   const id = useId()
-  const [fallback, setFallback] = useState('')
   const [status, setStatus] = useState<
     'idle' | 'sending' | 'success' | 'error'
   >('idle')
 
   async function submit (event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+
     const form = event.currentTarget
     const data = new FormData(form)
-    const phone = String(data.get('mobile') || '')
-    if (phone.replace(/\D/g, '').length < 10) {
-      setStatus('error')
-      setFallback('')
-      return
-    }
-    const body = [...data.entries()].map(([k, v]) => k + ': ' + v).join('\n')
-    setFallback(
-      'mailto:info@kardidryers.com?subject=' +
-        encodeURIComponent(action) +
-        '&body=' +
-        encodeURIComponent(body)
-    )
+
     const service = import.meta.env.VITE_EMAILJS_SERVICE_ID
     const template = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
     const key = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+
     if (!service || !template || !key) {
+      console.error('EmailJS configuration is missing')
       setStatus('error')
       return
     }
+
+    const name = String(data.get('name') || '').trim()
+    const mobile = String(data.get('mobile') || '').trim()
+    const crop = String(data.get('crop') || product || '').trim()
+    const capacity = String(data.get('capacity') || '').trim()
+    const fuel = String(data.get('fuel') || '').trim()
+
+    const templateParams = {
+      name: name,
+      from_name: name,
+      mobile: mobile,
+      email: String(data.get('email') || 'Not provided'),
+      product: crop,
+      capacity: capacity,
+      fuel: fuel || 'Not specified',
+      state: String(data.get('state') || 'Not provided'),
+
+      time: new Date().toLocaleString('en-IN', {
+        timeZone: 'Asia/Kolkata'
+      }),
+
+      message: `The customer has requested a quotation for ${crop}.`
+    }
+
     setStatus('sending')
+
     try {
-      await emailjs.send(
-        service,
-        template,
-        {
-          from_name: String(data.get('name') || ''),
-          mobile: String(data.get('mobile') || ''),
-          product: String(data.get('crop') || product || ''),
-          capacity: String(data.get('capacity') || ''),
-          state: String(data.get('location') || ''),
-          fuel: String(data.get('fuel') || ''),
-          message: `Request: ${action}. Location: ${
-            data.get('location') || 'Not specified'
-          }. Crop: ${data.get('crop') || product}. Capacity: ${
-            data.get('capacity') || 'Not specified'
-          }. Fuel: ${data.get('fuel') || 'Not specified'}`
-        },
-        { publicKey: key }
-      )
+      await emailjs.send(service, template, templateParams, {
+        publicKey: key
+      })
+
       form.reset()
       setStatus('success')
-    } catch {
+    } catch (error) {
+      console.error('EmailJS submission failed:', error)
       setStatus('error')
     }
   }
-
   const field =
     'min-w-0 w-full rounded-sm border border-white/25 bg-white/10 px-4 py-3 text-sm text-white placeholder:text-white/55 outline-none focus:border-[#ff5938] focus:ring-1 focus:ring-[#ff5938]'
   return (
@@ -151,7 +152,7 @@ export default function LeadQuoteForm ({
           {includeLocation && (
             <input
               aria-label='Location'
-              name='location'
+              name='state'
               className={field}
               placeholder='Farm / estate location'
               required
@@ -186,17 +187,7 @@ export default function LeadQuoteForm ({
             )}
             {status === 'error' && (
               <p role='alert' className='text-sm text-red-300'>
-                Unable to send online right now. Please call +91 97916 64050
-                {fallback ? (
-                  <>
-                    {' '}
-                    or{' '}
-                    <a href={fallback} className='underline'>
-                      open your enquiry in email
-                    </a>
-                  </>
-                ) : null}
-                .
+                Unable to send online right now. Please call +91 97916 64050.
               </p>
             )}
           </div>
