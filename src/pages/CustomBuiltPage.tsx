@@ -41,7 +41,7 @@ export default function CustomBuiltPage () {
             <p className='mt-4 mx-auto max-w-2xl text-sm leading-relaxed text-center  md:text-base text-white'>
               Every harvest is different. Tell us your crop, scale and fuel, and we will design the dryer around them, using the same proven engineering as our standard range.
             </p>
-            <section id='brief' className='px-6 py-14'>
+            <section id='brief' className='md:px-6 px-0 py-14'>
               <LeadQuoteForm
                 includeFuel
                 includeLocation

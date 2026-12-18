@@ -1,5 +1,5 @@
 // Home.tsx
-import { useEffect, useRef } from 'react'
+import { useEffect } from 'react'
 import Header from '../components/Header'
 import '../App.css'
 import Footer from '../components/Footer'
@@ -39,22 +39,20 @@ const Home = () => {
 
     canonical.setAttribute('href', 'https://kardi-dryers.vercel.app/about')
   }, [])
-  const scrollRef = useRef<HTMLElement>(null)
+ 
 
   return (
     <>
       <KardiBackground>
         <main
-          ref={scrollRef}
-          className='h-screen overflow-y-auto snap-y snap-proximity scroll-smooth'
         >
           {/* Header — must match Header's own h-[200vh] */}
-          <section className='snap-start '>
+          <section className=' '>
             <Header/>
           </section>
 
           {/* About */}
-          <section className='snap-start md:h-screen'>
+          <section className=''>
             <About />
           </section>
 
@@ -66,12 +64,12 @@ const Home = () => {
           </section>
 
           {/* World Wide */}
-          <section className='snap-start md:h-screen'>
+          <section className=''>
             <WorldWide />
           </section>
 
           {/* Service */}
-          <section className='snap-start'>
+          <section className=''>
             <Service  />
           </section>
 
@@ -79,7 +77,7 @@ const Home = () => {
     
 
           {/* Footer */}
-          <section className='snap-start md:h-screen'>
+          <section className=''>
             <Footer />
           </section>
         </main>

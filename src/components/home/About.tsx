@@ -32,7 +32,6 @@ const About = () => {
 
   return (
     <section
-      aria-labelledby='about-stats-title'
       className=' px-5 py-16 sm:px-8 md:py-24 md:px-10'
     >
       <div className=''>
@@ -43,7 +42,7 @@ const About = () => {
             </p>
             <h2
               id='about-stats-title'
-              className=' font-semibold leading-tight tracking-tight text-4xl md:text-3xl capitalize'
+              className=' font-semibold leading-tight tracking-tight text-2xl md:text-3xl capitalize'
             >
               Kardi Dryers builds custom crop dryers for farmers, plantations
               and processors in India and abroad. Our engineering protects

@@ -4,7 +4,7 @@ import WorldLogo from '../../assets/Home/maps.png'
 const WorldWide = () => {
   return (
     <>
-      <div className='md:flex justify-between items-center gap-10 md:px-10 px-5 md:py-0 py-10'>
+      <div className='md:flex justify-between items-center gap-10 md:px-10 px-5 md:py-10 py-10'>
         <div className='md:w-[40%] w-full'>
           <h2 className='text-white md:text-7xl text-5xl'>
             Global <span className='text-white/50'>reach</span>

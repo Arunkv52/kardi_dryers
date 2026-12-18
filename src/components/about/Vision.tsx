@@ -3,17 +3,17 @@ import VisionImg from '../../assets/about/landscape-img.jpg'
 const Vision = () => {
   return (
     <>
-      <div className='md:px-10 px-5 '>
+      <div className='md:px-10 px-5'>
         <div className='bg-[#f4f1ea] md:flex justify-start items-center gap-3 '>
           <div className='md:w-1/2 w-full'>
             <img src={VisionImg} alt='' className='h-150 w-full object-cover' />
           </div>
-          <div className='md:w-1/2 w-full md:px-20 px-5'>
+          <div className='md:w-1/2 w-full md:px-20 px-5 md:py-0 py-10'>
             <div className='text-black'>
-              <p className='text-sm py-5 font-semibold text-black/50 '>
+              <p className='text-sm md:py-5 py-0 font-semibold text-black/50 '>
                 Our Expertise
               </p>
-              <h4 className='text-5xl py-5 text-[#52813b] '>
+              <h4 className='md:text-5xl text-3xl py-5 text-[#52813b] '>
                 Two decades of drying innovation
               </h4>
               <p className='py-5 text-base leading-6 font-inter text-justify'>

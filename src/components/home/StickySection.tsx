@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, type CSSProperties } from 'react'
 import { Link } from 'react-router'
 import { ArrowUpRight } from 'lucide-react'
 
@@ -7,9 +7,7 @@ import Image2 from '../../assets/Home/spice-img.png'
 import Image3 from '../../assets/Home/coffee-img.png'
 import Image4 from '../../assets/Home/sago-img.png'
 
-/** Distance from top of screen where the first card sticks (clears the fixed navbar) */
 const STICK_TOP = 100
-/** How much each next card peeks below the previous one */
 const STEP = 16
 
 const stickcards = [
@@ -19,10 +17,11 @@ const stickcards = [
     link: '/mobilepaddydryers',
     tint: '#ffffff',
     crops: ['Rice', 'Maize', 'Pulses', 'Oilseeds'],
-    description: `Even, efficient drying for 
-paddy, maize, pulses and oilseeds. 
-Prevents mould and storage loss, and 
-helps you get a be er price.`
+    capacity: '1–70 t',
+    fuel: 'Diesel',
+    description: `Even, efficient drying for paddy, maize,
+    pulses and oilseeds. Prevents mould and storage loss,
+    and helps you get a better price.`
   },
   {
     image: Image2,
@@ -30,10 +29,11 @@ helps you get a be er price.`
     link: '/spices',
     tint: '#ffffff',
     crops: ['Cardamom', 'Pepper', 'Turmeric', 'Ginger', 'Chilli'],
-    description: ` Gentle, low-temperature 
-drying that keeps the colour, aroma and 
-oils of cardamom, pepper, turmeric, 
-ginger and chilli. Export-ready quality.`
+    capacity: '50 kg–1.5 t',
+    fuel: 'Biomass, diesel or firewood',
+    description: `Gentle, low-temperature drying that keeps
+    the colour, aroma and oils of cardamom, pepper, turmeric,
+    ginger and chilli. Export-ready quality.`
   },
   {
     image: Image3,
@@ -41,10 +41,11 @@ ginger and chilli. Export-ready quality.`
     link: '/coffee-dryers',
     tint: '#ffffff',
     crops: ['Coffee beans', 'Plantations', 'Processing units'],
-    description: `Controlled airflow and 
-temperature dry cherry and parchment 
-to the right moisture, with flavour 
-intact. For estates of any size.`
+    capacity: '500–4,000 kg/batch',
+    fuel: 'Diesel or biomass',
+    description: `Controlled airflow and temperature dry
+    cherry and parchment to the right moisture, with flavour
+    intact. For estates of any size.`
   },
   {
     image: Image4,
@@ -52,89 +53,137 @@ intact. For estates of any size.`
     link: '/sagopearl',
     tint: '#ffffff',
     crops: ['Sago starch', 'Sago pearls', 'Continuous operation'],
-    description: ` Hygienic, con nuous 
-drying for sago and starch. Uniform 
-moisture, longer shelf life, lower fuel 
-cost.`
+    capacity: '500–2,000 kg/hr',
+    fuel: 'Firewood, furnace oil, biogas, coal or briquettes',
+    description: `Hygienic, continuous drying for sago and
+    starch. Uniform moisture, longer shelf life, lower
+    fuel cost.`
   }
 ]
 
 const StickySection = () => {
   const cardRefs = useRef<(HTMLDivElement | null)[]>([])
 
-  /* As the next card slides over, the card underneath shrinks slightly and darkens */
   useEffect(() => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduce || window.innerWidth < 768) return
+    const desktop = window.matchMedia('(min-width: 1024px)')
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    )
 
-    let ticking = false
+    let animationFrame: number | null = null
+
+    // Remove desktop animations on mobile and tablet
+    const resetCards = () => {
+      cardRefs.current.forEach(el => {
+        if (!el) return
+
+        el.style.removeProperty('transform')
+        el.style.removeProperty('--cover')
+      })
+    }
 
     const update = () => {
+      animationFrame = null
+
+      // Disable scaling and darkening on smaller screens
+      if (!desktop.matches || reducedMotion.matches) {
+        resetCards()
+        return
+      }
+
       const cards = cardRefs.current
 
       cards.forEach((el, i) => {
         const next = cards[i + 1]
+
         if (!el || !next) return
 
         const top = STICK_TOP + i * STEP
-        const h = el.offsetHeight
+        const height = el.offsetHeight
         const nextTop = next.getBoundingClientRect().top
-        const p = Math.min(1, Math.max(0, (top + h - nextTop) / (h - STEP)))
 
-        el.style.transform = `scale(${1 - p * 0.04})`
-        el.style.setProperty('--cover', String(p))
+        const progress = Math.min(
+          1,
+          Math.max(
+            0,
+            (top + height - nextTop) /
+              Math.max(1, height - STEP)
+          )
+        )
+
+        el.style.transform = `scale(${1 - progress * 0.04})`
+        el.style.setProperty('--cover', String(progress))
       })
-
-      ticking = false
     }
 
     const onScroll = () => {
-      if (ticking) return
-      ticking = true
-      requestAnimationFrame(update)
+      if (animationFrame !== null) return
+
+      animationFrame = requestAnimationFrame(update)
     }
 
     update()
-    window.addEventListener('scroll', onScroll, { passive: true })
+
+    window.addEventListener('scroll', onScroll, {
+      passive: true
+    })
+
     window.addEventListener('resize', onScroll)
+    desktop.addEventListener('change', onScroll)
+    reducedMotion.addEventListener('change', onScroll)
+
     return () => {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
+
+      desktop.removeEventListener('change', onScroll)
+      reducedMotion.removeEventListener('change', onScroll)
+
+      if (animationFrame !== null) {
+        cancelAnimationFrame(animationFrame)
+      }
+
+      resetCards()
     }
   }, [])
 
   return (
     <section className='bg-[#f3f3f3] px-5 py-14 md:px-10 md:py-20'>
       {/* Heading */}
-      <div className='mb-14 md:mb-20 md:flex justify-around items-center'>
-        <div className='w-full flex justify-center'>
+      <div className='mb-8 items-center justify-around md:mb-20 md:flex'>
+        <div className='flex w-full justify-center'>
           <div className='text-left'>
             <h2 className='text-4xl font-medium leading-tight text-[#031c14] md:text-5xl'>
-              <span className='text-[#52823c]'>Our Dryers </span>
+              <span className='text-[#52823c]'>
+                Our Dryers
+              </span>
             </h2>
           </div>
         </div>
+
         <div className='w-full'>
-          <p className='max-w-xl py-3 text-base leading-relaxed  md:text-lg text-black'>
-            Energy-efficient dryers for every major crop, built to give
-            consistent quality and lower losses.
+          <p className='max-w-xl py-3 text-center text-base leading-relaxed text-black md:text-left md:text-lg'>
+            Energy-efficient dryers for every major crop,
+            built to give consistent quality and lower losses.
           </p>
         </div>
       </div>
 
-      {/* Stacking cards */}
-      <div>
+      {/* Product Cards */}
+      <div className='flex flex-col gap-10 lg:gap-16'>
         {stickcards.map((item, i) => (
           <div
             key={item.title}
             ref={el => {
               cardRefs.current[i] = el
             }}
-            className='group relative md:sticky mb-10 origin-top overflow-hidden  shadow-[0_-12px_40px_-12px_rgba(3,28,20,0.25)] will-change-transform md:mb-16 md:flex'
-            style={{
-              top: STICK_TOP + i * STEP,
-              backgroundColor: item.tint
-            }}
+            className='group origin-top overflow-hidden shadow-[0_4px_30px_rgba(3,28,20,0.15)] md:flex md:sticky md:top-(--sticky-top) md:will-change-transform'
+            style={
+              {
+                '--sticky-top': `${STICK_TOP + i * STEP}px`,
+                backgroundColor: item.tint
+              } as CSSProperties
+            }
           >
             {/* Image */}
             <div className='h-40 w-full overflow-hidden md:h-auto md:min-h-110 md:w-[33.33%]'>
@@ -155,35 +204,32 @@ const StickySection = () => {
               <p className='mt-6 text-base leading-relaxed tracking-tight text-[#031c14]/80'>
                 {item.description}
               </p>
+
               <dl className='mt-4 grid gap-2 text-sm text-[#031c14]'>
                 <div>
-                  <dt className='inline font-semibold'>Crops: </dt>
-                  <dd className='inline'>{item.crops.join(', ')}</dd>
-                </div>
-                <div>
-                  <dt className='inline font-semibold'>Capacity: </dt>
+                  <dt className='inline font-semibold'>
+                    Crops:{' '}
+                  </dt>
                   <dd className='inline'>
-                    {
-                      [
-                        '1–70 t',
-                        '50 kg–1.5 t',
-                        '500–4,000 kg/batch',
-                        '500–2,000 kg/hr'
-                      ][i]
-                    }
+                    {item.crops.join(', ')}
                   </dd>
                 </div>
+
                 <div>
-                  <dt className='inline font-semibold'>Fuel: </dt>
+                  <dt className='inline font-semibold'>
+                    Capacity:{' '}
+                  </dt>
                   <dd className='inline'>
-                    {
-                      [
-                        'Diesel',
-                        'Biomass, diesel or firewood',
-                        'Diesel or biomass',
-                        'Firewood, furnace oil, biogas, coal or briquettes'
-                      ][i]
-                    }
+                    {item.capacity}
+                  </dd>
+                </div>
+
+                <div>
+                  <dt className='inline font-semibold'>
+                    Fuel:{' '}
+                  </dt>
+                  <dd className='inline'>
+                    {item.fuel}
                   </dd>
                 </div>
               </dl>
@@ -197,10 +243,12 @@ const StickySection = () => {
               </Link>
             </div>
 
-            {/* Darkening layer driven by scroll (see --cover) */}
+            {/* Desktop-only darkening layer */}
             <div
-              className='pointer-events-none absolute inset-0 bg-[#031c14]'
-              style={{ opacity: 'calc(var(--cover, 0) * 0.4)' }}
+              className='pointer-events-none absolute inset-0 hidden bg-[#031c14] lg:block'
+              style={{
+                opacity: 'calc(var(--cover, 0) * 0.4)'
+              }}
               aria-hidden='true'
             />
           </div>

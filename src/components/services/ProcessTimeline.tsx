@@ -57,7 +57,7 @@ const ProcessTimeline = () => {
             {/* Connecting line through the center of the markers */}
             <div className='absolute left-0 right-0 top-5.5 h-px bg-white/15' />
 
-            <div className='grid grid-cols-6 gap-4'>
+            <div className='md:grid grid md:grid-cols-6 grid-cols-1 gap-4'>
               {steps.map((step, i) => (
                 <motion.div
                   key={step.title}

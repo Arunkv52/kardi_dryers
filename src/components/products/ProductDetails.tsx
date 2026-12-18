@@ -238,7 +238,7 @@ const ProductDetails = () => {
   }, [detailProduct])
 
   return (
-    <div className='py-24 md:py-40 px-5 md:px-10'>
+    <div className='py-34 md:py-40 px-5 md:px-10'>
 
       <div className='grid xl:grid-cols-[420px_minmax(0,1fr)] gap-10 xl:gap-16 mx-auto'>
 
@@ -518,14 +518,14 @@ const ProductDetails = () => {
 
         <div className='overflow-x-auto'>
 
-          <table className='w-full min-w-[650px] border-collapse text-left'>
+          <table className='w-full min-w-162.5 border-collapse text-left'>
 
             <thead>
               <tr>
 
                 <th
                   scope='col'
-                  className='p-4 border border-white/15 min-w-[150px]'
+                  className='p-4 border border-white/15 min-w-37.5'
                 >
                   Product
                 </th>
@@ -534,7 +534,7 @@ const ProductDetails = () => {
                   <th
                     scope='col'
                     key={product.title}
-                    className='p-4 border border-white/15 min-w-[220px]'
+                    className='p-4 border border-white/15 min-w-55'
                   >
 
                     <div className='relative'>
