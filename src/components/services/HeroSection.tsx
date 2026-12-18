@@ -1,4 +1,4 @@
-import HeroImg from '../../assets/about/hero-bg.jpg'
+import HeroImg from '../../assets/about/hero-bg.webp'
 
 const HeroSection = () => {
   return (

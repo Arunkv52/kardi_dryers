@@ -1,6 +1,6 @@
-import FounderImg from '../../assets/about/Owners/manikandan.jpg'
-import BalanImg from '../../assets/about/Owners/balan.jpg'
-import DilipImg from '../../assets/about/Owners/dhilipan.jpg'
+import FounderImg from '../../assets/about/Owners/manikandan.webp'
+import BalanImg from '../../assets/about/Owners/balan.webp'
+import DilipImg from '../../assets/about/Owners/dhilipan.webp'
 
 const Leadership = () => {
   const Foundercard = [

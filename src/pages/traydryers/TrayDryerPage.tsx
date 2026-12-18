@@ -2,8 +2,9 @@ import { motion } from 'framer-motion'
 import Navbar from '../../components/Navbar'
 import Footer from '../../components/Footer'
 import KardiBackground from '../../components/KardiBackground'
-import TrayImg from '../../assets/products/trap.png'
+import TrayImg from '../../assets/products/trap.webp'
 import { useEffect } from 'react'
+import { Link } from 'react-router'
 
 
 type Product = {
@@ -105,12 +106,12 @@ export default function TrayDryerPage ({
         <main className='pt-28 md:pt-3'>
           {/* Breadcrumb */}
           <div className='mx-auto max-w-6xl px-6 pt-6 lg:px-0'>
-            <a
-              href='/products'
-              className='text-xs uppercase tracking-[0.2em] transition-colors'
+            <Link
+              to='/products'
+              className='text-xs tracking-[0.2em] transition-colors'
             >
               ← All Dryers
-            </a>
+            </Link>
           </div>
 
           {/* Hero */}
@@ -134,7 +135,7 @@ export default function TrayDryerPage ({
                 transition={{ ...fadeUp.transition, delay: 0.1 } as any}
                 className='flex flex-col justify-center lg:col-span-7'
               >
-                <p className='mb-4 text-sm font-medium tracking-[0.2em] uppercase'>
+                <p className='mb-4 text-sm font-medium tracking-[0.2em]'>
                   {product.category}
                 </p>
                 <h1
@@ -208,12 +209,12 @@ export default function TrayDryerPage ({
                 recommend the right configuration of the{' '}
                 {product.name.toLowerCase()}.
               </p>
-              <a
-                href='/contact'
-                className='mt-9 inline-block bg-[#125341] px-8 py-4 text-sm tracking-wider text-white transition-colors duration-300 hover:bg-black'
+              <Link
+                to='/contact'
+                className='mt-9 inline-block bg-[#145947] text-white px-8 py-4 text-sm tracking-wider  transition-colors duration-300  hover:text-white hover:bg-black'
               >
                 Get a Quote
-              </a>
+              </Link>
             </motion.div>
           </section>
         </main>
@@ -232,7 +233,7 @@ function SpecRow ({
 }) {
   return (
     <div className='grid gap-2 border-b border-[#D8D2C2] py-6 sm:grid-cols-[160px_1fr] sm:items-center sm:gap-4 sm:py-7'>
-      <span className='text-sm uppercase tracking-widest'>{label}</span>
+      <span className='text-sm  tracking-widest'>{label}</span>
       <div>{children}</div>
     </div>
   )

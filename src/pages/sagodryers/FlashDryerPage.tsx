@@ -2,8 +2,9 @@ import { motion } from 'framer-motion'
 import Navbar from '../../components/Navbar'
 import Footer from '../../components/Footer'
 import KardiBackground from '../../components/KardiBackground'
-import FlashImg from '../../assets/products/flash-dryers.jpg'
+import FlashImg from '../../assets/products/flash-dryers.webp'
 import { useEffect } from 'react'
+import { Link } from 'react-router'
 
 type Product = {
   slug: string
@@ -107,12 +108,12 @@ export default function FlashDryerPage ({
         <main className=''>
           {/* Breadcrumb */}
           <div className='mx-auto max-w-6xl px-6 pt-10 lg:px-0'>
-            <a
-              href='/products'
-              className='text-xs uppercase tracking-[0.2em] transition-colors'
+            <Link
+              to='/products'
+              className='text-xs tracking-[0.2em] transition-colors'
             >
               ← All Dryers
-            </a>
+            </Link>
           </div>
 
           {/* Hero */}
@@ -213,12 +214,12 @@ export default function FlashDryerPage ({
                 recommend the right configuration of the{' '}
                 {product.name.toLowerCase()}.
               </p>
-              <a
-                href='/contact'
-                className='mt-9 inline-block bg-[#125341] px-8 py-4 text-sm tracking-wider text-white transition-colors duration-300 hover:bg-black'
+              <Link
+                to='/contact'
+                className='mt-9 inline-block bg-[#145947] text-white px-8 py-4 text-sm tracking-wider  transition-colors duration-300  hover:text-white hover:bg-black'
               >
                 Get a Quote
-              </a>
+              </Link>
             </motion.div>
           </section>
         </main>

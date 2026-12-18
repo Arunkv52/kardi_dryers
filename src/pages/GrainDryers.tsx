@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import Footer from '../components/Footer'
 import KardiBackgroundGray from '../components/KardiBackgroundGray'
 import Navbar from '../components/Navbar'
-import BasicImg from '../assets/products/grain-dryers/pedrotti-basic-range-series.jpg'
+import BasicImg from '../assets/products/grain-dryers/pedrotti-basic-range-series.webp'
 import { Link } from 'react-router'
 import { useEffect } from 'react'
 

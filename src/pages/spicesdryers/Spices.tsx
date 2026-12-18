@@ -1,12 +1,11 @@
 import { motion } from 'framer-motion'
-
 import Navbar from '../../components/Navbar'
 import Footer from '../../components/Footer'
 import KardiBackground from '../../components/KardiBackground'
-import ProdImage from '../../assets/products/spices-products.png'
-import SpicesImg from '../../assets/products/cardomom-dryer.jpg'
+import ProdImage from '../../assets/products/spices-products.webp'
+import SpicesImg from '../../assets/products/cardomom-dryer.webp'
 import { useEffect } from 'react'
-
+import { Link } from 'react-router'
 
 const crops = [
   'Cardamom',
@@ -32,18 +31,12 @@ const highlights = [
     title: 'Capacity options',
     description:
       'Choose from the capacity options shown: 100, 200, 300, 500, 700, or 1,000 kg.'
-  },
-  {
-    title: 'Fuel options',
-    description:
-      'Select from biomass, firewood, fuel oils, or gas, according to your requirements.'
   }
 ]
 
 const specifications = [
   { label: 'Crops', value: crops.join(', ') },
   { label: 'Capacity options', value: `${capacities.join(', ')} kg` },
-  { label: 'Fuel options', value: fuelOptions.join(', ') },
   {
     label: 'Special dryer',
     value: 'Coffee, ginger, and turmeric'
@@ -65,41 +58,44 @@ const fadeUp = {
 }
 
 export default function ProductPage () {
+  useEffect(() => {
+    // SEO Title
+    document.title = 'Spices Dryers | Kardi Dryers'
 
-   useEffect(() => {
-        // SEO Title
-        document.title = 'Spices Dryers | Kardi Dryers'
-    
-        // Meta Description
-        const description =
-          'Discover the story of Kardi Dryers, our leadership, vision and journey in agricultural and industrial drying solutions since 2001.'
-    
-        let metaDescription = document.querySelector('meta[name="description"]')
-    
-        if (!metaDescription) {
-          metaDescription = document.createElement('meta')
-          metaDescription.setAttribute('name', 'description')
-          document.head.appendChild(metaDescription)
-        }
-    
-        metaDescription.setAttribute('content', description)
-    
-        // Canonical URL
-        let canonical = document.querySelector('link[rel="canonical"]')
-    
-        if (!canonical) {
-          canonical = document.createElement('link')
-          canonical.setAttribute('rel', 'canonical')
-          document.head.appendChild(canonical)
-        }
-    
-        canonical.setAttribute('href', 'https://kardi-dryers.vercel.app/about')
-      }, [])
+    // Meta Description
+    const description =
+      'Discover the story of Kardi Dryers, our leadership, vision and journey in agricultural and industrial drying solutions since 2001.'
+
+    let metaDescription = document.querySelector('meta[name="description"]')
+
+    if (!metaDescription) {
+      metaDescription = document.createElement('meta')
+      metaDescription.setAttribute('name', 'description')
+      document.head.appendChild(metaDescription)
+    }
+
+    metaDescription.setAttribute('content', description)
+
+    // Canonical URL
+    let canonical = document.querySelector('link[rel="canonical"]')
+
+    if (!canonical) {
+      canonical = document.createElement('link')
+      canonical.setAttribute('rel', 'canonical')
+      document.head.appendChild(canonical)
+    }
+
+    canonical.setAttribute('href', 'https://kardi-dryers.vercel.app/about')
+  }, [])
   return (
     <KardiBackground>
       <div className=''>
-          <img src={SpicesImg} alt="Kardi Dryers" className='w-full h-112.5 object-cover' />
-        </div>
+        <img
+          src={SpicesImg}
+          alt='Kardi Dryers'
+          className='w-full h-112.5 object-cover'
+        />
+      </div>
       <Navbar />
 
       <main className='pt-20 text-white'>
@@ -125,7 +121,7 @@ export default function ProductPage () {
               transition={{ ...fadeUp.transition, delay: 0.1 }}
               className='flex flex-col justify-center lg:col-span-7'
             >
-              <p className='mb-5 text-sm font-medium uppercase tracking-[0.2em] text-white/70'>
+              <p className='mb-5 text-sm font-medium tracking-[0.2em] text-white/70'>
                 Dryers — Spices &amp; Plantation Crops
               </p>
 
@@ -217,7 +213,7 @@ export default function ProductPage () {
                   key={item.label}
                   className='grid gap-4 border-b border-[#D8D2C2] py-7 sm:grid-cols-[200px_1fr] sm:items-center'
                 >
-                  <span className='text-sm uppercase tracking-widest text-white/80'>
+                  <span className='text-sm  tracking-widest text-white/80'>
                     {item.label}
                   </span>
                   <span className='text-lg text-white'>{item.value}</span>
@@ -225,7 +221,7 @@ export default function ProductPage () {
               ))}
             </div>
 
-            <h2 className='mb-4 mt-12 text-sm font-medium uppercase tracking-[0.2em] text-white'>
+            <h2 className='mb-4 mt-12 text-sm font-medium tracking-[0.2em] text-white'>
               Fuel Options
             </h2>
 
@@ -263,12 +259,12 @@ export default function ProductPage () {
               Tell us your crop, volume and location. We'll recommend the right
               configuration.
             </p>
-            <a
-              href='/contact'
+            <Link
+              to='/contact'
               className='mt-9 inline-block bg-[#145947] text-white px-8 py-4 text-sm tracking-wider  transition-colors duration-300  hover:text-white hover:bg-black'
             >
               Get a Quote
-            </a>
+            </Link>
           </motion.div>
         </section>
       </main>
@@ -288,9 +284,7 @@ function StatBlock ({ value, label }: { value: string; label: string }) {
         {value}
       </span>
 
-      <span className='text-xs uppercase tracking-[0.15em] text-white/70'>
-        {label}
-      </span>
+      <span className='text-xs tracking-[0.15em] text-white/70'>{label}</span>
     </div>
   )
 }

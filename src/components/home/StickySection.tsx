@@ -2,10 +2,10 @@ import { useEffect, useRef, type CSSProperties } from 'react'
 import { Link } from 'react-router'
 import { ArrowUpRight } from 'lucide-react'
 
-import Image1 from '../../assets/Home/grain-img.png'
-import Image2 from '../../assets/Home/spice-img.png'
-import Image3 from '../../assets/Home/coffee-img.png'
-import Image4 from '../../assets/Home/sago-img.png'
+import Image1 from '../../assets/Home/grain-img.webp'
+import Image2 from '../../assets/Home/spice-img.webp'
+import Image3 from '../../assets/Home/coffee-img.webp'
+import Image4 from '../../assets/Home/sago-img.webp'
 
 const STICK_TOP = 100
 const STEP = 16

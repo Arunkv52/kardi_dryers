@@ -1,16 +1,17 @@
 import { motion } from 'framer-motion'
 import Navbar from '../../components/Navbar'
 import Footer from '../../components/Footer'
-import ProdImage from '../../assets/products/Kardi-Dryers.jpg'
+import ProdImage from '../../assets/products/Kardi-Dryers.webp'
 // Crop-form photos, extracted from the "Capacities of Kardi Coffee Dryers" sheet
-import driedParchment from '../../assets/products/coffee/crop-dried-parchment.png'
-import coffeeCherry from '../../assets/products/coffee/crop-coffee-cherry.png'
-import driedCherry from '../../assets/products/coffee/crop-dried-cherry.png'
-import greenPepper from '../../assets/products/coffee/crop-green-pepper.jpg'
-import blackPepper from '../../assets/products/coffee/crop-black-pepper.jpg'
+import driedParchment from '../../assets/products/coffee/crop-dried-parchment.webp'
+import coffeeCherry from '../../assets/products/coffee/crop-coffee-cherry.webp'
+import driedCherry from '../../assets/products/coffee/crop-dried-cherry.webp'
+import greenPepper from '../../assets/products/coffee/crop-green-pepper.webp'
+import blackPepper from '../../assets/products/coffee/crop-black-pepper.webp'
 import KardiBackground from '../../components/KardiBackground'
-import CoffeImg from '../../assets/products/coffee-dryers.jpg'
+import CoffeImg from '../../assets/products/coffee-dryers.webp'
 import { useEffect } from 'react'
+import { Link } from 'react-router'
 
 type Product = {
   slug: string
@@ -201,7 +202,11 @@ export default function CofeeDryers ({
     <>
       <KardiBackground>
         <div className=''>
-          <img src={CoffeImg} alt='Kardi Dryers' className='w-full h-112.5 object-cover' />
+          <img
+            src={CoffeImg}
+            alt='Kardi Dryers'
+            className='w-full h-112.5 object-cover'
+          />
         </div>
         <Navbar />
 
@@ -451,12 +456,12 @@ export default function CofeeDryers ({
               Tell us your crop, volume and loca on. We'll recommend the right
               setup.
             </p>
-            <a
-              href='/contact'
+            <Link
+              to='/contact'
               className='mt-9 inline-block bg-[#145947] text-white px-8 py-4 text-sm tracking-wider  transition-colors duration-300  hover:text-white hover:bg-black'
             >
               Get a Quote
-            </a>
+            </Link>
           </motion.div>
         </section>
 

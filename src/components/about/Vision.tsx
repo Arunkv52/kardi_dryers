@@ -1,4 +1,4 @@
-import VisionImg from '../../assets/about/landscape-img.jpg'
+import VisionImg from '../../assets/about/landscape-img.webp'
 
 const Vision = () => {
   return (

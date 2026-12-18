@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import Navbar from '../../components/Navbar'
 import Footer from '../../components/Footer'
-import ProdImage from '../../assets/products/Kardi-Dryers.jpg'
+import ProdImage from '../../assets/products/Kardi-Dryers.webp'
 import KardiBackgroundGray from '../../components/KardiBackgroundGray'
 import Certificates from './Certificates'
 import { useEffect } from 'react'
@@ -316,12 +316,12 @@ export default function ProductPage ({
 your crop, volume and loca on. We'll 
 recommend the right setup.
               </p>
-              <a
-                href='/contact'
+              <Link
+                to='/contact'
                 className='mt-9 inline-block bg-[#145947] text-white px-8 py-4 text-sm tracking-wider  transition-colors duration-300  hover:text-white hover:bg-black'
               >
                 Get a Quote
-              </a>
+              </Link>
             </motion.div>
           </section>
         </main>

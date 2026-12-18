@@ -1,5 +1,5 @@
 import { Award, BadgeCheck } from 'lucide-react'
-import IcrImg from '../../assets/products/icar-cbe.png'
+import IcrImg from '../../assets/products/icar-cbe.webp'
 
 const Certificates = () => {
   return (

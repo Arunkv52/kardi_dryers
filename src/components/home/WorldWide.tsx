@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import WorldLogo from '../../assets/Home/maps.png'
+import WorldLogo from '../../assets/Home/maps.webp'
 
 const WorldWide = () => {
   return (
