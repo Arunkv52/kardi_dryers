@@ -28,9 +28,9 @@ const stickcards = [
     title: 'Spice Dryers',
     link: '/spices',
     tint: '#ffffff',
-    crops: ['Cardamom', 'Pepper', 'Turmeric', 'Ginger', 'Chilli'],
-    capacity: '50 kg–1.5 t',
-    fuel: 'Biomass, diesel or firewood',
+    crops: ['Cardamom', 'Pepper','Cocoa', 'Ginger', 'Turmeric' , 'Clove', 'Coffee' ],
+    capacity: '100 kg–1000 kg',
+    fuel: 'Biomass, Firewood, Fuel, Oils, Gas',
     description: `Gentle, low-temperature drying that keeps
     the colour, aroma and oils of cardamom, pepper, turmeric,
     ginger and chilli. Export-ready quality.`
@@ -42,7 +42,7 @@ const stickcards = [
     tint: '#ffffff',
     crops: ['Coffee beans', 'Plantations', 'Processing units'],
     capacity: '500–4,000 kg/batch',
-    fuel: 'Diesel or biomass',
+    fuel: 'Diesel or biomass fuel',
     description: `Controlled airflow and temperature dry
     cherry and parchment to the right moisture, with flavour
     intact. For estates of any size.`
