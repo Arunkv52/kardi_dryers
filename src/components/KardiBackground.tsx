@@ -11,7 +11,7 @@ export default function KardiBackground({
 }: KardiBackgroundProps) {
   return (
     <section
-      className={`relative isolate min-h-[500px] overflow-hidden bg-[#062f25] ${className}`}
+      className={`relative isolate min-h-125 overflow-hidden bg-[#062f25] ${className}`}
     >
       {/* Dot pattern, fading toward the left */}
       <div
