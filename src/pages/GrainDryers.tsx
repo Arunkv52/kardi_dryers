@@ -10,31 +10,31 @@ import { useEffect } from 'react'
 
 const specifications = [
   {
-    model: 'BASIC 15',
+    model: 'Basic 15',
     height: '3,975',
     width: '2,010',
-    workingLength: '(5,718)',
-    power: '10 kW (25 PTO HP)',
-    batchCapacity: '1 Ton',
-    dailyOutput: '8* Ton / Day'
+    workingLength: '5,718',
+    power: '10 kW (25 PTO HP or 3 Phase Power Supply)',
+    loading: '20 Mins',
+    unloading: '15 Mins'
   },
   {
-    model: 'BASIC 25',
+    model: 'Basic 25',
     height: '4,400',
     width: '2,903',
-    workingLength: '(6,105)',
-    power: '11.2 kW (30 PTO HP)',
-    batchCapacity: '2 Ton',
-    dailyOutput: '12* Ton / Day'
+    workingLength: '6,105',
+    power: '11.2 kW (30 PTO HP or 3 Phase Power Supply)',
+    loading: '30 Mins',
+    unloading: '20 Mins'
   },
   {
-    model: 'BASIC 35',
+    model: 'Basic 35',
     height: '4,400',
     width: '2,903',
-    workingLength: '(6,105)',
-    power: '16.4 kW (35 PTO HP)',
-    batchCapacity: '3 Ton',
-    dailyOutput: '18* Ton / Day'
+    workingLength: '6,105',
+    power: '16.4 kW (35 PTO HP or 3 Phase Power Supply)',
+    loading: '30 Mins',
+    unloading: '20 Mins'
   }
 ]
 
@@ -42,10 +42,10 @@ const tableHeadings = [
   'Model',
   'Height',
   'Width',
-  'Total length working (rest)',
-  'Power req. kW (PTO drive HP)',
-  'Batch capacity maize A.W. 0/0',
-  'Daily output avg.'
+  'length',
+  'Power required',
+  'Loading',
+  'Unloading'
 ]
 
 const specificationKeys: (keyof typeof specifications[number])[] = [
@@ -54,8 +54,8 @@ const specificationKeys: (keyof typeof specifications[number])[] = [
   'width',
   'workingLength',
   'power',
-  'batchCapacity',
-  'dailyOutput'
+  'loading',
+  'unloading'
 ]
 
 const upcomingModels = [
@@ -221,7 +221,7 @@ export default function GrainDryers () {
                     {tableHeadings.map(heading => (
                       <th
                         key={heading}
-                        className='border border-white/30 px-5 py-5 text-center text-sm font-semibold uppercase leading-5'
+                        className='border border-white/30 px-5 py-5 text-left text-sm font-semibold leading-5'
                       >
                         {heading}
                       </th>
@@ -242,7 +242,7 @@ export default function GrainDryers () {
                           key={key}
                           className={`border border-[#dedede] px-5 py-5 text-sm leading-6 text-[#777] ${
                             key === 'model'
-                              ? 'font-medium uppercase text-[#ed2529]'
+                              ? 'font-medium text-[#ed2529]'
                               : ''
                           }`}
                         >
@@ -315,7 +315,7 @@ export default function GrainDryers () {
 function SectionHeading ({ children }: { children: React.ReactNode }) {
   return (
     <div>
-      <h2 className='text-2xl font-medium uppercase tracking-wide md:text-3xl'>
+      <h2 className='text-2xl font-medium tracking-wide md:text-3xl'>
         {children}
       </h2>
       <div className='mt-4 h-1 w-20 bg-[#ed2529]' />
