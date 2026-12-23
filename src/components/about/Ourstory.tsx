@@ -6,11 +6,11 @@ const Ourstory = () => {
           <p className='text-[#52813b]  uppercase text-xs font-bold'>
             About Kardi Dryers
           </p>
-          <h4 className='text-5xl py-3 leading-11 text-geist '>
+          <h4 className='text-5xl py-3 leading-13 text-geist '>
             Drying technology built in India, backed by Italian engineering.
           </h4>
         </div>
-        <div className='md:w-1/2 w-fullfont-inter text-base font-medium '>
+        <div className='md:w-1/2 w-full text-base font-medium '>
           <p className='py-2'>
             Kardi Dryers, a Chennai pioneer in crop drying, has partnered with
             Fratelli Pedrotti S.r.l. of Italy, a leading grain-dryer maker.
@@ -18,7 +18,7 @@ const Ourstory = () => {
             grain dryers in India.
           </p>
           <p className='py-2'>
-            Kardi brings 25 years of Indian farm experience. Pedro adds 60 years
+            Kardi brings 25 years of Indian farm experience. Pedrotti adds 68 years
             of grain-drying know how. The result is European technology, made
             locally, tuned for Indian crops and condi ons.
           </p>

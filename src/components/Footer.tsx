@@ -84,8 +84,8 @@ const Footer = () => {
         </section>
 
         <div className='footer-top md:grid grid md:grid-cols-4 grid-cols-1'>
-          <div className='w-full'>
-            <img src={Logo} alt='Kardi brings 25 years of Indian farm experience' className='w-12.5' />
+          <div className='w-full flex flex-col justify-start'>
+            <img src={Logo} alt='Kardi brings 25 years of Indian farm experience' className='w-12.5 md:relative md:left-13' />
             <h1 className='text-white py-2 font-semibold'>
               Kardi Dryers Pvt. Ltd.
             </h1>

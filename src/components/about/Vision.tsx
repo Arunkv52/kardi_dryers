@@ -14,7 +14,7 @@ const Vision = () => {
                 Our Expertise
               </p>
               <h4 className='md:text-5xl text-3xl py-5 text-[#52813b] '>
-                Two decades of drying innovation
+                Over Two decades of drying innovation
               </h4>
               <p className='py-5 text-base leading-6 font-inter text-justify'>
                 From pioneering cardamom dryers to large grain and sago systems,

@@ -3,7 +3,7 @@ import Navbar from '../../components/Navbar'
 import Footer from '../../components/Footer'
 import KardiBackground from '../../components/KardiBackground'
 import ProdImage from '../../assets/products/spices-products.webp'
-import SpicesImg from '../../assets/products/cardomom-dryer.webp'
+import SpicesImg from '../../assets/products/cardomam.webp'
 import { useEffect } from 'react'
 import { Link } from 'react-router'
 
