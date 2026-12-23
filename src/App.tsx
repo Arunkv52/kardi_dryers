@@ -10,7 +10,7 @@ const App = () => {
     <>
       <Route />
       <KardiWelcomeChatbot/>
-      <div className="sticky-logo w-37.5 md:fixed fixed md:top-100 top-150 right-0">
+      <div className="sticky-logo w-37.5 md:fixed fixed md:top-100 top-140 right-0">
         <img src={StickyImg} alt="" />
       </div>
     </>
