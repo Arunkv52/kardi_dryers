@@ -203,7 +203,7 @@ const Footer = () => {
             <a href='https://prismadverto.com/' className='hover:underline'> Prism Adverto</a>
           </p>
 
-          <div className='bt-left md:mt-0 mt-5 mr-13'>
+          <div className='bt-left md:mt-0 mt-5 md:mr-42 mr-0'>
             <ul className='flex items-center md:gap-6 gap-4 text-white text-sm font-medium'>
               <li className='cursor-pointer hover:text-green-400 transition-all duration-300'>
                 <RiFacebookFill /> Facebook
