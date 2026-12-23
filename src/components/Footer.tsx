@@ -197,13 +197,13 @@ const Footer = () => {
             </ul>
           </div>
         </div>
-        <div className='footer-bottom mt-10 border-t border-white/20 pt-6 flex flex-col md:flex-row items-center justify-between'>
+        <div className='footer-bottom mt-5 border-t border-white/20 pt-6 flex flex-col md:flex-row items-center justify-between'>
           <p className='text-sm text-gray-300'>
             © 2026 Kardi Dryers Pvt. Ltd. All rights reserved. Website by 
             <a href='https://prismadverto.com/' className='hover:underline'> Prism Adverto</a>
           </p>
 
-          <div className='bt-left md:mt-0 mt-3'>
+          <div className='bt-left md:mt-0 mt-5 mr-13'>
             <ul className='flex items-center md:gap-6 gap-4 text-white text-sm font-medium'>
               <li className='cursor-pointer hover:text-green-400 transition-all duration-300'>
                 <RiFacebookFill /> Facebook
