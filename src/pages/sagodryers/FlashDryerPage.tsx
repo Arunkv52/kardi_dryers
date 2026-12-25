@@ -23,7 +23,7 @@ type Product = {
 const flashDryer: Product = {
   slug: 'flash-dryer',
 
-  category: 'Industrial and Processing',
+  category: '',
 
   name: 'Flash Dryer',
 
@@ -35,12 +35,12 @@ const flashDryer: Product = {
 
   specifications: [
     { label: 'Type', value: 'Flash' },
-    { label: 'Crops', value: 'Flash dryer for starch and maize flour.' },
-    { label: 'Capacity', value: '1,000 to 1,500 kg/hr.' },
-    { label: 'Drying time', value: 'Very fast drying.' },
+    { label: 'Starch', value: 'Sago starch and Corn Starch' },
+    { label: 'Capacity', value: '500 kg / Per Hour and above' },
+    { label: 'Moisture', value: 'Feed Moisture 45 % final moisture 11 %' },
     {
       label: 'Fuel',
-      value: 'Runs on thermic fluid, biomass, firewood, fuel oil or gas.'
+      value: 'Diesel, LPG, Firewood, Biomass'
     }
   ]
 }
@@ -127,9 +127,7 @@ export default function FlashDryerPage ({
                     className='h-auto w-full object-cover'
                   />
                 </div>
-                <p className='mt-3 text-xs tracking-widest'>
-                  {product.imageCaption}
-                </p>
+               
               </motion.div>
 
               <motion.div
@@ -137,18 +135,18 @@ export default function FlashDryerPage ({
                 transition={{ ...fadeUp.transition, delay: 0.1 } as any}
                 className='flex flex-col justify-center lg:col-span-7'
               >
-                <p className='mb-4 text-sm font-medium tracking-[0.2em] uppercase'>
+                <p className='mb-4 font-medium tracking-[0.2em] '>
                   {product.category}
                 </p>
                 <h1
                   className='text-4xl leading-none tracking-tight sm:text-5xl md:text-6xl'
-                  style={{ fontFamily: 'var(--font-serif, Georgia, serif)' }}
+
                 >
                   {product.name}
                 </h1>
 
                 {product.tagline.trim() !== '' && (
-                  <p className='mt-6 max-w-xl text-lg leading-relaxed'>
+                  <p className='mt-6 max-w-xl  leading-relaxed'>
                     {product.tagline}
                   </p>
                 )}
@@ -156,13 +154,13 @@ export default function FlashDryerPage ({
                 <div className='mt-10 flex flex-wrap items-center gap-4'>
                   <a
                     href='#enquire'
-                    className='bg-[#2B2B26] px-7 py-3.5 text-sm tracking-wider text-white transition-colors duration-300 hover:bg-[#A6824F]'
+                    className='bg-[#2B2B26] px-7 py-3.5 tracking-wider text-white transition-colors duration-300 hover:bg-[#A6824F]'
                   >
                     Get a Quote
                   </a>
                   <a
                     href='#specifications'
-                    className='border border-[#C9B98F] px-7 py-3.5 text-sm tracking-wider transition-colors duration-300 hover:border-[#A6824F]'
+                    className='border border-[#C9B98F] px-7 py-3.5 tracking-wider transition-colors duration-300 hover:border-[#A6824F]'
                   >
                     See Specifications
                   </a>
@@ -179,7 +177,7 @@ export default function FlashDryerPage ({
             <div className='mx-auto max-w-6xl'>
               <motion.p
                 {...(fadeUp as any)}
-                className='mb-12 text-sm font-medium tracking-[0.2em] uppercase'
+                className='mb-12 md:text-2xl'
               >
                 Specifications
               </motion.p>
@@ -187,7 +185,7 @@ export default function FlashDryerPage ({
               <div className='border-t border-[#D8D2C2]'>
                 {visibleSpecs.map(spec => (
                   <SpecRow key={spec.label} label={spec.label}>
-                    <span className='text-base md:text-lg'>{spec.value}</span>
+                    <span className=''>{spec.value}</span>
                   </SpecRow>
                 ))}
               </div>
@@ -205,7 +203,6 @@ export default function FlashDryerPage ({
             >
               <h2
                 className='text-3xl md:text-4xl'
-                style={{ fontFamily: 'var(--font-serif, Georgia, serif)' }}
               >
                 Ready to bring this to your facility?
               </h2>
@@ -216,9 +213,9 @@ export default function FlashDryerPage ({
               </p>
               <Link
                 to='/contact'
-                className='mt-9 inline-block bg-[#145947] text-white px-8 py-4 text-sm tracking-wider  transition-colors duration-300  hover:text-white hover:bg-black'
+                className='mt-9 inline-block bg-[#145947] text-white px-8 py-4 tracking-wider  transition-colors duration-300  hover:text-white hover:bg-black'
               >
-                Get a Quote
+                Get Recommandations
               </Link>
             </motion.div>
           </section>
@@ -238,7 +235,7 @@ function SpecRow ({
 }) {
   return (
     <div className='grid gap-2 border-b border-[#D8D2C2] py-6 sm:grid-cols-[160px_1fr] sm:items-center sm:gap-4 sm:py-7'>
-      <span className='text-sm uppercase tracking-widest'>{label}</span>
+      <span className=''>{label}</span>
       <div>{children}</div>
     </div>
   )

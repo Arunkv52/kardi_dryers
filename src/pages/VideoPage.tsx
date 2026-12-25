@@ -115,7 +115,6 @@ export default function YouTubeShowcase () {
 
           <h1
             className='text-4xl leading-tight md:text-5xl'
-            style={{ fontFamily: 'var(--font-serif, Georgia, serif)' }}
           >
             See Our Dryers at Work
           </h1>

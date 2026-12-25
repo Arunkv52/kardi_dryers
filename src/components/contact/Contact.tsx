@@ -67,11 +67,11 @@ const InfoRow = ({
     <span className='mt-0.5'>{icon}</span>
     <div>
       {label && (
-        <p className='mb-1 text-[13px] font-medium tracking-[0.16em] text-[#f1ead8]'>
+        <p className='mb-1 font-medium tracking-[0.16em] text-[#f1ead8]'>
           {label}
         </p>
       )}
-      <div className='text-md leading-6 text-[#f4f0e4]'>{children}</div>
+      <div className=' leading-6 text-[#f4f0e4]'>{children}</div>
     </div>
   </div>
 )
@@ -99,7 +99,7 @@ export default function Contact () {
             <h2 className='mt-2 text-4xl leading-tight sm:text-5xl lg:text-[56px]'>
               Let&rsquo;s talk about your dryer
             </h2>
-            <p className='mx-auto mt-2 max-w-[44ch] text-[17px] leading-6'>
+            <p className='mx-auto mt-2 max-w-2xl  leading-6'>
               Tell us your crop, volume and loca on. We will recommend the right
               dryer and reply personally within one business day.
             </p>
@@ -112,7 +112,7 @@ export default function Contact () {
             <aside className='border border-[#d9d0bd]/70 bg-[#c9d6cc]/35 backdrop-blur-[1px]'>
               {/* Addresses */}
               <div className='px-5 pb-10 pt-9'>
-                <h3 className='text-[17px] font-medium tracking-[0.2em] text-[#f4f0e4]'>
+                <h3 className=' font-medium  text-[#f4f0e4]'>
                   Visit Us
                 </h3>
 

@@ -2,61 +2,12 @@ import { motion } from 'framer-motion'
 import Footer from '../components/Footer'
 import KardiBackgroundGray from '../components/KardiBackgroundGray'
 import Navbar from '../components/Navbar'
-import BasicImg from '../assets/products/grain-dryers/pedrotti-basic-range-series.webp'
+import BasicImg from '../assets/products/grain-dryers/gemini-img.png'
 import { Link } from 'react-router'
 import { useEffect } from 'react'
 
 
 
-const specifications = [
-  {
-    model: 'Basic 15',
-    height: '3,975',
-    width: '2,010',
-    workingLength: '5,718',
-    power: '10 kW (25 PTO HP or 3 Phase Power Supply)',
-    loading: '20 Mins',
-    unloading: '15 Mins'
-  },
-  {
-    model: 'Basic 25',
-    height: '4,400',
-    width: '2,903',
-    workingLength: '6,105',
-    power: '11.2 kW (30 PTO HP or 3 Phase Power Supply)',
-    loading: '30 Mins',
-    unloading: '20 Mins'
-  },
-  {
-    model: 'Basic 35',
-    height: '4,400',
-    width: '2,903',
-    workingLength: '6,105',
-    power: '16.4 kW (35 PTO HP or 3 Phase Power Supply)',
-    loading: '30 Mins',
-    unloading: '20 Mins'
-  }
-]
-
-const tableHeadings = [
-  'Model',
-  'Height',
-  'Width',
-  'length',
-  'Power required',
-  'Loading',
-  'Unloading'
-]
-
-const specificationKeys: (keyof typeof specifications[number])[] = [
-  'model',
-  'height',
-  'width',
-  'workingLength',
-  'power',
-  'loading',
-  'unloading'
-]
 
 const upcomingModels = [
   {
@@ -120,52 +71,23 @@ export default function GrainDryers () {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className='mb-4 text-sm uppercase tracking-[0.25em] text-[#ed2529]'
+            className='mb-4 md:text-6xl font-semibold text-white'
           >
             Grain Dryers
           </motion.p>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className='font-serif text-4xl md:text-6xl text-white'
-          >
-            Basic Range Series
-          </motion.h1>
+         
 
           <div className='mx-auto mt-6 h-1 w-16 bg-[#ed2529]' />
         </section>
 
         {/* Product banner */}
-        <section className='px-6 pb-16 md:px-10'>
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className='relative mx-auto min-h-80 max-w-7xl overflow-hidden bg-[#dedede] md:min-h-120'
-          >
-            <img
+        <section className='px-6 pb-16 md:px-10 mx-auto max-w-7xl'>
+           <img
               src={BasicImg}
               alt='Kardi Pedrotti Basic Range grain dryer'
-              className='absolute inset-0 h-full w-full object-cover'
+              className=''
             />
-
-            <div className='absolute inset-0 bg-linear-to-r from-black/55 via-black/10 to-transparent' />
-
-            <div className='relative flex min-h-80 items-end p-8 md:min-h-120 md:p-14'>
-              <div className='max-w-lg text-white'>
-                <p className='mb-3 text-sm uppercase tracking-[0.2em] text-white/80'>
-                  Kardi Pedrotti
-                </p>
-                <h2 className='font-serif text-4xl md:text-6xl'>Basic Range</h2>
-                <p className='mt-4 text-lg text-white/85'>
-                  Compact, reliable mobile grain dryers for your farm.
-                </p>
-              </div>
-            </div>
-          </motion.div>
         </section>
 
         {/* Range description */}
@@ -179,9 +101,9 @@ export default function GrainDryers () {
           >
             <SectionHeading>Basic Range</SectionHeading>
 
-            <div className='mt-8 space-y-5 text-base leading-8 text-white md:text-lg'>
+            <div className='mt-8 space-y-1 text-base leading-8 text-white md:text-lg'>
               <p>
-                The Basic Range is the first step in exploring the wide range of
+                The Basic Range is the first step in exploring the wide range of Kardi
                 Pedrotti dryer models. It offers a compact solution for farms
                 looking to dry their products on-site and maintain direct
                 control over the final quality.
@@ -190,8 +112,7 @@ export default function GrainDryers () {
               <p>
                 Each model has reduced dimensions, is easy to move during the
                 drying season, and can be stored in a suitable space when not in
-                use. The maximum daily output across the range is approximately
-                60 tons, depending on the product and drying conditions.
+                use. 
               </p>
 
               <p>
@@ -203,63 +124,7 @@ export default function GrainDryers () {
           </motion.div>
         </section>
 
-        {/* Technical specifications */}
-        <section className='px-6 pb-24 md:px-10 text-white'>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className='mx-auto max-w-7xl'
-          >
-            <SectionHeading>Technical Specifications</SectionHeading>
-
-            <div className='mt-8 overflow-x-auto rounded-sm'>
-              <table className='w-full min-w-250 border-collapse text-left'>
-                <thead>
-                  <tr className='bg-[#ed2529] text-white'>
-                    {tableHeadings.map(heading => (
-                      <th
-                        key={heading}
-                        className='border border-white/30 px-5 py-5 text-left text-sm font-semibold leading-5'
-                      >
-                        {heading}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-
-                <tbody>
-                  {specifications.map((row, rowIndex) => (
-                    <tr
-                      key={row.model}
-                      className={
-                        rowIndex % 2 === 0 ? 'bg-white' : 'bg-[#f4f4f4]'
-                      }
-                    >
-                      {specificationKeys.map(key => (
-                        <td
-                          key={key}
-                          className={`border border-[#dedede] px-5 py-5 text-sm leading-6 text-[#777] ${
-                            key === 'model'
-                              ? 'font-medium text-[#ed2529]'
-                              : ''
-                          }`}
-                        >
-                          {row[key]}
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-            <p className='mt-4 text-sm text-[#777]'>
-              Swipe or scroll horizontally to view all specifications.
-            </p>
-          </motion.div>
-        </section>
+        
 
         <section className='px-6 pb-20 md:px-10'>
           <div className='mx-auto max-w-7xl text-white'>
@@ -275,14 +140,7 @@ export default function GrainDryers () {
                   transition={{ duration: 0.5, delay: index * 0.1 }}
                   className='overflow-hidden border border-[#dedede] bg-white'
                 >
-                  <div className='aspect-4/3 overflow-hidden bg-[#f4f4f4]'>
-                    <img
-                      src={model.image}
-                      alt={`${model.name} grain dryer`}
-                      loading='lazy'
-                      className='h-full w-full object-contain p-4 transition-transform duration-500 hover:scale-105'
-                    />
-                  </div>
+                  
 
                   <div className='p-6'>
                     <h3 className='font-serif text-2xl text-[#252525]'>
@@ -315,7 +173,7 @@ export default function GrainDryers () {
 function SectionHeading ({ children }: { children: React.ReactNode }) {
   return (
     <div>
-      <h2 className='text-2xl font-medium tracking-wide md:text-3xl'>
+      <h2 className='text-2xl uppercase font-medium tracking-wide md:text-3xl'>
         {children}
       </h2>
       <div className='mt-4 h-1 w-20 bg-[#ed2529]' />

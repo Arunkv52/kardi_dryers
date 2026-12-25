@@ -69,7 +69,7 @@ export default function LearnMore () {
         {/* Heading row */}
         <div className='grid gap-12 lg:grid-cols-12'>
           <div className='lg:col-span-3'>
-            <p className='text-sm font-medium tracking-[0.2em] text-[#A6824F]'>
+            <p className=' font-medium tracking-[0.2em] text-[#A6824F]'>
               Fuel Flexibility
             </p>
           </div>
@@ -77,7 +77,6 @@ export default function LearnMore () {
           <div className='lg:col-span-8'>
             <h2
               className='text-3xl leading-none tracking-tight text-black md:text-4xl lg:text-5xl'
-              style={{ fontFamily: 'var(--font-serif, Georgia, serif)' }}
             >
               Any fuel, anywhere
             </h2>
@@ -121,7 +120,7 @@ export default function LearnMore () {
                     className={`text-2xl font-light transition-colors duration-500 md:text-3xl ${
                       isActive ? 'text-[#000000]' : 'text-[#000000]'
                     }`}
-                    style={{ fontFamily: 'var(--font-serif, Georgia, serif)' }}
+                    
                   >
                     {fuel.name}
                   </span>

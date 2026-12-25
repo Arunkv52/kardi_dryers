@@ -71,7 +71,7 @@ const coffeeDryer: Product = {
 
   crops: ['Coffee Parchment', 'Coffee Cherry', 'Green Pepper', 'Black Pepper'],
 
-  capacityRange: '500 to 4,000 kg per batch',
+  capacityRange: '500 Kg / Per batch to any capacity',
 
   dryingTimeHrs: 24,
   sunDriedHrs: 168, // sun drying typically runs 5-7 days vs 24 hrs harvest-to-storage
@@ -135,13 +135,10 @@ const coffeeDryer: Product = {
   ],
 
   modelSpecNotes: [
-    'Standard on every model',
-    ' Flat-bed dryer with an indirect heat exchanger ',
-    'Temperature gauges on the chamber and hot-air blower',
-    'Temperature control   below 40°C',
-    'Automatic on/off firing ',
-    'Centrifugal and combustion-air blowers with motors',
-    'Note: transport and installation are charged extra.'
+    'Flat-bed dryer with an indirect heat exchanger ',
+    'Indirect fired heat exchanger',
+    'Temperature sensors on the chamber and hot-air blower',
+    'Automatic ON / OFF firing '
   ],
 
   specifications: [
@@ -215,17 +212,10 @@ export default function CofeeDryers ({
           {product.benefits && (
             <section className='px-6 py-15 lg:px-12'>
               <div className='mx-auto max-w-6xl'>
-                <motion.p
-                  {...(fadeUp as any)}
-                  className='mb-4 text-sm font-medium tracking-[0.2em]'
-                >
+                <motion.p {...(fadeUp as any)} className='mb-4 md:text-4xl'>
                   Benefits
                 </motion.p>
-                <motion.h2
-                  {...(fadeUp as any)}
-                  className='mb-12 max-w-2xl text-3xl  md:text-4xl'
-                  style={{ fontFamily: 'var(--font-serif, Georgia, serif)' }}
-                >
+                <motion.h2 {...(fadeUp as any)} className='mb-12 max-w-2xl'>
                   Why coffee processors choose Kardi
                 </motion.h2>
 
@@ -253,9 +243,7 @@ export default function CofeeDryers ({
                           strokeLinejoin='round'
                         />
                       </svg>
-                      <span className='text-[15px] leading-[1.7]'>
-                        {benefit}
-                      </span>
+                      <span className=''>{benefit}</span>
                     </motion.div>
                   ))}
                 </div>
@@ -267,79 +255,19 @@ export default function CofeeDryers ({
             {...(fadeUp as any)}
             className='border-y border-[#D8D2C2] bg-white/40 text-white'
           >
-            <div className='mx-auto grid max-w-6xl text-white grid-cols-1 divide-y divide-[#D8D2C2] px-6 sm:grid-cols-3 sm:divide-y-0 sm:divide-x lg:px-12'>
+            <div className='mx-auto grid max-w-7xl text-white grid-cols-1 divide-y divide-[#D8D2C2] px-6 sm:grid-cols-2 sm:divide-y-0 sm:divide-x lg:px-12'>
               <StatBlock value={product.capacityRange} label='Capacity' />
               <StatBlock
                 value={`${product.dryingTimeHrs} hrs`}
                 label='Drying Time'
               />
-              <StatBlock value='7 x' label='Faster Than Sun Drying' />
             </div>
           </motion.section>
 
-          {/* Highlights */}
-          <section className='px-6 py-24 lg:px-12'>
-            <div className='mx-auto max-w-6xl'>
-              <div className='grid gap-10 md:grid-cols-3 md:gap-12'>
-                {product.highlights.map((h, i) => (
-                  <motion.div
-                    key={h.title}
-                    {...fadeUp}
-                    transition={
-                      { ...fadeUp.transition, delay: i * 0.08 } as any
-                    }
-                    className='border-t border-[#A6824F] pt-6'
-                  >
-                    <h3
-                      className='text-xl '
-                      style={{
-                        fontFamily: 'var(--font-serif, Georgia, serif)'
-                      }}
-                    >
-                      {h.title}
-                    </h3>
-                    <p className='mt-3 text-[15px] leading-[1.8] '>{h.desc}</p>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-          </section>
-
           {/* Capacities & crop forms */}
           {product.capacities && (
-            <section className='border-t border-[#D8D2C2] bg-white/40 px-6 py-24 lg:px-12 text-white'>
+            <section className='px-6 py-15 lg:px-12 text-white'>
               <div className='mx-auto max-w-6xl'>
-                <motion.p
-                  {...(fadeUp as any)}
-                  className='mb-4 text-sm font-medium tracking-[0.2em]'
-                >
-                  Capacities
-                </motion.p>
-                <motion.h2
-                  {...(fadeUp as any)}
-                  className='mb-8 max-w-2xl text-3xl  md:text-4xl'
-                  style={{ fontFamily: 'var(--font-serif, Georgia, serif)' }}
-                >
-                  Batch sizes for every estate
-                </motion.h2>
-
-                <motion.div
-                  {...(fadeUp as any)}
-                  className='flex flex-wrap gap-3'
-                >
-                  {product.capacities.batches.map(batch => (
-                    <span
-                      key={batch}
-                      className='rounded-full border border-[#C9B98F] px-5 py-2 text-sm'
-                    >
-                      {batch}
-                    </span>
-                  ))}
-                </motion.div>
-                <motion.p {...(fadeUp as any)} className='mt-5 text-sm italic'>
-                  {product.capacities.note}
-                </motion.p>
-
                 <div className='mt-16 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-5'>
                   {product.capacities.forms.map((form, i) => (
                     <motion.div
@@ -350,7 +278,7 @@ export default function CofeeDryers ({
                       }
                       className='flex flex-col items-center text-center'
                     >
-                      <div className='h-28 w-28 overflow-hidden rounded-full border border-[#D8D2C2] bg-[#F4F1EA] shadow-[0_10px_30px_rgba(43,43,38,0.08)] sm:h-32 sm:w-32'>
+                      <div className='h-1/2 w-1/2 overflow-hidden rounded-full border border-[#D8D2C2] bg-[#F4F1EA] shadow-[0_10px_30px_rgba(43,43,38,0.08)] sm:h-32 sm:w-32'>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={form.image}
@@ -358,9 +286,7 @@ export default function CofeeDryers ({
                           className='h-full w-full object-cover'
                         />
                       </div>
-                      <p className='mt-4 text-xs tracking-[0.12em]'>
-                        {form.label}
-                      </p>
+                      <p className='mt-4'>{form.label}</p>
                     </motion.div>
                   ))}
                 </div>
@@ -370,66 +296,29 @@ export default function CofeeDryers ({
 
           {/* Model range */}
           {product.models && (
-            <section className='border-t border-[#D8D2C2] px-6 py-24 lg:px-12'>
+            <section className='px-6 py-24 lg:px-12'>
               <div className='mx-auto max-w-6xl'>
-                <motion.p
-                  {...(fadeUp as any)}
-                  className='mb-4 text-sm font-medium tracking-[0.2em]'
-                >
+                <motion.p {...(fadeUp as any)} className='mb-4'>
                   Model Range
                 </motion.p>
                 <motion.h2
                   {...(fadeUp as any)}
-                  className='mb-12 max-w-2xl text-3xl md:text-4xl'
-                  style={{ fontFamily: 'var(--font-serif, Georgia, serif)' }}
+                  className='py-1 max-w-2xl text-3xl md:text-4xl'
                 >
-                  Six sizes, one proven design
+                  Six standard capacities, One proven design
                 </motion.h2>
 
-                <motion.div
-                  {...(fadeUp as any)}
-                  className='overflow-x-auto border border-[#D8D2C2]'
-                >
-                  <table className='w-full min-w-120 border-collapse text-left'>
-                    <thead>
-                      <tr className='bg-white/60'>
-                        <th className='w-16 border-b border-[#D8D2C2] px-5 py-4 text-xs tracking-[0.12em]'>
-                          S.No
-                        </th>
-                        <th className='border-b border-[#D8D2C2] px-5 py-4 text-xs tracking-[0.12em]'>
-                          Model / Capacity (kg per batch)
-                        </th>
-                        <th className='border-b border-[#D8D2C2] px-5 py-4 text-xs tracking-[0.12em]'>
-                          KDF-CO(GC)-05 to -40; MR = with mixer/raker
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {product.models.map(m => (
-                        <tr
-                          key={m.sNo}
-                          className='border-b border-[#D8D2C2] last:border-b-0'
-                        >
-                          <td className='px-5 py-4 text-sm'>{m.sNo}</td>
-                          <td className='px-5 py-4 text-sm'>{m.model}</td>
-                          <td className='px-5 py-4 text-sm'>{m.capacityKg}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </motion.div>
+                <p>Please choose with or without mixer raker</p>
 
                 {product.modelSpecNotes && (
                   <motion.div
                     {...(fadeUp as any)}
                     className='mt-8 border border-[#D8D2C2] bg-white/40 p-7'
                   >
-                    <p className='mb-6 text-xs tracking-[0.15em]'>
-                      Shared Specifications
-                    </p>
+                    <p className='mb-6 text-2xl'>Features</p>
                     <ul className='space-y-2.5'>
                       {product.modelSpecNotes.map(note => (
-                        <li key={note} className='text-[15px] leading-[1.7]'>
+                        <li key={note} className=''>
                           {note}
                         </li>
                       ))}
@@ -458,7 +347,7 @@ export default function CofeeDryers ({
             </p>
             <Link
               to='/contact'
-              className='mt-9 inline-block bg-[#145947] text-white px-8 py-4 text-sm tracking-wider  transition-colors duration-300  hover:text-white hover:bg-black'
+              className='mt-9 inline-block bg-[#145947] text-white px-8 py-4  tracking-wider  transition-colors duration-300  hover:text-white hover:bg-black'
             >
               Get a Quote
             </Link>
@@ -474,13 +363,8 @@ export default function CofeeDryers ({
 function StatBlock ({ value, label }: { value: string; label: string }) {
   return (
     <div className='flex flex-col items-center gap-2 px-6 py-10 text-center'>
-      <span
-        className='text-4xl md:text-5xl'
-        style={{ fontFamily: 'var(--font-serif, Georgia, serif)' }}
-      >
-        {value}
-      </span>
-      <span className='text-xs tracking-[0.15em]'>{label}</span>
+      <span className='text-4xl md:text-4xl'>{value}</span>
+      <span className='text-white/80'>{label}</span>
     </div>
   )
 }

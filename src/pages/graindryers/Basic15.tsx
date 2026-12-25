@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { motion, type MotionProps } from 'framer-motion'
 import Navbar from '../../components/Navbar'
 import Footer from '../../components/Footer'
 import ProdImage from '../../assets/products/Kardi-Dryers.webp'
@@ -6,6 +6,7 @@ import KardiBackgroundGray from '../../components/KardiBackgroundGray'
 import { useEffect } from 'react'
 import Brochure from '../../assets/brochure/Kardi Dryers - A4_final.pdf'
 import { Link } from 'react-router'
+import type { ReactNode } from 'react'
 
 type Product = {
   slug: string
@@ -14,10 +15,11 @@ type Product = {
   tagline: string
   overview: string
   height: string
-  heroImage: string | undefined
-  type: string | any
+  heroImage: string
+  type: string
   crops: string[]
   capacityRange: string
+  capacityRange1: string
   dryingTimeHrs: string
   sunDriedHrs: number
   fuel: string
@@ -49,9 +51,10 @@ const basic15: Product = {
 
   crops: ['Paddy', 'Maize'],
 
-  capacityRange: '1 to 1.25 Ton ',
+  capacityRange: `1 Ton Paddy`,
+  capacityRange1: `1.25 Ton Maize`,
 
-  dryingTimeHrs: '2 ~ 3',
+  dryingTimeHrs: '2 ~ 3*',
 
   sunDriedHrs: 18,
 
@@ -63,20 +66,20 @@ const basic15: Product = {
   highlights: [
     {
       title: 'Compact',
-      desc: 'easy to move between farms and simple to run'
+      desc: 'Easy to move between farms and simple to run'
     },
     {
       title: 'Fast Drying',
-      desc: 'Fast, even drying that protects grain quality'
+      desc: 'Fast, Efficient and even drying for better grain quality'
     },
     {
       title: 'Fuel Efficient',
-      desc: 'Runs on a 10 kW (25 PTO HP) tractor drive. Add diesel use per tonne '
+      desc: 'Runs on tractor PTO drive / Electrical power.'
     },
 
     {
-      title: 'Automatic Burner',
-      desc: ' Single-stage, Steady heat.'
+      title: 'Operations',
+      desc: 'Maintaince steady stage temperature irrespective of fuel for efficient drying'
     }
   ],
 
@@ -90,15 +93,7 @@ const basic15: Product = {
       value: '10 kW (25 PTO HP or 3 Phase Power Supply)'
     },
     { label: 'Batch size, maize', value: '1.25 Ton' },
-    { label: 'Batch size, paddy', value: '1 Ton' },
-    { label: 'Loading time', value: '20 Mins' },
-    { label: 'Unloading time', value: '15 Mins' },
-    { label: 'Daily output, paddy (tonnes/day)', value: '12* t/day' },
-    { label: 'Daily output, maize (tonnes/day)', value: '10* t/day' },
-    { label: 'Electric Motors', value: '5' },
-    { label: 'Fan Type', value: 'Centrifugal' },
-    { label: 'Agitator', value: 'Yes' },
-    { label: 'Burner', value: 'Yes' }
+    { label: 'Batch size, paddy', value: '1 Ton' }
   ]
 }
 
@@ -107,7 +102,7 @@ const fadeUp = {
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true, margin: '-60px' },
   transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] }
-}
+} satisfies MotionProps
 
 export default function ProductPage ({
   product = basic15
@@ -116,11 +111,10 @@ export default function ProductPage ({
 }) {
   useEffect(() => {
     // SEO Title
-    document.title = 'Basic 15 Mobile Paddy Dryer | Kardi Dryers'
+    document.title = `${product.name} ${product.category} | Kardi Dryers`
 
     // Meta Description
-    const description =
-      'Discover the story of Kardi Dryers, our leadership, vision and journey in agricultural and industrial drying solutions since 2001.'
+    const description = product.overview
 
     let metaDescription = document.querySelector('meta[name="description"]')
 
@@ -141,8 +135,8 @@ export default function ProductPage ({
       document.head.appendChild(canonical)
     }
 
-    canonical.setAttribute('href', 'https://kardi-dryers.vercel.app/about')
-  }, [])
+    canonical.setAttribute('href', `${window.location.origin}${window.location.pathname}`)
+  }, [product.name, product.category, product.overview])
   return (
     <>
       <KardiBackgroundGray>
@@ -162,48 +156,40 @@ export default function ProductPage ({
           {/* Hero */}
           <section className='px-6 pb-20 pt-10 lg:px-12'>
             <div className='mx-auto grid max-w-6xl gap-12 lg:grid-cols-12 lg:gap-16'>
-              <motion.div {...(fadeUp as any)} className='lg:col-span-5'>
+              <motion.div {...fadeUp} className='lg:col-span-5'>
                 <div className='max-w-md overflow-hidden border border-[#D8D2C2] bg-white/40 p-2 shadow-[0_20px_60px_rgba(43,43,38,0.08)]'>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={product.heroImage}
                     alt={product.name}
                     className='h-auto w-full object-cover'
                   />
                 </div>
-                <p className='mt-3 text-xs tracking-widest '>
-                  Basic 15 — Basic Range reference image; actual model may vary.
-                </p>
+                
               </motion.div>
 
               <motion.div
                 {...fadeUp}
-                transition={{ ...fadeUp.transition, delay: 0.1 } as any}
+                transition={{ ...fadeUp.transition, delay: 0.1 }}
                 className='flex flex-col justify-center lg:col-span-7'
               >
-                <p className='mb-5 text-sm font-medium tracking-[0.2em] text-[#ffffff]/70'>
+                <p className='mb-5  font-medium tracking-[0.2em] text-[#ffffff]/70'>
                   {product.category}
                 </p>
                 <h1 className='text-5xl leading-none tracking-tight text-white md:text-6xl'>
                   {product.name}
                 </h1>
-                <p className='mt-6 max-w-xl text-lg leading-relaxed '>
+                <p className='mt-6 max-w-xl leading-relaxed '>
                   {product.tagline}
                 </p>
 
                 <div className='mt-10 flex flex-wrap items-center gap-4'>
                   <a
                     href='#enquire'
-                    className='bg-[#2B2B26] px-7 py-3.5 text-sm tracking-wider text-white transition-colors duration-300 hover:bg-[#A6824F]'
+                    className='bg-[#2B2B26] px-7 py-3.5  tracking-wider text-white transition-colors duration-300 hover:bg-[#A6824F]'
                   >
                     Get a Quote
                   </a>
-                  <a
-                    href='#specifications'
-                    className='border border-[#C9B98F] px-7 py-3.5 text-sm tracking-wider  transition-colors duration-300 hover:border-primary  hover:text-primary'
-                  >
-                    See Specifications
-                  </a>
+                 
                 </div>
               </motion.div>
             </div>
@@ -211,14 +197,21 @@ export default function ProductPage ({
 
           {/* Stat strip */}
           <motion.section
-            {...(fadeUp as any)}
+            {...fadeUp}
             className='border-y border-[#D8D2C2] bg-white/40'
           >
-            <div className='mx-auto grid max-w-6xl grid-cols-1 divide-y divide-[#D8D2C2] px-6 sm:grid-cols-2 sm:divide-y-0 sm:divide-x lg:px-12'>
+            <div className='mx-auto grid max-w-6xl grid-cols-1 divide-y divide-[#D8D2C2] px-6 sm:grid-cols-3 sm:divide-y-0 sm:divide-x lg:px-12'>
               <StatBlock value={product.capacityRange} label='Capacity' />
+
+              <StatBlock value={product.capacityRange1} label='Capacity' />
+
               <StatBlock
-                value={`${product.dryingTimeHrs} * hrs`}
-                label='Drying Time depends on ambient temperature'
+                value={
+                  <>
+                    {product.dryingTimeHrs} Hrs
+                  </>
+                }
+                label='* Drying time depends on input moisture and ambient conditions. *'
               />
             </div>
           </motion.section>
@@ -232,19 +225,12 @@ export default function ProductPage ({
                     key={h.title}
                     {...fadeUp}
                     transition={
-                      { ...fadeUp.transition, delay: i * 0.08 } as any
+                      { ...fadeUp.transition, delay: i * 0.08 }
                     }
                     className='border-t border-[#A6824F] pt-6 text-justify'
                   >
-                    <h3
-                      className='text-xl text-white'
-                      style={{
-                        fontFamily: 'var(--font-serif, Georgia, serif)'
-                      }}
-                    >
-                      {h.title}
-                    </h3>
-                    <p className='mt-3 text-[15px] leading-[1.8] '>{h.desc}</p>
+                    <h3 className='text-2xl text-white'>{h.title}</h3>
+                    <p className='mt-3 leading-[1.8] '>{h.desc}</p>
                   </motion.div>
                 ))}
               </div>
@@ -252,24 +238,10 @@ export default function ProductPage ({
           </section>
 
           {/* Specifications */}
-          {/* Specifications */}
-          <section id='specifications' className='px-6 py-24 lg:px-12'>
+          <section id='specifications' className='px-6 py-10 lg:px-12'>
             <div className='mx-auto max-w-6xl'>
-              <motion.p
-                {...(fadeUp as any)}
-                className='mb-12 text-sm font-medium tracking-[0.2em] uppercase text-white'
-              >
-                Specifications
-              </motion.p>
-
-              <div className='border-t border-[#D8D2C2]'>
-                {product.specifications.map(spec => (
-                  <SpecRow key={spec.label} label={spec.label}>
-                    <span className='text-lg text-white'>{spec.value}</span>
-                  </SpecRow>
-                ))}
-              </div>
-              <p className='mt-4 text-sm text-white'>
+              
+              <p className='text-white'>
                 * Average daily output assumes 24-hour operation, paddy moisture
                 from 22% to 11% and maize from 28% to 14%; subject to ambient
                 temperature, climate, grain moisture, manpower and external
@@ -280,7 +252,7 @@ export default function ProductPage ({
                 download
                 className='mt-5 inline-block rounded bg-white px-5 py-3 text-[#135846] font-semibold'
               >
-                Download Basic Range Spec Sheet (PDF)
+               Basic Range Brochure
               </a>
             </div>
           </section>
@@ -290,19 +262,19 @@ export default function ProductPage ({
             className='bg-white px-6 py-24 text-black lg:px-12'
           >
             <motion.div
-              {...(fadeUp as any)}
+              {...fadeUp}
               className='mx-auto max-w-6xl text-center'
             >
               <h2 className='text-3xl md:text-4xl'>
                 Want this dryer on your farm?
               </h2>
               <p className='mx-auto mt-4 max-w-xl text-black/60'>
-                Tell us your crop, volume and loca on. We'll recommend the right
+                Tell us your crop, volume and location. We'll recommend the right
                 setup.
               </p>
               <Link
                 to='/contact'
-                className='mt-9 inline-block bg-[#145947] text-white px-8 py-4 text-sm tracking-wider  transition-colors duration-300  hover:text-white hover:bg-black'
+                className='mt-9 inline-block bg-[#145947] text-white px-8 py-4  tracking-wider  transition-colors duration-300  hover:text-white hover:bg-black'
               >
                 Get a Quote
               </Link>
@@ -316,16 +288,11 @@ export default function ProductPage ({
   )
 }
 
-function StatBlock ({ value, label }: { value: string; label: string }) {
+function StatBlock ({ value, label }: { value: ReactNode; label: string }) {
   return (
     <div className='flex flex-col items-center gap-2 px-6 py-10 text-center'>
-      <span
-        className='text-4xl text-white md:text-5xl'
-        style={{ fontFamily: 'var(--font-serif, Georgia, serif)' }}
-      >
-        {value}
-      </span>
-      <span className='text-xs tracking-[0.15em] text-white'>{label}</span>
+      <span className='text-4xl text-white md:text-5xl'>{value}</span>
+      <span className='text-white/80'>{label}</span>
     </div>
   )
 }
@@ -335,11 +302,11 @@ function SpecRow ({
   children
 }: {
   label: string
-  children: React.ReactNode
+  children: ReactNode
 }) {
   return (
     <div className='grid gap-4 border-b border-[#D8D2C2] py-7 sm:grid-cols-[160px_1fr] sm:items-center'>
-      <span className='text-sm tracking-widest text-white/80'>{label}</span>
+      <span className='text-white/80'>{label}</span>
       <div>{children}</div>
     </div>
   )

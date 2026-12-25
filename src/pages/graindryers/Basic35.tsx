@@ -19,7 +19,8 @@ type Product = {
   type: string
   crops: string[]
   capacityRange: string
-  dryingTimeHrs: number
+  capacityRange1: string
+  dryingTimeHrs: string
   sunDriedHrs: number
   fuel: string
   locations: string[]
@@ -49,9 +50,10 @@ const basic35: Product = {
 
   crops: ['Paddy', 'Maize'],
 
-  capacityRange: ' 3 to 3.5 Ton',
+  capacityRange: ' 3 Ton Paddy',
+  capacityRange1: '3.5 Ton Maize',
 
-  dryingTimeHrs: 3,
+  dryingTimeHrs: '3*',
 
   sunDriedHrs: 18,
 
@@ -63,21 +65,21 @@ const basic35: Product = {
 
   highlights: [
     {
-      title: 'Highest capacity',
-      desc: 'Built for high-volume drying'
+      title: 'Compact',
+      desc: 'Easy to move between farms and simple to run'
     },
     {
       title: 'Fast Drying',
-      desc: 'Fast, even drying that protects grain quality'
+      desc: 'Fast, Efficient and even drying for better grain quality'
+    },
+    {
+      title: 'Fuel Efficient',
+      desc: 'Runs on tractor PTO drive / Electrical power.'
     },
 
     {
-      title: 'Fuel Efficient',
-      desc: 'Runs on a 16.4 kW (35 PTO HP) tractor drive.'
-    },
-    {
-      title: 'Automatic Burner',
-      desc: ' Single-stage, Steady heat.'
+      title: 'Operations',
+      desc: 'Maintaince steady stage temperature irrespective of fuel for efficient drying'
     }
   ],
 
@@ -181,9 +183,6 @@ export default function ProductPage ({
                     className='h-auto w-full object-cover'
                   />
                 </div>
-                <p className='mt-3 text-xs tracking-widest '>
-                  Basic 35 — Basic Range reference image; actual model may vary.
-                </p>
               </motion.div>
 
               <motion.div
@@ -191,16 +190,13 @@ export default function ProductPage ({
                 transition={{ ...fadeUp.transition, delay: 0.1 }}
                 className='flex flex-col justify-center lg:col-span-7'
               >
-                <p className='mb-5 text-sm font-medium tracking-[0.2em]  text-white'>
+                <p className='mb-5  font-medium tracking-[0.2em]  text-white'>
                   {product.category}
                 </p>
-                <h1
-                  className='text-5xl leading-none tracking-tight text-white md:text-6xl'
-                  style={{ fontFamily: 'var(--font-serif, Georgia, serif)' }}
-                >
+                <h1 className='text-5xl leading-none tracking-tight text-white md:text-6xl'>
                   {product.name}
                 </h1>
-                <p className='mt-6 max-w-xl text-lg leading-relaxed text-white'>
+                <p className='mt-6 max-w-xl  text-white'>
                   {product.tagline}
                 </p>
 
@@ -211,12 +207,6 @@ export default function ProductPage ({
                   >
                     Get a Quote
                   </a>
-                  <a
-                    href='#specifications'
-                    className='border border-[#C9B98F] px-7 py-3.5 text-sm tracking-wider text-white transition-colors duration-300 hover:border-[#A6824F] hover:text-white'
-                  >
-                    See Specifications
-                  </a>
                 </div>
               </motion.div>
             </div>
@@ -224,14 +214,17 @@ export default function ProductPage ({
 
           {/* Stat strip */}
           <motion.section
-            {...(fadeUp as any)}
+            {...fadeUp}
             className='border-y border-[#D8D2C2] bg-white/40'
           >
-            <div className='mx-auto grid max-w-6xl grid-cols-1 divide-y divide-[#D8D2C2] px-6 sm:grid-cols-2 sm:divide-y-0 sm:divide-x lg:px-12'>
+            <div className='mx-auto grid max-w-6xl grid-cols-1 divide-y divide-[#D8D2C2] px-6 sm:grid-cols-3 sm:divide-y-0 sm:divide-x lg:px-12'>
               <StatBlock value={product.capacityRange} label='Capacity' />
+
+              <StatBlock value={product.capacityRange1} label='Capacity' />
+
               <StatBlock
-                value={`${product.dryingTimeHrs} * hrs`}
-                label='Drying Time depends on ambient temperature'
+                value={<>{product.dryingTimeHrs} Hrs</>}
+                label='* Drying time depends on input moisture and ambient conditions. *'
               />
             </div>
           </motion.section>
@@ -247,17 +240,8 @@ export default function ProductPage ({
                     transition={{ ...fadeUp.transition, delay: i * 0.08 }}
                     className='border-t border-[#A6824F] pt-6'
                   >
-                    <h3
-                      className='text-xl text-white'
-                      style={{
-                        fontFamily: 'var(--font-serif, Georgia, serif)'
-                      }}
-                    >
-                      {h.title}
-                    </h3>
-                    <p className='mt-3 text-[15px] leading-[1.8] text-white'>
-                      {h.desc}
-                    </p>
+                    <h3 className='text-2xl text-white'>{h.title}</h3>
+                    <p className='mt-3 text-white'>{h.desc}</p>
                   </motion.div>
                 ))}
               </div>
@@ -265,23 +249,9 @@ export default function ProductPage ({
           </section>
 
           {/* Specifications */}
-          <section id='specifications' className='px-6 py-24 lg:px-12'>
+          <section id='specifications' className='px-6 py-0 lg:px-12'>
             <div className='mx-auto max-w-6xl'>
-              <motion.p
-                {...(fadeUp as any)}
-                className='mb-12 text-sm font-medium tracking-[0.2em] uppercase text-white'
-              >
-                Specifications
-              </motion.p>
-
-              <div className='border-t border-[#D8D2C2]'>
-                {product.specifications.map(spec => (
-                  <SpecRow key={spec.label} label={spec.label}>
-                    <span className='text-lg text-white'>{spec.value}</span>
-                  </SpecRow>
-                ))}
-              </div>
-              <p className='mt-4 text-sm text-white'>
+              <p className='mt-4  text-white'>
                 * Average daily output assumes 24-hour operation, paddy moisture
                 from 22% to 11% and maize from 28% to 14%; subject to ambient
                 temperature, climate, grain moisture, manpower and external
@@ -292,7 +262,7 @@ export default function ProductPage ({
                 download
                 className='mt-5 inline-block rounded bg-white px-5 py-3 text-[#135846] font-semibold'
               >
-                Download Basic Range Spec Sheet (PDF)
+                Basic Range Brochure
               </a>
             </div>
           </section>
@@ -315,9 +285,8 @@ export default function ProductPage ({
                 Want this dryer on your farm?
               </h2>
               <p className='mx-auto mt-4 max-w-xl text-black/60'>
-                 Tell us 
-your crop, volume and loca on. We'll 
-recommend the right setup.
+                Tell us your crop, volume and loca on. We'll recommend the right
+                setup.
               </p>
               <Link
                 to='/contact'
@@ -337,13 +306,8 @@ recommend the right setup.
 function StatBlock ({ value, label }: { value: string; label: string }) {
   return (
     <div className='flex flex-col items-center gap-2 px-6 py-10 text-center'>
-      <span
-        className='text-4xl md:text-5xl'
-        style={{ fontFamily: 'var(--font-serif, Georgia, serif)' }}
-      >
-        {value}
-      </span>
-      <span className='text-xs  tracking-[0.15em] text-white'>{label}</span>
+      <span className='text-4xl md:text-5xl'>{value}</span>
+      <span className=' text-white/80'>{label}</span>
     </div>
   )
 }
@@ -357,7 +321,7 @@ function SpecRow ({
 }) {
   return (
     <div className='grid gap-4 border-b border-[#D8D2C2] py-7 sm:grid-cols-[160px_1fr] sm:items-center'>
-      <span className='text-sm  tracking-widest text-white'>{label}</span>
+      <span className=''>{label}</span>
       <div>{children}</div>
     </div>
   )

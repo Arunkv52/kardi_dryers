@@ -8,7 +8,7 @@ const Certificates = () => {
       aria-labelledby="certificates-title"
       className="overflow-hidden  px-5 py-16 sm:px-8 md:py-24 lg:px-12"
     >
-      <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+      <div className="mx-auto max-w-6xl grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         {/* Certificate information */}
         <div className="max-w-xl">
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#dce8df] bg-white px-4 py-2 text-sm font-semibold text-[#135846] shadow-sm">
@@ -27,8 +27,8 @@ const Certificates = () => {
             Proven performance for better grain drying.
           </h2>
 
-          <p className="mt-5 text-base leading-7 text-white/80 sm:text-lg">
-            Kardi Dryers’ Basic 25 and Basic 35 models have been tested and
+          <p className="mt-5 leading-7 text-white/80">
+            Kardi Dryers Basic 25 and Basic 35 models have been tested and
             approved by ICAR – Coimbatore, supporting our commitment to
             dependable grain drying solutions.
           </p>
@@ -39,26 +39,26 @@ const Certificates = () => {
                 <Award aria-hidden="true" size={20} />
               </span>
               <span>
-                <span className="block text-sm font-semibold text-[#193c2d]">
+                <span className="block font-semibold text-[#193c2d]">
                   Basic 25 &amp; Basic 35
                 </span>
-                <span className="mt-0.5 block text-xs text-[#69756e]">
+                <span className="mt-0.5 block text-sm text-[#69756e]">
                   Tested models
                 </span>
               </span>
             </div>
 
             <div className="rounded-2xl border border-[#e3e8e2] bg-white px-4 py-3 shadow-sm">
-              <span className="block text-sm font-semibold text-[#193c2d]">
+              <span className="block font-semibold text-[#193c2d]">
                 ICAR – Coimbatore
               </span>
-              <span className="mt-0.5 block text-xs text-[#69756e]">
+              <span className="mt-0.5 block text-sm text-[#69756e]">
                 Testing &amp; approval
               </span>
             </div>
           </div>
 
-          <p className="mt-8 border-l-2 border-[#ff5938] pl-4 text-sm font-medium italic leading-6 text-white">
+          <p className="mt-8 border-l-2 border-[#ff5938] pl-4 font-medium italic leading-6 text-white">
             “Bringing 65 years of grain drying legacy to India”
             
           </p>

@@ -26,13 +26,13 @@ const AlliedProducts = () => {
         <div className='grid gap-16 lg:grid-cols-2 lg:gap-24'>
           {/* Left content — pins in place while the list scrolls beside it */}
           <div className='lg:sticky lg:top-0 lg:self-start'>
-            <span className='mb-6 block text-sm font-thin tracking-[0.25em] text-[#f1f1f1]'>
+            <span className='mb-6 block font-thin tracking-[0.25em] text-[#f1f1f1]'>
               Furnaces, Burners and Heaters
             </span>
 
             <h2
               className='max-w-xl text-3xl font-light leading-tight tracking-tight md:text-4xl'
-              style={{ fontFamily: 'var(--font-serif, Georgia, serif)' }}
+              
             >
               A heat source for every dryer, from wood-log furnaces to thermic
               fluid heaters.
@@ -70,7 +70,7 @@ const AlliedProducts = () => {
 
                 <span
                   className='text-2xl font-light text-white/65 transition-colors duration-500 group-hover:text-white md:text-3xl'
-                  style={{ fontFamily: 'var(--font-serif, Georgia, serif)' }}
+                  
                 >
                   {item.name}
                 </span>

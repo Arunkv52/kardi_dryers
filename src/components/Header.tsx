@@ -47,33 +47,20 @@ export default function Header () {
         <Navbar />
         <motion.div
           style={still ? undefined : { y }}
-          className='relative z-30 min-h-svh flex flex-col justify-center px-6 md:px-10 pt-24 pb-12 text-white'
+          className='relative z-30 min-h-svh flex flex-col justify-center px-6 md:px-10 pt-26 pb-12 text-white max-w-2xl'
         >
-          <h1 className='text-4xl sm:text-5xl md:text-6xl font-semibold leading-[1.05] max-w-3xl'>
-            Dryers that grow with your harvest.
+          <h1 className='text-4xl md:text-6xl leading-[1.05]'>
+            Dryers for Every <br /> Crop & Capacity.
           </h1>
-          <p className='mt-5 max-w-xl text-lg'>
-            Custom-built dryers for grain, spices, coffee and sago, designed in
-            Chennai and trusted worldwide.
+          <p className='mt-5 max-w-xl'>
+            Custom-built dryers for Grains, Millets, Oil Seeds, Spices, <br /> Vegetables, Leaves and Herbs, coffee, Cocunut, Sago and etc. 
           </p>
+          <p className='mt-2 max-w-xl'> Manufactured in
+            Chennai, India.</p>
           <p className='mt-2 max-w-xl'>
             Find the right dryer for your crop, climate and capacity.
           </p>
-          <div className='mt-7 flex flex-wrap gap-3'>
-            <Link
-              to='/contact'
-              className='rounded-full bg-[#ff5938] px-6 py-3 font-semibold'
-            >
-              Get a Quote
-            </Link>
-            <a
-              href={Brochure}
-              download='Kardi-Dryers-Brochure.pdf'
-              className='rounded-full border border-white px-6 py-3 font-semibold'
-            >
-              Download Brochure
-            </a>
-          </div>
+          
         </motion.div>
       </div>
     </section>

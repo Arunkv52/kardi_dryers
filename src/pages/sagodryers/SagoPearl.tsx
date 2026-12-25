@@ -34,7 +34,7 @@ type Product = {
 const basic15: Product = {
   slug: 'basic-15',
 
-  category: 'Sago Conveyor Dryer',
+  category: 'Sago Dryer',
 
   name: 'KDF - SG Series',
 
@@ -174,9 +174,7 @@ export default function SagoPearl ({
                     className='h-auto w-full object-cover'
                   />
                 </div>
-                <p className='mt-3 text-xs tracking-widest'>
-                  KDF-SG sago conveyor dryer (reference image)
-                </p>
+             
               </motion.div>
 
               <motion.div
@@ -184,15 +182,10 @@ export default function SagoPearl ({
                 transition={{ ...fadeUp.transition, delay: 0.1 } as any}
                 className='flex flex-col justify-center lg:col-span-7'
               >
-                <p className='mb-5 text-sm font-medium tracking-[0.2em] '>
+                <p className='mb-5 md:text-6xl '>
                   {product.category}
                 </p>
-                <h1
-                  className='text-5xl leading-none tracking-tight md:text-6xl'
-                  style={{ fontFamily: 'var(--font-serif, Georgia, serif)' }}
-                >
-                  {product.name}
-                </h1>
+                
                 <p className='mt-6 max-w-xl text-lg leading-relaxed'>
                   {product.tagline}
                 </p>
@@ -200,63 +193,24 @@ export default function SagoPearl ({
                 <div className='mt-10 flex flex-wrap items-center gap-4'>
                   <a
                     href='#enquire'
-                    className='bg-[#2B2B26] px-7 py-3.5 text-sm tracking-wider text-white transition-colors duration-300 hover:bg-[#A6824F]'
+                    className='bg-[#2B2B26] px-7 py-3.5  tracking-wider text-white transition-colors duration-300 hover:bg-[#A6824F]'
                   >
                     Get a Quote
                   </a>
-                  <a
-                    href='#specifications'
-                    className='border border-[#C9B98F] px-7 py-3.5 text-sm tracking-wider transition-colors duration-300 hover:border-[#A6824F]'
-                  >
-                    See Specifications
-                  </a>
+                 
                 </div>
               </motion.div>
             </div>
           </section>
 
-          <section className='px-6 py-14 lg:px-12'>
-            <div className='max-w-6xl mx-auto'>
-              <h2 className='text-3xl font-medium'>
-                Continuous conveyor drying
-              </h2>
-              <p className='mt-4'>
-                Controlled airflow removes moisture evenly. Multiple fuel
-                configurations are available.
-              </p>
-              <div
-                className='mt-8 grid grid-cols-1 sm:grid-cols-4 gap-3'
-                aria-label='Conceptual conveyor drying process'
-              >
-                {[
-                  'Wet sago input (up to 40% moisture)',
-                  'Continuous conveyor bed',
-                  'Controlled drying airflow',
-                  'Dry sago output (11% moisture)'
-                ].map((step, i) => (
-                  <div
-                    className='rounded border border-white/30 p-6 text-center'
-                    key={step}
-                  >
-                    <span className='text-[#ff9a83] font-bold'>
-                      Step {i + 1}
-                    </span>
-                    <p className='mt-2'>{step}</p>
-                  </div>
-                ))}
-              </div>
-              <p className='mt-3 text-white/80 text-sm'>
-                Conceptual process diagram; not an engineering drawing.
-              </p>
-            </div>
-          </section>
+          
 
           {/* Specifications */}
-          <section id='specifications' className='px-6 py-24 lg:px-12'>
+          {/* <section id='specifications' className='px-6 py-24 lg:px-12'>
             <div className='mx-auto max-w-6xl'>
               <motion.p
                 {...(fadeUp as any)}
-                className='mb-12 text-sm font-medium tracking-[0.2em] uppercase '
+                className='mb-12 md:text-2xl'
               >
                 Specifications
               </motion.p>
@@ -269,7 +223,7 @@ export default function SagoPearl ({
                 ))}
               </div>
             </div>
-          </section>
+          </section> */}
 
           {/* CTA band */}
           <section
@@ -282,7 +236,6 @@ export default function SagoPearl ({
             >
               <h2
                 className='text-3xl md:text-4xl'
-                style={{ fontFamily: 'var(--font-serif, Georgia, serif)' }}
               >
                 Ready to bring this to your facility?
               </h2>
@@ -293,7 +246,7 @@ export default function SagoPearl ({
               </p>
               <Link
                 to='/contact'
-                className='mt-9 inline-block bg-[#145947] text-white px-8 py-4 text-sm tracking-wider  transition-colors duration-300  hover:text-white hover:bg-black'
+                className='mt-9 inline-block bg-[#145947] text-white px-8 py-4  tracking-wider  transition-colors duration-300  hover:text-white hover:bg-black'
               >
                 Get a Quote
               </Link>
@@ -315,7 +268,7 @@ function SpecRow ({
 }) {
   return (
     <div className='grid gap-4 border-b border-[#D8D2C2] py-7 sm:grid-cols-[160px_1fr] sm:items-center'>
-      <span className='text-sm  tracking-widest'>{label}</span>
+      <span className='  tracking-widest'>{label}</span>
       <div>{children}</div>
     </div>
   )

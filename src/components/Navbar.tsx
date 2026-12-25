@@ -89,11 +89,7 @@ const menuItems: MenuItem[] = [
       {
         name: 'Custom Build Dryers',
         link: '/custombuilt'
-
-        
-      },
-
-      
+      }
     ]
   },
 
@@ -253,7 +249,11 @@ const Navbar = () => {
           >
             {/* Logo */}
 
-            <Link to='/' className='shrink-0' aria-label='Kardi Dryers home'>
+            <Link
+              to='/'
+              className='shrink-0 md:flex justify-start items-center gap-3'
+              aria-label='Kardi Dryers home'
+            >
               <img
                 src={Logo}
                 alt='Kardi Dryers'
@@ -261,6 +261,10 @@ const Navbar = () => {
                   scrolled ? 'w-12' : 'w-16.25'
                 }`}
               />
+              <span>
+                <p className='text-2xl'>Kardi Dryers</p>
+                <p className='text-sm text-white/50'>Since 2001</p>
+              </span>
             </Link>
 
             {/* Desktop menu */}
@@ -273,7 +277,7 @@ const Navbar = () => {
                   <li key={item.name} className='group relative'>
                     <Link
                       to={item.link || '#'}
-                      className={`flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium tracking-wide transition-colors ${
+                      className={`flex items-center gap-1 rounded-full px-4 py-2 font-medium tracking-wide transition-colors ${
                         active
                           ? 'bg-[#52813b] text-white'
                           : 'text-white/85 hover:bg-white/15 hover:text-white'
@@ -354,7 +358,7 @@ const Navbar = () => {
 
             <Link
               to='/contact'
-              className='hidden lg:inline-flex items-center gap-2 rounded-full bg-[#ff5938] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#ff5938]/30 transition hover:bg-[#e54d2c] hover:-translate-y-0.5'
+              className='hidden lg:inline-flex items-center gap-2 rounded-full bg-[#ff5938] px-6 py-3 font-semibold text-white shadow-lg shadow-[#ff5938]/30 transition hover:bg-[#e54d2c] hover:-translate-y-0.5'
             >
               <Phone size={16} />
               Get a Quote

@@ -58,7 +58,7 @@ export default function LeadQuoteForm ({
   }
 
   const field =
-    'min-w-0 w-full rounded-sm border border-white/25 bg-white/10 px-4 py-3 text-sm text-white placeholder:text-white/55 outline-none focus:border-[#ff5938] focus:ring-1 focus:ring-[#ff5938]'
+    'min-w-0 w-full rounded-sm border border-white/25 bg-white/10 px-4 py-3  text-white placeholder:text-white/55 outline-none focus:border-[#ff5938] focus:ring-1 focus:ring-[#ff5938]'
   return (
     <section
       className={compact ? 'w-full' : 'mx-auto w-full max-w-5xl'}
@@ -72,7 +72,7 @@ export default function LeadQuoteForm ({
         }
       >
         
-        <p className='mt-2 text-sm text-white/70'>
+        <p className='mt-2  text-white/70'>
           Share a few details and our team will get in touch.
         </p>
         <form
@@ -143,17 +143,17 @@ export default function LeadQuoteForm ({
             <button
               type='submit'
               disabled={status === 'sending'}
-              className='rounded-sm bg-[#ff5938] px-7 py-3 text-sm font-semibold text-white transition hover:bg-[#e54d2c] disabled:opacity-60'
+              className='rounded-sm bg-[#ff5938] px-7 py-3  font-semibold text-white transition hover:bg-[#e54d2c] disabled:opacity-60'
             >
               {status === 'sending' ? 'Sending…' : 'Talk to an Engineer'}
             </button>
             {status === 'success' && (
-              <p role='status' className='text-sm text-green-300'>
+              <p role='status' className=' text-green-300'>
                 Thank you. Your enquiry has been sent.
               </p>
             )}
             {status === 'error' && (
-              <p role='alert' className='text-sm text-red-300'>
+              <p role='alert' className=' text-red-300'>
                 Unable to send right now. Please call +91 97916 64050.
               </p>
             )}

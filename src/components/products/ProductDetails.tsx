@@ -246,7 +246,7 @@ const ProductDetails = () => {
         <div className='prod-left'>
           <div className='xl:sticky xl:top-24'>
 
-            <p className='text-white text-xs uppercase tracking-[0.18em] font-medium mb-4'>
+            <p className='text-white text-xs tracking-[0.18em] font-medium mb-4'>
               Our range
             </p>
 

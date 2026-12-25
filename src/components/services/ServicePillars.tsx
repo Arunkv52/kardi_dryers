@@ -33,10 +33,10 @@ const ServicePillars = () => {
       <div className='mx-auto'>
         <div className='md:flex justify-between items-start gap-10 mb-16'>
           <div className='md:w-1/2'>
-            <p className='text-leaf text-xs uppercase tracking-[0.18em] font-medium mb-4'>
+            <p className='text-leaf text-xs tracking-[0.18em] font-medium mb-4'>
               What We Do
             </p>
-            <h2 className='text-4xl md:text-5xl text-charcoal leading-tight font-serif'>
+            <h2 className='text-4xl md:text-5xl  leading-tight font-serif'>
               Everything between harvest and dry crop
             </h2>
           </div>
@@ -55,7 +55,7 @@ const ServicePillars = () => {
               <Icon className='mb-4 text-[#ff9a83]' size={30} aria-hidden='true'/><h3 className='text-2xl text-charcoal mb-3 font-serif'>
                 {item.title}
               </h3>
-              <p className='text-body leading-7 text-[15px]'>{item.desc}</p>
+              <p className='text-body leading-7'>{item.desc}</p>
             </div>
           )})}
         </div>

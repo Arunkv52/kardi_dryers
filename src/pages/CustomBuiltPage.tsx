@@ -3,44 +3,28 @@ import KardiBackground from '../components/KardiBackground'
 import LeadQuoteForm from '../components/LeadQuoteForm-custom'
 import Navbar from '../components/Navbar'
 
-const displayFont = { fontFamily: "'Fraunces', ui-serif, Georgia, serif" }
-const sansFont = { fontFamily: "'Inter', ui-sans-serif, system-ui, sans-serif" }
+
 
 export default function CustomBuiltPage () {
   return (
     <>
       <KardiBackground>
         <Navbar />
-        <div className='min-h-screen  text-[#201F1A]' style={sansFont}>
-          {/* ---------------- Hero banner ---------------- */}
-          <header className='relative overflow-hidden px-6 pb-16 pt-18 md:px-10 md:pb-20'>
-            <div className='mx-auto mt-18 max-w-3xl text-center'>
-              <p className='text-[11px] font-medium tracking-[0.25em] text-white/50'>
-                Custom-Built Dryers
-              </p>
-              <h1
-                className='mt-3 text-4xl leading-tight text-white md:text-6xl'
-                style={displayFont}
-              >
-                Built around your crop, not the other way round.
-              </h1>
-            </div>
-          </header>
+        <div className='min-h-screen  text-[#201F1A]'>
+         
 
           {/* ---------------- Intro + stat strip ---------------- */}
-          <section className='mx-auto max-w-4xl px-6 pt-14 md:px-0 text-center '>
-            <p className='text-xs font-medium tracking-[0.2em] text-[#E2572B]'>
-              CUSTOM ENGINEERED
+          <section className='mx-auto max-w-4xl px-6 pt-0 md:px-0 text-center  mt-35'>
+            <h1
+                className='mt-3 text-4xl leading-tight text-white md:text-5xl'
+                
+              >
+                Custom Built Dryers
+              </h1>
+            <p className='mt-3 mx-auto max-w-2xl  leading-relaxed text-center  md:text-2xl text-white'>
+              Build around your crop tailored made to suite your need.
             </p>
-            <h2
-              className='mt-3 text-3xl md:text-4xl text-white'
-              style={displayFont}
-            >
-              Custom Built
-            </h2>
-            <p className='mt-4 mx-auto max-w-2xl text-sm leading-relaxed text-center  md:text-base text-white'>
-              Every harvest is different. Tell us your crop, scale and fuel, and we will design the dryer around them, using the same proven engineering as our standard range.
-            </p>
+            <p className='text-white/80'>Tell us about your crop, capacity and fuel you prefer based on your input we design and offer your dryers.</p>
             <section id='brief' className='md:px-6 px-0 py-14'>
               <LeadQuoteForm
                 includeFuel
@@ -66,10 +50,10 @@ export default function CustomBuiltPage () {
                   }
                 ].map(s => (
                   <div key={s.small} className='px-6 py-10 text-center'>
-                    <p className='text-2xl md:text-3xl' style={displayFont}>
+                    <p className='text-2xl md:text-3xl' >
                       {s.big}
                     </p>
-                    <p className='mt-2 text-[11px] font-medium tracking-[0.18em] text-[#8C8874]'>
+                    <p className='mt-2 font-medium text-[#8C8874]'>
                       {s.small}
                     </p>
                   </div>

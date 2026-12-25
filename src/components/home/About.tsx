@@ -1,12 +1,11 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { CalendarDays, Factory, Globe, Wheat } from 'lucide-react'
 import { Link } from 'react-router'
-import { Phone, ArrowDownToLine } from 'lucide-react'
-import Brochure from '../../assets/brochure/Kardi Dryers - A4_final.pdf'
+
 
 const companyStats = [
   {
-    value: '4,000+',
+    value: '3,000+',
     title: 'Dryers Installed Worldwide',
     icon: Factory
   },
@@ -36,37 +35,19 @@ const About = () => {
     >
       <div className=''>
         <div className='md:flex justify-between items-center gap-0'>
-          <div className='mb-10 max-w-2xl md:mb-14'>
-            <p className='mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-[#e95435]'>
-              Agro Crop Dryers Since 2001
+          <div className='mb-10 max-w-xl md:mb-14'>
+            <p className='md:text-6xl text-[#e95435]'>
+              Agro Dryers Since 2001
             </p>
             <h2
               id='about-stats-title'
-              className=' font-semibold leading-tight tracking-tight text-2xl md:text-3xl capitalize'
+              className='tracking-tight text-2xl capitalize py-5'
             >
-              Kardi Dryers builds custom crop dryers for farmers, plantations
-              and processors in India and abroad. Our engineering protects
-              harvest quality and cuts drying losses.
+              Kardi Dryers Offers custom built agro dryers. <br /> Our dryers protect harvest quality enhances out turn and eliminate drying losses.
             </h2>
             <Link  to='/about' className='inline-flex py-3 underline'>Our Story</Link>
           </div>
-          <div>
-            <Link
-              to='/contact'
-              className='hidden lg:inline-flex items-center gap-2 rounded-full bg-[#ff5938] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#ff5938]/30 transition hover:bg-[#e54d2c] hover:-translate-y-0.5 mx-3'
-            >
-              <Phone size={16} />
-              Get a Quote
-            </Link>
-            <a
-              href={Brochure}
-              download='Kardi-Dryers-Brochure.pdf'
-              className='download hidden lg:inline-flex items-center gap-2 rounded-full border border-white px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#ff5938]/30 transition hover:bg-[#e54d2c] hover:-translate-y-0.5'
-            >
-              <ArrowDownToLine size={16} />
-              Download Brochure
-            </a>
-          </div>
+          
         </div>
 
         <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:gap-5 xl:grid-cols-4'>

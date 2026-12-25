@@ -12,12 +12,12 @@ usually visits before design begins.`
     desc: `we size the 
 dryer to your crop, volume and fuel, 
 and put capacity, drying me and cost 
-in wri ng.`
+in writing.`
   },
   {
     title: 'Manufacturing',
     desc: ` built in Chennai or 
-Kerala to the agreed specifica on.`
+Kerala to the agreed specification.`
   },
   {
     title: 'Installation',
@@ -43,11 +43,11 @@ const ProcessTimeline = () => {
   return (
     <section className='px-6 py-24 md:px-10'>
       <div className=''>
-        <p className='mb-4 text-xs font-medium tracking-[0.18em] text-white/70'>
+        <p className='mb-4 tracking-[0.18em] text-white/70'>
           How It Works
         </p>
 
-        <h2 className='mb-16  font-serif text-4xl leading-tight text-white md:text-5xl'>
+        <h2 className='mb-16 text-4xl leading-tight text-white md:text-5xl'>
           From enquiry to your first dried batch
         </h2>
 
@@ -68,16 +68,16 @@ const ProcessTimeline = () => {
                   className='relative z-10'
                 >
                   <div className='mb-6 flex h-11 w-11 items-center justify-center rounded-full border border-gold/60 bg-forest'>
-                    <span className='font-serif text-sm text-white'>
+                    <span className=' text-sm text-white'>
                       {String(i + 1).padStart(2, '0')}
                     </span>
                   </div>
 
-                  <h3 className='mb-2 pr-3 font-serif text-lg text-white'>
+                  <h3 className='mb-2 pr-3  text-lg text-white'>
                     {step.title}
                   </h3>
 
-                  <p className='pr-4 text-sm leading-6 text-white'>
+                  <p className='pr-4  leading-6 text-white'>
                     {step.desc}
                   </p>
                 </motion.div>
