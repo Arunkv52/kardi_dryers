@@ -219,7 +219,7 @@ const StickySection = () => {
         </div>
 
         <div className='w-full'>
-          <p className='max-w-xl py-3 text-center font-semibold text-black md:text-left md:text-2xl'>
+          <p className='max-w-xl py-3 text-left font-semibold text-black md:text-left md:text-2xl'>
             Energy-efficient dryers for every crop, built to
             give uniform and consistent quality.
           </p>
