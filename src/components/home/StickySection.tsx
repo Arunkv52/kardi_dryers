@@ -2,10 +2,11 @@ import { useEffect, useRef, type CSSProperties } from 'react'
 import { Link } from 'react-router'
 import { ArrowUpRight } from 'lucide-react'
 
-import Image1 from '../../assets/Home/grain-img.webp'
+import Image1 from '../../assets/Home/grain.webp'
 import Image2 from '../../assets/Home/spice-img.webp'
-import Image3 from '../../assets/Home/coffee-img.webp'
-import Image4 from '../../assets/Home/sago-img.webp'
+import Image3 from '../../assets/Home/cofee.webp'
+import Image4 from '../../assets/Home/sago.webp'
+import Image5 from '../../assets/Home/starch.webp'
 
 const STICK_TOP = 100
 const STEP = 16
@@ -90,7 +91,7 @@ const stickcards: DryerCard[] = [
     shelf life.`
   },
   {
-    image: Image4,
+    image: Image5,
     title: 'Starch Dryers',
     link: '/sagoflash',
     tint: '#ffffff',
@@ -235,7 +236,7 @@ const StickySection = () => {
             ref={el => {
               cardRefs.current[i] = el
             }}
-            className='group relative origin-top overflow-hidden shadow-[0_4px_30px_rgba(3,28,20,0.15)] md:flex lg:sticky lg:top-[var(--sticky-top)] lg:will-change-transform motion-reduce:static motion-reduce:will-change-auto'
+            className='group relative origin-top overflow-hidden shadow-[0_4px_30px_rgba(3,28,20,0.15)] md:flex lg:sticky lg:top-(--sticky-top) lg:will-change-transform motion-reduce:static motion-reduce:will-change-auto'
             style={
               {
                 '--sticky-top': `${STICK_TOP + i * STEP}px`,
@@ -246,7 +247,7 @@ const StickySection = () => {
           >
 
             {/* Product Image */}
-            <div className='h-40 w-full overflow-hidden md:h-auto md:min-h-[440px] md:w-[33.33%]'>
+            <div className='h-40 w-full overflow-hidden md:h-auto md:min-h-110 md:w-[33.33%]'>
 
               <img
                 src={item.image}

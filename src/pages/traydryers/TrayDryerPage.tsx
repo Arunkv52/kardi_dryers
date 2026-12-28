@@ -178,7 +178,7 @@ export default function TrayDryerPage ({
               <div className='border-t border-[#D8D2C2]'>
                 {visibleSpecs.map(spec => (
                   <SpecRow key={spec.label} label={spec.label}>
-                    <span className='text-base md:text-lg'>{spec.value}</span>
+                    <span className='text-base'>{spec.value}</span>
                   </SpecRow>
                 ))}
               </div>

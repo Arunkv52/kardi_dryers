@@ -22,6 +22,7 @@ import GrainDryers from '../pages/GrainDryers'
 import Spices from '../pages/spicesdryers/Spices'
 import FlashDryerPage from '../pages/sagodryers/FlashDryerPage'
 import TrayDryerPage from '../pages/traydryers/TrayDryerPage'
+import ScrollToTop from '../components/ScrollToTop'
 
 const SITE_URL = 'https://www.kardidryers.com'
 
@@ -160,6 +161,7 @@ export default function AppRoutes () {
   return (
     <BrowserRouter>
       <PageMetadata />
+      <ScrollToTop />
       <Routes>
         <Route path='/' element={<Home />} />
         <Route path='/about' element={<About />} />
