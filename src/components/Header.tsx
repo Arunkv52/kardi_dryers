@@ -50,8 +50,8 @@ export default function Header () {
           <h1 className='text-4xl md:text-6xl leading-[1.05]'>
             Dryers for Every <br /> Crop & Capacity.
           </h1>
-          <p className='mt-5 max-w-xl'>
-            Custom-built dryers for Grains, Millets, Oil Seeds, Spices, <br /> Vegetables, Leaves and Herbs, coffee, Cocunut, Sago and etc. 
+          <p className='mt-5 max-w-87.5'>
+            Custom-built dryers for Grains, Millets, Oil Seeds, Spices,  Vegetables, Leaves and Herbs, coffee, Cocunut, Sago and etc. 
           </p>
           <p className='mt-2 max-w-xl'> Manufactured in
             Chennai, India.</p>

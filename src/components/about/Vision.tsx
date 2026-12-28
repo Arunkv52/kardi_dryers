@@ -16,7 +16,7 @@ const Vision = () => {
               <h4 className='md:text-5xl text-3xl py-5 text-[#52813b] '>
                 Over Two decades of drying innovation
               </h4>
-              <p className='py-5 text-base leading-6 font-inter text-justify'>
+              <p className='py-5 text-base leading-6  text-justify'>
                 From pioneering cardamom dryers to large grain and sago systems,
                 we engineer dryers that improve quality, save energy and reduce
                 post-harvest loss.

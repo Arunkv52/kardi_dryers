@@ -56,8 +56,8 @@ const Leadership = () => {
 
               {/* Name + role */}
               <h3
-                style={{ fontFamily: 'var(--font-serif, Georgia, serif)' }}
-                className='mt-5 text-xl sm:text-2xl font-normal'
+                
+                className='mt-5 sm:text-2xl font-normal'
               >
                 {item.OwnerName}
               </h3>
@@ -71,7 +71,7 @@ const Leadership = () => {
               />
 
               {/* Description */}
-              <p className='text-sm leading-relaxed text-white max-w-md'>
+              <p className=' leading-relaxed text-white max-w-md'>
                 {item.desc}
               </p>
             </div>

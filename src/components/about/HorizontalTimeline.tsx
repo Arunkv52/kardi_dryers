@@ -39,7 +39,7 @@ export default function VerticalTimeline () {
         <div className='mb-12 text-center md:mb-16'>
           <h2
             id='about-kardi-title'
-            className='text-2xl font-medium'
+            className='text-4xl font-medium'
           >
             About Kardi Dryers
           </h2>

@@ -243,7 +243,7 @@ const Navbar = () => {
           }`}
         >
           <div
-            className={`container mx-auto flex items-center justify-between gap-4 px-5 transition-all duration-500 ${
+            className={` mx-auto flex items-center justify-between gap-4 px-5 transition-all duration-500 ${
               scrolled ? 'py-2' : 'py-4'
             }`}
           >
@@ -251,7 +251,7 @@ const Navbar = () => {
 
             <Link
               to='/'
-              className='shrink-0 md:flex justify-start items-center gap-3'
+              className='shrink-0 md:flex flex justify-start items-center gap-3'
               aria-label='Kardi Dryers home'
             >
               <img
