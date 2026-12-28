@@ -297,17 +297,3 @@ function StatBlock ({ value, label }: { value: ReactNode; label: string }) {
   )
 }
 
-function SpecRow ({
-  label,
-  children
-}: {
-  label: string
-  children: ReactNode
-}) {
-  return (
-    <div className='grid gap-4 border-b border-[#D8D2C2] py-7 sm:grid-cols-[160px_1fr] sm:items-center'>
-      <span className='text-white/80'>{label}</span>
-      <div>{children}</div>
-    </div>
-  )
-}

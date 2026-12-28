@@ -213,7 +213,7 @@ export default function ProductPage ({
           </section>
 
           {/* Stat strip */}
-          <motion.section
+          <div
             {...fadeUp}
             className='border-y border-[#D8D2C2] bg-white/40'
           >
@@ -227,7 +227,7 @@ export default function ProductPage ({
                 label='* Drying time depends on input moisture and ambient conditions. *'
               />
             </div>
-          </motion.section>
+          </div>
 
           {/* Highlights */}
           <section className='px-6 py-24 lg:px-12'>
@@ -303,7 +303,7 @@ export default function ProductPage ({
   )
 }
 
-function StatBlock ({ value, label }: { value: string; label: string }) {
+function StatBlock ({ value, label }: { value: any; label: string }) {
   return (
     <div className='flex flex-col items-center gap-2 px-6 py-10 text-center'>
       <span className='text-4xl md:text-5xl'>{value}</span>
@@ -312,17 +312,4 @@ function StatBlock ({ value, label }: { value: string; label: string }) {
   )
 }
 
-function SpecRow ({
-  label,
-  children
-}: {
-  label: string
-  children: React.ReactNode
-}) {
-  return (
-    <div className='grid gap-4 border-b border-[#D8D2C2] py-7 sm:grid-cols-[160px_1fr] sm:items-center'>
-      <span className=''>{label}</span>
-      <div>{children}</div>
-    </div>
-  )
-}
+

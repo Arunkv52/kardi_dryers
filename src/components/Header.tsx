@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router'
 import Navbar from './Navbar'
 import HeroVideo from '../assets/kardi-hero-bg.mp4'
-import Brochure from '../assets/brochure/Kardi Dryers - A4_final.pdf'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import HeroPosterImg from '../assets/Home/hero-sections.webp'
 export default function Header () {
