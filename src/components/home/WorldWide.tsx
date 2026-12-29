@@ -6,14 +6,14 @@ const WorldWide = () => {
     <>
       <div className='md:flex justify-between items-center gap-10 md:px-10 px-5 md:py-10 py-10'>
         <div className='md:w-[40%] w-full'>
-          <h2 className='text-white md:text-7xl text-5xl'>
+          <h2 className='text-white md:text-5xl text-5xl'>
             Global <span className='text-white/50'>reach</span>
           </h2>
-          <p className='text-base mt-10 text-white'>
+          <p className='text-base mt-2 text-white'>
             Dryers installed worldwide, including India and Sri Lanka, with
             installations across Africa, the Far East and the Middle East.
           </p>
-          <div className='md:mt-10 mt-10'>
+          <div className='md:mt-5 mt-10'>
             <Link
               to='/about'
               className='inline-block rounded-2xl bg-white px-8 py-5 text-black'
