@@ -28,8 +28,7 @@ const HeroSection = () => {
           From the first site visit to many harvests ahead
         </h1>
         <p>
-          25 years of engineering · 4,000+ dryers installed · Built in Chennai
-          and Kerala
+          25 years of engineering · 3,000+ dryers installed 
         </p>
       </div>
     </div>

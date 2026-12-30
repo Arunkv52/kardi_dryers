@@ -14,6 +14,7 @@ import {
 } from 'lucide-react'
 
 import Logo from '../assets/logo/logo.png'
+import TextLogo from '../assets/logo/text-logo.png'
 
 type MenuItem = {
   name: string
@@ -33,7 +34,7 @@ const menuItems: MenuItem[] = [
   {
     name: 'Products',
 
-    link: '/products',
+    link: '',
 
     submenu: [
       {
@@ -251,20 +252,24 @@ const Navbar = () => {
 
             <Link
               to='/'
-              className='shrink-0 md:flex flex justify-start items-center gap-3'
+              className='shrink-0 md:flex flex justify-start items-center gap-0'
               aria-label='Kardi Dryers home'
             >
               <img
                 src={Logo}
                 alt='Kardi Dryers'
                 className={`cursor-pointer transition-all duration-500 ${
-                  scrolled ? 'w-12' : 'w-16.25'
+                  scrolled ? 'w-12' : 'w-15'
                 }`}
               />
-              <span>
-                <p className='text-2xl'>Kardi Dryers</p>
-                <p className='text-sm text-white/50'>Since 2001</p>
-              </span>
+              <img
+                src={TextLogo}
+                alt='Kardi Dryers'
+                className={`cursor-pointer transition-all duration-500 ${
+                  scrolled ? 'w-23' : 'w-30'
+                }`}
+              />
+             
             </Link>
 
             {/* Desktop menu */}

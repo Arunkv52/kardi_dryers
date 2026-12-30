@@ -9,7 +9,7 @@ import driedCherry from '../../assets/products/coffee/crop-dried-cherry.webp'
 import greenPepper from '../../assets/products/coffee/crop-green-pepper.webp'
 import blackPepper from '../../assets/products/coffee/crop-black-pepper.webp'
 import KardiBackground from '../../components/KardiBackground'
-import CoffeImg from '../../assets/products/coffee-dryers.webp'
+import CoffeImg from '../../assets/products/white-parchment.jpg'
 import { useEffect } from 'react'
 import { Link } from 'react-router'
 
@@ -71,7 +71,7 @@ const coffeeDryer: Product = {
 
   crops: ['Coffee Parchment', 'Coffee Cherry', 'Green Pepper', 'Black Pepper'],
 
-  capacityRange: '500 Kg / Per batch to any capacity',
+  capacityRange: '500 kg / Per batch to any capacity',
 
   dryingTimeHrs: 24,
   sunDriedHrs: 168, // sun drying typically runs 5-7 days vs 24 hrs harvest-to-storage
@@ -278,7 +278,7 @@ export default function CofeeDryers ({
                       }
                       className='flex flex-col items-center text-center'
                     >
-                      <div className='h-1/2 w-1/2 overflow-hidden rounded-full border border-[#D8D2C2] bg-[#F4F1EA] shadow-[0_10px_30px_rgba(43,43,38,0.08)] sm:h-32 sm:w-32'>
+                      <div className='h-1/2 w-1/2 overflow-hidden rounded-full border border-[#D8D2C2] bg-[#F4F1EA] shadow-[0_10px_30px_rgba(43,43,38,0.08)] md:w-50 md:h-50'>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={form.image}
@@ -342,14 +342,14 @@ export default function CofeeDryers ({
               Want this dryer at your estate?
             </h2>
             <p className='mx-auto mt-4 max-w-xl text-black/60'>
-              Tell us your crop, volume and loca on. We'll recommend the right
+              Tell us your crop, volume and location. We'll recommend the right
               setup.
             </p>
             <Link
               to='/contact'
               className='mt-9 inline-block bg-[#145947] text-white px-8 py-4  tracking-wider  transition-colors duration-300  hover:text-white hover:bg-black'
             >
-              Get a Quote
+              Get Recommendations
             </Link>
           </motion.div>
         </section>

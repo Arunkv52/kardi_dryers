@@ -6,6 +6,8 @@ import { FaXTwitter } from 'react-icons/fa6'
 import Brochure from '../assets/brochure/Kardi Dryers - A4_final.pdf'
 import { FaWhatsapp } from 'react-icons/fa'
 import LeadQuoteForm from './LeadQuoteForm'
+import { FaLinkedinIn } from 'react-icons/fa'
+import { FaYoutube } from 'react-icons/fa'
 
 const Footer = () => {
   const FooterItem = [
@@ -17,11 +19,10 @@ const Footer = () => {
     },
     { name: 'Services', link: '/services' },
     { name: 'Download Brochure', link: Brochure },
-        { name: 'Contact us', link: '/contact' }
+    { name: 'Contact us', link: '/contact' }
   ]
 
   const ProductItem = [
-    
     { name: 'Cardamom Dryers', link: '/spices' },
     { name: 'Coffee Dryers', link: '/coffee-dryers' },
     {
@@ -85,15 +86,17 @@ const Footer = () => {
 
         <div className='footer-top md:grid grid md:grid-cols-4 grid-cols-1'>
           <div className='w-full flex flex-col justify-start'>
-            <img src={Logo} alt='Kardi brings 25 years of Indian farm experience' className='w-12.5 md:relative md:left-13' />
+            <img
+              src={Logo}
+              alt='Kardi brings 25 years of Indian farm experience'
+              className='w-12.5 md:relative md:left-13'
+            />
             <h1 className='text-white py-2 font-semibold'>
               Kardi Dryers Pvt. Ltd.
             </h1>
           </div>
           <div className=' w-full md:mt-0 mt-10'>
-            <h6 className='text-[#ffffff] font-bold  mb-5 '>
-              Quick Links
-            </h6>
+            <h6 className='text-[#ffffff] font-bold  mb-5 '>Quick Links</h6>
 
             {FooterItem.map(item => (
               <ul key={item.name} className='text-white text-base'>
@@ -119,9 +122,7 @@ const Footer = () => {
             ))}
           </div>
           <div className=' w-full md:mt-0 mt-10'>
-            <h6 className='text-[#ffffff] font-bold  mb-5 '>
-              Our Products
-            </h6>
+            <h6 className='text-[#ffffff] font-bold  mb-5 '>Our Products</h6>
             {ProductItem.map(item => (
               <>
                 <ul className='text-white text-base'>
@@ -164,6 +165,11 @@ const Footer = () => {
             <ul className='text-white text-base md:mt-5'>
               <li className='mb-2  text-white/80'>Call</li>
               <li className='mb-2  cursor-pointer  hover:text-[#ff5938] transition-all duration-300'>
+                <a href='tel:+919444925948' className='hover:underline'>
+                  +91 94449 25948
+                </a>
+              </li>
+              <li className='mb-2  cursor-pointer  hover:text-[#ff5938] transition-all duration-300'>
                 <a href='tel:+919791664050' className='hover:underline'>
                   +91 97916 64050
                 </a>
@@ -199,8 +205,11 @@ const Footer = () => {
         </div>
         <div className='footer-bottom mt-5 border-t border-white/20 pt-6 flex flex-col md:flex-row items-center justify-between'>
           <p className=' text-gray-300'>
-            © 2026 Kardi Dryers Pvt. Ltd. All rights reserved. Website by 
-            <a href='https://prismadverto.com/' className='hover:underline'> Prism Adverto</a>
+            © 2026 Kardi Dryers Pvt. Ltd. All rights reserved. Website by
+            <a href='https://prismadverto.com/' className='hover:underline'>
+              {' '}
+              Prism Adverto
+            </a>
           </p>
 
           <div className='bt-left md:mt-0 mt-5 md:mr-42 mr-0'>
@@ -219,7 +228,20 @@ const Footer = () => {
                   <FaXTwitter /> X{' '}
                 </a>
               </li>
-              
+              <li className='cursor-pointer hover:text-green-400 transition-all duration-300'>
+                <a href='https://www.linkedin.com/company/kardi-dryers-pvt-ltd/'>
+                  {' '}
+                  <FaLinkedinIn />
+                  Linkedin
+                </a>
+              </li>
+              <li className='cursor-pointer hover:text-green-400 transition-all duration-300'>
+                <a href='https://www.youtube.com/channel/UCohAOeBcT1slBhXNjwr1Yyg'>
+                  {' '}
+                  <FaYoutube />
+                  Youtube
+                </a>
+              </li>
             </ul>
           </div>
         </div>

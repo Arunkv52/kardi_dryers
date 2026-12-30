@@ -248,7 +248,7 @@ export default function SagoPearl ({
                 to='/contact'
                 className='mt-9 inline-block bg-[#145947] text-white px-8 py-4  tracking-wider  transition-colors duration-300  hover:text-white hover:bg-black'
               >
-                Get a Quote
+                 Get Recommendations
               </Link>
             </motion.div>
           </section>

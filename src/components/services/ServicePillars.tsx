@@ -7,11 +7,11 @@ const pillars = [
   },
   {
     title: 'Custom Design',
-    desc: ' capacity, airflow and heat source built around your crop, from 50 kg/hr trial units to 170 t/day industrial lines.'
+    desc: ' capacity, airflow and heat source built around your crop, from 50 kg/hr trial units to 170 Ton/day industrial lines.'
   },
   {
     title: 'Our Own Factories',
-    desc: 'Every dryer is built in Chennai or Kerala by the team that designed it.'
+    desc: 'Every dryer is built in Chennai by the team that designed it.'
   },
   {
     title: 'Installation',
@@ -23,7 +23,7 @@ const pillars = [
   },
   {
     title: 'Training and Community Drying Centres',
-    desc: 'Shared centres, such as the Kardi Cardamom Curing House in Kerala, give small farmers access to drying capacity they could not afford alone.'
+    desc: 'Kardi Cardamom Curing House in Kerala, give small farmers access to drying capacity they could not afford alone.'
   }
 ]
 
@@ -33,9 +33,7 @@ const ServicePillars = () => {
       <div className='mx-auto'>
         <div className='md:flex justify-between items-start gap-10 mb-16'>
           <div className='md:w-1/2'>
-            <p className='text-leaf text-xs tracking-[0.18em] font-medium mb-4'>
-              What We Do
-            </p>
+            
             <h2 className='text-4xl md:text-5xl  leading-tight font-serif'>
               Everything between harvest and dry crop
             </h2>

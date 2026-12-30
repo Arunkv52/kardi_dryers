@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import Navbar from '../../components/Navbar'
 import Footer from '../../components/Footer'
 import KardiBackground from '../../components/KardiBackground'
-import FlashImg from '../../assets/products/flash-dryers.webp'
+import FlashImg from '../../assets/products/sago-flash.png'
 import { useEffect } from 'react'
 import { Link } from 'react-router'
 
@@ -215,7 +215,7 @@ export default function FlashDryerPage ({
                 to='/contact'
                 className='mt-9 inline-block bg-[#145947] text-white px-8 py-4 tracking-wider  transition-colors duration-300  hover:text-white hover:bg-black'
               >
-                Get Recommandations
+                Get Recommendations
               </Link>
             </motion.div>
           </section>

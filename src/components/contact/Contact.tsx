@@ -7,6 +7,8 @@ const ADMIN =
   'SP79, 1st Floor, 1st Main Road, Ambattur Industrial Estate, Ambattur, Chennai – 600058, INDIA'
 const FACTORY =
   'No. 16, AUETAA Industrial Estate, Morai, Veerapuram, Chennai – 600055, INDIA'
+const PHONE_DISPLAY2 = '+91 94449 25948'
+const PHONE_TEL2 = '+919444925948'
 const PHONE_DISPLAY = '+91 97916 64050'
 const PHONE_TEL = '+91 97916 64050'
 const PHONE_DISPLAY1 = '+91 90940 13375'
@@ -133,7 +135,11 @@ export default function Contact () {
 
               {/* Contact methods */}
               <div className='flex flex-col gap-6 px-10 py-9'>
+               
                 <InfoRow icon={<PhoneIcon />} label='Call'>
+                <a href={`tel:${PHONE_TEL2}`} className='hover:underline'>
+                    {PHONE_DISPLAY2}
+                  </a>{' '} <br />
                   <a href={`tel:${PHONE_TEL}`} className='hover:underline'>
                     {PHONE_DISPLAY}
                   </a>{' '}

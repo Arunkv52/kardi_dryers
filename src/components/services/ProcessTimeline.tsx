@@ -4,7 +4,7 @@ const steps = [
   {
     title: 'Enquiry and Site Visit',
     desc: ` tell us your 
-crop and loca on. An engineer 
+crop and location. An engineer 
 usually visits before design begins.`
   },
   {
@@ -16,8 +16,7 @@ in writing.`
   },
   {
     title: 'Manufacturing',
-    desc: ` built in Chennai or 
-Kerala to the agreed specification.`
+    desc: ` built in Chennai to the agreed specification.`
   },
   {
     title: 'Installation',

@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import WorldLogo from '../../assets/Home/maps.webp'
+import WorldLogo from '../../assets/Home/maps.png'
 
 const WorldWide = () => {
   return (
@@ -47,26 +47,10 @@ const WorldWide = () => {
                 style={{ left: place.left, top: place.top }}
                 className='absolute -translate-x-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center'
               >
-                <span className='block h-4 w-4 rounded-full border-2 border-white bg-transparent shadow-md' />
               </a>
             ))}
           </div>
-          <div className='mt-3 flex flex-wrap gap-3'>
-            {['Chennai, India', 'Italy', 'Sri Lanka'].map(place => (
-              <a
-                key={place}
-                className='rounded-full border border-white/40 px-4 py-3 text-sm'
-                href={
-                  'https://www.google.com/maps/search/?api=1&query=' +
-                  encodeURIComponent(place)
-                }
-                target='_blank'
-                rel='noreferrer'
-              >
-                {place}
-              </a>
-            ))}
-          </div>
+          
         </div>
       </div>
     </>

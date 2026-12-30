@@ -36,14 +36,14 @@ const About = () => {
       <div className=''>
         <div className='md:flex justify-between items-center gap-0'>
           <div className='mb-10 max-w-xl md:mb-14'>
-            <p className='md:text-6xl text-[#e95435]'>
+            <h3 className='md:text-5xl text-[#e95435]'>
               Agro Dryers Since 2001
-            </p>
+            </h3>
             <h2
               id='about-stats-title'
-              className='tracking-tight text-2xl capitalize py-5'
+              className='text-2xl py-5'
             >
-              Kardi Dryers Offers custom built agro dryers. <br /> Our dryers protect harvest quality enhances out turn and eliminate drying losses.
+              Kardi Dryers offers custom built agro dryers. <br /> Our dryers protect harvest quality enhances out turn and eliminate drying losses.
             </h2>
             <Link  to='/about' className='inline-flex py-3 underline'>Our Story</Link>
           </div>
@@ -65,17 +65,17 @@ const About = () => {
                   delay: prefersReducedMotion ? 0 : index * 0.08,
                   ease: 'easeOut'
                 }}
-                className='group relative min-h-62.5 overflow-hidden rounded-3xl border border-[#e7e4df] bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#17392c]/10 sm:p-7'
+                className='group relative min-h-45 overflow-hidden rounded-3xl border border-[#e7e4df] bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#17392c]/10 sm:p-7'
               >
                 <div className='absolute inset-x-0 top-0 h-1 bg-[#ff5938] opacity-0 transition-opacity duration-300 group-hover:opacity-100' />
 
-                <div className='mb-8 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#fff0eb] text-[#e95435] transition duration-300 group-hover:bg-[#ff5938] group-hover:text-white'>
+                <div className='mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#fff0eb] text-[#e95435] transition duration-300 group-hover:bg-[#ff5938] group-hover:text-white'>
                   <Icon aria-hidden='true' size={22} strokeWidth={1.8} />
                 </div>
 
-                <p className='text-4xl font-semibold tracking-tight text-[#14231d] sm:text-5xl'>
+                <h6 className='text-4xl font-semibold tracking-tight text-[#14231d] sm:text-5xl'>
                   {stat.value}
-                </p>
+                </h6>
                 <h3 className='mt-4 text-base font-semibold leading-snug text-[#26352e]'>
                   {stat.title}
                 </h3>

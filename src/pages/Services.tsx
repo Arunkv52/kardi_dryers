@@ -64,6 +64,12 @@ const Services = () => {
             >
               info@kardidryers.com
             </a>
+             <a
+              href='tel:+919444925948'
+              className='border border-leaf text-leaf px-6 py-3 rounded-lg hover:bg-leaf hover:bg-[#1d5b33] hover:text-white transition-colors'
+            >
+              +91 94449 25948
+            </a>
             <a
               href='tel:+919791664050'
               className='border border-leaf text-leaf px-6 py-3 rounded-lg hover:bg-leaf hover:bg-[#1d5b33] hover:text-white transition-colors'

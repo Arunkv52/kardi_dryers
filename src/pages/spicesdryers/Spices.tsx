@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import Navbar from '../../components/Navbar'
 import Footer from '../../components/Footer'
 import KardiBackground from '../../components/KardiBackground'
-import ProdImage from '../../assets/products/spices-products.webp'
+import ProdImage from '../../assets/products/spices-img.png'
 import SpicesImg from '../../assets/products/cardomam.webp'
 import { useEffect } from 'react'
 import { Link } from 'react-router'
@@ -17,7 +17,7 @@ const crops = [
   'Chilli'
 ]
 
-const capacities = ['Starts from 50 Kg upto any capacity']
+const capacities = ['Starts from 50 kg upto any capacity']
 
 const fuelOptions = ['Diesel', 'LPG','Firewood', 'Biomass', ]
 
@@ -30,13 +30,13 @@ const highlights = [
   {
     title: 'Capacity options',
     description:
-      'Choose from the capacity options shown: Starts from 50 Kg upto any capacity'
+      'Choose from the capacity options shown: Starts from 50 kg upto any capacity'
   }
 ]
 
 const specifications = [
   { label: 'Crops', value: crops.join(', ') },
-  { label: 'Capacity options', value: `${capacities.join(', ')} kg` },
+  { label: 'Capacity options', value: `${capacities.join(', ')}` },
  
   {
     label: 'Operating requirement',
@@ -153,7 +153,7 @@ export default function ProductPage () {
         >
           <div className='mx-auto grid max-w-6xl grid-cols-1 divide-y divide-[#D8D2C2] px-6 sm:grid-cols-3 sm:divide-y-0 sm:divide-x lg:px-12'>
             <StatBlock value='07' label='Crops' />
-            <StatBlock value='50 Kg and above' label='Capacity Options' />
+            <StatBlock value='50 kg to any capacity' label='Capacity Options' />
             <StatBlock value='04' label='Fuel Options' />
           </div>
         </motion.section>
@@ -253,7 +253,7 @@ export default function ProductPage () {
               to='/contact'
               className='mt-9 inline-block bg-[#145947] text-white px-8 py-4  tracking-wider  transition-colors duration-300  hover:text-white hover:bg-black'
             >
-              Get a Quote
+              Get Recommendations
             </Link>
           </motion.div>
         </section>
