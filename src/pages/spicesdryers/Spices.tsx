@@ -25,7 +25,7 @@ const highlights = [
   {
     title: 'Multiple crops',
     description:
-      'Drying solutions for cardamom, pepper, cocoa, ginger, turmeric, clove, and Chilli'
+      'Drying solutions for cardamom, pepper, cocoa, ginger, turmeric, clove, and chilli'
   },
   {
     title: 'Capacity options',
