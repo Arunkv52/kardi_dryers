@@ -150,7 +150,7 @@ const coffeeDryer: Product = {
     { label: 'Combustion Air Blower', value: 'Yes, motorised' },
     { label: 'Fuel', value: 'Diesel or Biomass' },
     { label: 'Mixer / Racker', value: 'Available as an option per model' },
-    { label: 'Harvest-to-Storage Time', value: '24 hours' }
+    { label: 'Harvest-to-Storage Time', value: '24* hours' }
   ]
 }
 
@@ -258,8 +258,8 @@ export default function CofeeDryers ({
             <div className='mx-auto grid max-w-7xl text-white grid-cols-1 divide-y divide-[#D8D2C2] px-6 sm:grid-cols-2 sm:divide-y-0 sm:divide-x lg:px-12'>
               <StatBlock value={product.capacityRange} label='Capacity' />
               <StatBlock
-                value={`${product.dryingTimeHrs} hrs`}
-                label='Drying Time'
+                value={`${product.dryingTimeHrs}* hrs`}
+                label='* Drying time depends on input moisture and ambient conditions.'
               />
             </div>
           </motion.section>

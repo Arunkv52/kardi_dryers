@@ -225,7 +225,7 @@ export default function ProductPage ({
 
               <StatBlock
                 value={<>{product.dryingTimeHrs} Hrs</>}
-                label='* Drying time depends on input moisture and ambient conditions. *'
+                label='* Drying time depends on input moisture and ambient conditions.'
               />
             </div>
           </div>
