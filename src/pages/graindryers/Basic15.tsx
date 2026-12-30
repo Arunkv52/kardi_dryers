@@ -73,7 +73,7 @@ const basic15: Product = {
       desc: 'Fast, Efficient and even drying for better grain quality'
     },
     {
-      title: 'Fuel Efficient',
+      title: 'Dual Operative Mode',
       desc: 'Runs on tractor PTO drive / Electrical power.'
     },
 
@@ -182,15 +182,7 @@ export default function ProductPage ({
                   {product.tagline}
                 </p>
 
-                <div className='mt-10 flex flex-wrap items-center gap-4'>
-                  <a
-                    href='#enquire'
-                    className='bg-[#2B2B26] px-7 py-3.5  tracking-wider text-white transition-colors duration-300 hover:bg-[#A6824F]'
-                  >
-                    Get a Quote
-                  </a>
-                 
-                </div>
+                
               </motion.div>
             </div>
           </section>
@@ -208,7 +200,7 @@ export default function ProductPage ({
               <StatBlock
                 value={
                   <>
-                    {product.dryingTimeHrs} Hrs
+                    {product.dryingTimeHrs} hr
                   </>
                 }
                 label='* Drying time depends on input moisture and ambient conditions.'

@@ -735,7 +735,7 @@ export default function KardiWelcomeChatbot ({
         <aside
           role='region'
           aria-label='Welcome invitation'
-          className='fixed bottom-[max(5.5rem,calc(env(safe-area-inset-bottom)+4.5rem))] right-3 z-[12000] w-[calc(100vw-1.5rem)] max-w-[300px] rounded-2xl border border-[#dce6de] bg-white p-3 shadow-[0_8px_35px_rgba(3,30,20,0.18)] sm:right-6 sm:bottom-24'
+          className='fixed bottom-[max(5.5rem,calc(env(safe-area-inset-bottom)+4.5rem))] right-3 z-12000 w-[calc(100vw-1.5rem)] max-w-75 rounded-2xl border border-[#dce6de] bg-white p-3 shadow-[0_8px_35px_rgba(3,30,20,0.18)] sm:right-6 sm:bottom-24'
         >
           <div className='flex items-start gap-2'>
             <button
@@ -780,7 +780,7 @@ export default function KardiWelcomeChatbot ({
           role='dialog'
           aria-modal='false'
           aria-labelledby={chatId + '-heading'}
-          className='fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-3 z-[12000] flex h-[min(660px,calc(100dvh-2rem))] w-[calc(100vw-1.5rem)] max-w-[400px] flex-col overflow-hidden rounded-2xl border border-[#dbe7dd] bg-[#f6f8f5] shadow-[0_18px_70px_rgba(3,30,20,0.28)] sm:bottom-6 sm:right-6'
+          className='fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-3 z-12000 flex h-[min(660px,calc(100dvh-2rem))] w-[calc(100vw-1.5rem)] max-w-100 flex-col overflow-hidden rounded-2xl border border-[#dbe7dd] bg-[#f6f8f5] shadow-[0_18px_70px_rgba(3,30,20,0.28)] sm:bottom-6 sm:right-6'
         >
           <header className='shrink-0 bg-[#135846] px-4 pb-4 pt-4 text-white'>
             <div className='flex items-center gap-3'>
@@ -1082,8 +1082,8 @@ export default function KardiWelcomeChatbot ({
                       <p
                         className={
                           message.role === 'bot'
-                            ? 'rounded-xl rounded-tl-sm border border-[#e0e8e1] bg-white px-3 py-2.5 text-sm leading-relaxed whitespace-pre-line [overflow-wrap:anywhere]'
-                            : 'whitespace-pre-wrap [overflow-wrap:anywhere]'
+                            ? 'rounded-xl rounded-tl-sm border border-[#e0e8e1] bg-white px-3 py-2.5 text-sm leading-relaxed whitespace-pre-line wrap-anywhere'
+                            : 'whitespace-pre-wrap wrap-anywhere'
                         }
                       >
                         {message.text}
@@ -1155,7 +1155,7 @@ export default function KardiWelcomeChatbot ({
         className={
           open
             ? 'sr-only'
-            : 'fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-3 z-[12000] flex min-h-14 items-center gap-2.5 rounded-full border border-white/25 bg-[#135846] px-4 py-3 text-white shadow-[0_8px_32px_rgba(0,44,31,0.25)] transition hover:bg-[#0b4837] hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#135846] sm:right-6 sm:bottom-6'
+            : 'fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-3 z-12000 flex min-h-14 items-center gap-2.5 rounded-full border border-white/25 bg-[#135846] px-4 py-3 text-white shadow-[0_8px_32px_rgba(0,44,31,0.25)] transition hover:bg-[#0b4837] hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#135846] sm:right-6 sm:bottom-6'
         }
       >
         <MessageCircle size={23} aria-hidden='true' />

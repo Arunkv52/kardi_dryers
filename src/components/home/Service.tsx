@@ -2,7 +2,7 @@ import { Award, Settings, Flame, ShieldCheck } from 'lucide-react'
 const benefits = [
   {
     title: 'Proven Experience',
-    desc: '25 years and 4,000+ installations.',
+    desc: '25 years and 3,000+ installations.',
     icon: Award
   },
   {

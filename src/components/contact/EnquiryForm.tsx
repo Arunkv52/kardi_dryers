@@ -8,6 +8,7 @@ export type EnquiryFormValues = {
   email: string;
   mobile: string;
   product: string;
+  country: string;
   state: string;
   comments: string;
 };
@@ -21,6 +22,258 @@ const PRODUCTS = [
   "Chilli",
   "Groundnut",
   "Custom-built",
+];
+
+const COUNTRIES = [
+  "India",
+  "Afghanistan",
+  "Albania",
+  "Algeria",
+  "American Samoa",
+  "Andorra",
+  "Angola",
+  "Anguilla",
+  "Antarctica",
+  "Antigua and Barbuda",
+  "Argentina",
+  "Armenia",
+  "Aruba",
+  "Australia",
+  "Austria",
+  "Azerbaijan",
+  "Bahamas",
+  "Bahrain",
+  "Bangladesh",
+  "Barbados",
+  "Belarus",
+  "Belgium",
+  "Belize",
+  "Benin",
+  "Bermuda",
+  "Bhutan",
+  "Bolivia",
+  "Bonaire, Sint Eustatius and Saba",
+  "Bosnia and Herzegovina",
+  "Botswana",
+  "Bouvet Island",
+  "Brazil",
+  "British Indian Ocean Territory",
+  "Brunei Darussalam",
+  "Bulgaria",
+  "Burkina Faso",
+  "Burundi",
+  "Cabo Verde",
+  "Cambodia",
+  "Cameroon",
+  "Canada",
+  "Cayman Islands",
+  "Central African Republic",
+  "Chad",
+  "Chile",
+  "China",
+  "Christmas Island",
+  "Cocos (Keeling) Islands",
+  "Colombia",
+  "Comoros",
+  "Congo",
+  "Congo, The Democratic Republic of the",
+  "Cook Islands",
+  "Costa Rica",
+  "Croatia",
+  "Cuba",
+  "Curaçao",
+  "Cyprus",
+  "Czechia",
+  "Côte d'Ivoire",
+  "Denmark",
+  "Djibouti",
+  "Dominica",
+  "Dominican Republic",
+  "Ecuador",
+  "Egypt",
+  "El Salvador",
+  "Equatorial Guinea",
+  "Eritrea",
+  "Estonia",
+  "Eswatini",
+  "Ethiopia",
+  "Falkland Islands (Malvinas)",
+  "Faroe Islands",
+  "Fiji",
+  "Finland",
+  "France",
+  "French Guiana",
+  "French Polynesia",
+  "French Southern Territories",
+  "Gabon",
+  "Gambia",
+  "Georgia",
+  "Germany",
+  "Ghana",
+  "Gibraltar",
+  "Greece",
+  "Greenland",
+  "Grenada",
+  "Guadeloupe",
+  "Guam",
+  "Guatemala",
+  "Guernsey",
+  "Guinea",
+  "Guinea-Bissau",
+  "Guyana",
+  "Haiti",
+  "Heard Island and McDonald Islands",
+  "Holy See (Vatican City State)",
+  "Honduras",
+  "Hong Kong",
+  "Hungary",
+  "Iceland",
+  "Indonesia",
+  "Iran",
+  "Iraq",
+  "Ireland",
+  "Isle of Man",
+  "Israel",
+  "Italy",
+  "Jamaica",
+  "Japan",
+  "Jersey",
+  "Jordan",
+  "Kazakhstan",
+  "Kenya",
+  "Kiribati",
+  "Kuwait",
+  "Kyrgyzstan",
+  "Laos",
+  "Latvia",
+  "Lebanon",
+  "Lesotho",
+  "Liberia",
+  "Libya",
+  "Liechtenstein",
+  "Lithuania",
+  "Luxembourg",
+  "Macao",
+  "Madagascar",
+  "Malawi",
+  "Malaysia",
+  "Maldives",
+  "Mali",
+  "Malta",
+  "Marshall Islands",
+  "Martinique",
+  "Mauritania",
+  "Mauritius",
+  "Mayotte",
+  "Mexico",
+  "Micronesia, Federated States of",
+  "Moldova",
+  "Monaco",
+  "Mongolia",
+  "Montenegro",
+  "Montserrat",
+  "Morocco",
+  "Mozambique",
+  "Myanmar",
+  "Namibia",
+  "Nauru",
+  "Nepal",
+  "Netherlands",
+  "New Caledonia",
+  "New Zealand",
+  "Nicaragua",
+  "Niger",
+  "Nigeria",
+  "Niue",
+  "Norfolk Island",
+  "North Korea",
+  "North Macedonia",
+  "Northern Mariana Islands",
+  "Norway",
+  "Oman",
+  "Pakistan",
+  "Palau",
+  "Palestine, State of",
+  "Panama",
+  "Papua New Guinea",
+  "Paraguay",
+  "Peru",
+  "Philippines",
+  "Pitcairn",
+  "Poland",
+  "Portugal",
+  "Puerto Rico",
+  "Qatar",
+  "Romania",
+  "Russian Federation",
+  "Rwanda",
+  "Réunion",
+  "Saint Barthélemy",
+  "Saint Helena, Ascension and Tristan da Cunha",
+  "Saint Kitts and Nevis",
+  "Saint Lucia",
+  "Saint Martin (French part)",
+  "Saint Pierre and Miquelon",
+  "Saint Vincent and the Grenadines",
+  "Samoa",
+  "San Marino",
+  "Sao Tome and Principe",
+  "Saudi Arabia",
+  "Senegal",
+  "Serbia",
+  "Seychelles",
+  "Sierra Leone",
+  "Singapore",
+  "Sint Maarten (Dutch part)",
+  "Slovakia",
+  "Slovenia",
+  "Solomon Islands",
+  "Somalia",
+  "South Africa",
+  "South Georgia and the South Sandwich Islands",
+  "South Korea",
+  "South Sudan",
+  "Spain",
+  "Sri Lanka",
+  "Sudan",
+  "Suriname",
+  "Svalbard and Jan Mayen",
+  "Sweden",
+  "Switzerland",
+  "Syria",
+  "Taiwan",
+  "Tajikistan",
+  "Tanzania",
+  "Thailand",
+  "Timor-Leste",
+  "Togo",
+  "Tokelau",
+  "Tonga",
+  "Trinidad and Tobago",
+  "Tunisia",
+  "Turkmenistan",
+  "Turks and Caicos Islands",
+  "Tuvalu",
+  "Türkiye",
+  "Uganda",
+  "Ukraine",
+  "United Arab Emirates",
+  "United Kingdom",
+  "United States",
+  "United States Minor Outlying Islands",
+  "Uruguay",
+  "Uzbekistan",
+  "Vanuatu",
+  "Venezuela",
+  "Vietnam",
+  "Virgin Islands, British",
+  "Virgin Islands, U.S.",
+  "Wallis and Futuna",
+  "Western Sahara",
+  "Yemen",
+  "Zambia",
+  "Zimbabwe",
+  "Åland Islands"
 ];
 
 const STATES = [
@@ -73,10 +326,10 @@ const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 /* ---------- Shared Class Strings ---------- */
 
 const labelCls =
-  "mb-2 block text-[11px] tracking-[0.18em] text-[#b9ad8f]";
+  "mb-2 block text-base text-white";
 
 const fieldBase =
-  "w-full border border-[#d9d0bd]/80 px-4 text-[15px] text-[#0b2a21] outline-none transition " +
+  "w-full border border-[#d9d0bd]/80 px-4 text-base text-[#0b2a21] outline-none transition " +
   "placeholder:text-[#0b2a21]/35 focus:border-[#f1ead8] focus:ring-1 focus:ring-[#f1ead8]";
 
 const glassCls = "bg-[#d9d0bd]/45";
@@ -128,6 +381,9 @@ export default function EnquiryForm({ className = "" }: Props) {
     handleSubmit,
     watch,
     reset,
+    resetField,
+    getValues,
+    clearErrors,
     formState: { errors, isSubmitting },
   } = useForm<EnquiryFormValues>({
     mode: "onTouched",
@@ -136,12 +392,16 @@ export default function EnquiryForm({ className = "" }: Props) {
       email: "",
       mobile: "",
       product: "",
+      country: "",
       state: "",
       comments: "",
     },
   });
 
   /* ---------- Comments Character Counter ---------- */
+
+  const country = watch("country");
+  const isIndia = country === "India";
 
   const commentsLength = (watch("comments") ?? "").length;
 
@@ -169,7 +429,8 @@ export default function EnquiryForm({ className = "" }: Props) {
           from_email: values.email,
           mobile: values.mobile,
           product: values.product,
-          state: values.state,
+          country: values.country,
+          state: values.country === "India" ? values.state : "Not applicable",
           message: values.comments,
         },
         {
@@ -249,6 +510,64 @@ export default function EnquiryForm({ className = "" }: Props) {
           )}
         </div>
 
+        {/* Country */}
+        <div>
+          <label htmlFor="country" className={labelCls}>
+            Country <Required />
+          </label>
+          <div className="relative">
+            <select
+              id="country"
+              autoComplete="country-name"
+              aria-invalid={!!errors.country}
+              className={`${selectCls} bg-white`}
+              {...register("country", {
+                required: "Please select a country",
+                onChange: () => {
+                  resetField("state", { defaultValue: "" });
+                  clearErrors("mobile");
+                },
+              })}
+            >
+              <option value="">Select a country</option>
+              {COUNTRIES.map((name) => (
+                <option key={name} value={name}>{name}</option>
+              ))}
+            </select>
+            <Chevron className="text-[#0b2a21]/60" />
+          </div>
+          {errors.country && <p className={errorCls}>{errors.country.message}</p>}
+        </div>
+
+        {/* State — enabled only for India */}
+        <div>
+          <label htmlFor="state" className={labelCls}>
+            State {isIndia && <Required />}
+          </label>
+          <div className="relative">
+            <select
+              id="state"
+              aria-invalid={!!errors.state}
+              className={`${selectCls} bg-white disabled:cursor-not-allowed disabled:opacity-50`}
+              {...register("state", {
+                disabled: !isIndia,
+                validate: (value) =>
+                  getValues("country") !== "India" ||
+                  STATES.includes(value) || "Please select a state",
+              })}
+            >
+              <option value="">
+                {isIndia ? "Select a state" : country ? "Not applicable" : "Select country first"}
+              </option>
+              {isIndia && STATES.map((state) => (
+                <option key={state} value={state}>{state}</option>
+              ))}
+            </select>
+            <Chevron className="text-[#0b2a21]/50" />
+          </div>
+          {errors.state && <p className={errorCls}>{errors.state.message}</p>}
+        </div>
+
         {/* Mobile */}
         <div>
           <label htmlFor="mobile" className={labelCls}>
@@ -259,18 +578,22 @@ export default function EnquiryForm({ className = "" }: Props) {
           <input
             id="mobile"
             type="tel"
-            inputMode="numeric"
+            inputMode="tel"
             autoComplete="tel"
-            placeholder="98765 43210"
+            placeholder={isIndia ? "98765 43210" : "+ Country code and number"}
             aria-invalid={!!errors.mobile}
             className={inputCls}
             {...register("mobile", {
               required: "Please enter your mobile number",
               setValueAs: (value: string) =>
                 value.replace(/[\s-]/g, ""),
-              pattern: {
-                value: /^(\+91)?[6-9]\d{9}$/,
-                message: "Please enter a valid 10-digit mobile number",
+              validate: (value) => {
+                if (getValues("country") === "India") {
+                  return /^(\+91)?[6-9]\d{9}$/.test(value) ||
+                    "Please enter a valid Indian mobile number";
+                }
+                return /^\+[1-9]\d{6,14}$/.test(value) ||
+                  "Enter your international number with country code (e.g. +44)";
               },
             })}
           />
@@ -313,45 +636,12 @@ export default function EnquiryForm({ className = "" }: Props) {
           )}
         </div>
 
-        {/* State */}
-        <div>
-          <label htmlFor="state" className={labelCls}>
-            State
-            <Required />
-          </label>
-
-          <div className="relative">
-            <select
-              id="state"
-              aria-invalid={!!errors.state}
-              className={`${selectCls} ${glassCls}`}
-              {...register("state", {
-                required: "Please select a state",
-              })}
-            >
-              <option value="">Select a state</option>
-
-              {STATES.map((state) => (
-                <option key={state} value={state}>
-                  {state}
-                </option>
-              ))}
-            </select>
-
-            <Chevron className="text-[#0b2a21]/50" />
-          </div>
-
-          {errors.state && (
-            <p className={errorCls}>{errors.state.message}</p>
-          )}
-        </div>
-
         {/* Comments */}
         <div>
           <div className="mb-2 flex items-baseline justify-between">
             <label
               htmlFor="comments"
-              className="text-[11px] tracking-[0.18em] text-[#b9ad8f]"
+              className="text-base text-white"
             >
               Your message
             </label>

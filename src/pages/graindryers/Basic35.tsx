@@ -53,7 +53,7 @@ const basic35: Product = {
   capacityRange: ' 3 Ton Paddy',
   capacityRange1: '3.5 Ton Maize',
 
-  dryingTimeHrs: '3*',
+  dryingTimeHrs: '2 ~ 3*',
 
   sunDriedHrs: 18,
 
@@ -73,7 +73,7 @@ const basic35: Product = {
       desc: 'Fast, Efficient and even drying for better grain quality'
     },
     {
-      title: 'Fuel Efficient',
+      title: 'Dual Operative Mode',
       desc: 'Runs on tractor PTO drive / Electrical power.'
     },
 
@@ -200,14 +200,7 @@ export default function ProductPage ({
                   {product.tagline}
                 </p>
 
-                <div className='mt-10 flex flex-wrap items-center gap-4'>
-                  <a
-                    href='#enquire'
-                    className='bg-[#2B2B26] px-7 py-3.5 text-sm tracking-wider text-white transition-colors duration-300 hover:bg-[#A6824F]'
-                  >
-                    Get a Quote
-                  </a>
-                </div>
+                
               </motion.div>
             </div>
           </section>
@@ -223,7 +216,7 @@ export default function ProductPage ({
               <StatBlock value={product.capacityRange1} label='Capacity' />
 
               <StatBlock
-                value={<>{product.dryingTimeHrs} Hrs</>}
+                value={<>{product.dryingTimeHrs} hr</>}
                 label='* Drying time depends on input moisture and ambient conditions.'
               />
             </div>
@@ -285,7 +278,7 @@ export default function ProductPage ({
                 Want this dryer on your farm?
               </h2>
               <p className='mx-auto mt-4 max-w-xl text-black/60'>
-                Tell us your crop, volume and loca on. We'll recommend the right
+                Tell us your crop, volume and location. We'll recommend the right
                 setup.
               </p>
               <Link

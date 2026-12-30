@@ -1,258 +1,188 @@
-import { Link } from 'react-router'
 import Logo from '../assets/logo/logo.png'
-import { RiFacebookFill } from 'react-icons/ri'
 import { BsInstagram } from 'react-icons/bs'
 import { FaXTwitter } from 'react-icons/fa6'
-import Brochure from '../assets/brochure/Kardi Dryers - A4_final.pdf'
-import { FaWhatsapp } from 'react-icons/fa'
+import { FaWhatsapp, FaLinkedinIn, FaYoutube } from 'react-icons/fa'
+import { Phone, Mail } from 'lucide-react'
 import LeadQuoteForm from './LeadQuoteForm'
-import { FaLinkedinIn } from 'react-icons/fa'
-import { FaYoutube } from 'react-icons/fa'
+
+const phoneNumbers = ['+91 94449 25948', '+91 97916 64050', '+91 90940 13375']
+
+const emails = ['sales@kardidryers.com', 'info@kardidryers.com']
+
+const socialLinks = [
+  {
+    name: 'Instagram',
+    icon: BsInstagram,
+    link: 'https://www.instagram.com/kardipedrottidryers/'
+  },
+  {
+    name: 'X',
+    icon: FaXTwitter,
+    link: 'https://x.com/kdryers'
+  },
+  {
+    name: 'LinkedIn',
+    icon: FaLinkedinIn,
+    link: 'https://www.linkedin.com/company/kardi-dryers-pvt-ltd/'
+  },
+  {
+    name: 'YouTube',
+    icon: FaYoutube,
+    link: 'https://www.youtube.com/channel/UCohAOeBcT1slBhXNjwr1Yyg'
+  }
+]
 
 const Footer = () => {
-  const FooterItem = [
-    { name: 'Home', link: '/' },
-    { name: 'About', link: '/about' },
-    {
-      name: 'Products',
-      link: '/products'
-    },
-    { name: 'Services', link: '/services' },
-    { name: 'Download Brochure', link: Brochure },
-    { name: 'Contact us', link: '/contact' }
-  ]
-
-  const ProductItem = [
-    { name: 'Cardamom Dryers', link: '/spices' },
-    { name: 'Coffee Dryers', link: '/coffee-dryers' },
-    {
-      name: 'Paddy Dryers',
-      link: '/mobilepaddydryers'
-    },
-    { name: 'Sago and Starch Dryers', link: '/sagopearl' },
-    { name: 'Tray Dryers', link: '/traydryers' },
-    { name: 'Custom Drying Systems ', link: '/custombuilt' }
-  ]
-
   return (
     <>
-      <footer className=' md:px-10 px-5 md:py-2 py-20'>
-        <section className='px-0 py-10 '>
-          <div className='relative overflow-hidden rounded-[40px] bg-[#135846] px-10 md:px-15 py-10 flex flex-col md:flex-row items-center justify-between'>
+      <footer className='px-5 py-10 text-white md:px-10 md:py-5'>
+        {/* Enquiry Section */}
+        <section className='py-10'>
+          <div className='relative overflow-hidden rounded-[40px] bg-[#135846] px-6 py-10 md:px-15'>
             {/* Background Decorative Shapes */}
-            <div className='absolute inset-0 overflow-hidden'>
-              {/* Top Right Orange Shape */}
-              <div className='absolute top-0 right-10 w-16 h-40 bg-[#ff5938] rotate-90 rounded-xl'></div>
+            <div
+              className='pointer-events-none absolute inset-0 overflow-hidden'
+              aria-hidden='true'
+            >
+              <div className='absolute right-10 top-0 h-40 w-16 rotate-90 rounded-xl bg-[#ff5938]' />
 
-              {/* Large Diagonal Line */}
-              <div className='absolute bottom-30 right-62.5 w-20 h-150 bg-[#0a4a3a] rotate-45 rounded-xl'></div>
+              <div className='absolute bottom-30 right-62.5 h-150 w-20 rotate-45 rounded-xl bg-[#0a4a3a]' />
 
-              {/* Horizontal Line */}
-              <div className='absolute top-40 right-80 w-125 h-14 bg-[#0a4a3a] rounded-md'></div>
+              <div className='absolute right-80 top-40 h-14 w-125 rounded-md bg-[#0a4a3a]' />
 
-              {/* Vertical Line */}
-              <div className='absolute bottom-0 right-40 w-14 h-75 bg-[#0a4a3a] rounded-md'></div>
+              <div className='absolute bottom-0 right-40 h-75 w-14 rounded-md bg-[#0a4a3a]' />
 
-              {/* Small Top Line */}
-              <div className='absolute top-0 right-52 w-14 h-12.5 bg-[#0a4a3a] rounded-md'></div>
+              <div className='absolute right-52 top-0 h-12.5 w-14 rounded-md bg-[#0a4a3a]' />
 
-              {/* Right Cross Shape */}
-              <div className='absolute bottom-24 right-0 w-16 h-56 bg-[#0a4a3a] rotate-45 rounded-xl'></div>
+              <div className='absolute bottom-24 right-0 h-56 w-16 rotate-45 rounded-xl bg-[#0a4a3a]' />
             </div>
 
-            {/* Content */}
-            <div className='flex flex-col'>
-              <div className='relative z-10 max-w-3xl pb-5'>
-                <p className='text-white text-4xl md:text-4xl leading-tight font-light md:mt-0 mt-5'>
-                  Dry smarter.
-                  <span className='text-[#ff5938]'>
-                    <strong> Protect quality. </strong>
-                  </span>
-                  Grow with confidence.
-                </p>
-              </div>
+            {/* Enquiry Content */}
+            <div className='relative z-10'>
+              <p className='mb-6 max-w-3xl text-3xl font-light leading-tight text-white md:text-4xl'>
+                Dry smarter.
+                <span className='font-bold text-[#ff5938]'>
+                  {' '}
+                  Protect quality.{' '}
+                </span>
+                Grow with confidence.
+              </p>
 
-              {/* Button */}
-              <div className='relative z-10 w-full'>
-                <LeadQuoteForm
-                  compact
-                  title='Talk to an Engineer'
-                  action='Talk to an Engineer'
-                />
-              </div>
+              <LeadQuoteForm
+                compact
+                title='Talk to an Engineer'
+                action='Talk to an Engineer'
+              />
             </div>
           </div>
         </section>
 
-        <div className='footer-top md:grid grid md:grid-cols-4 grid-cols-1'>
-          <div className='w-full flex flex-col justify-start'>
+        {/* Footer Main Content */}
+        <div className='grid grid-cols-1 gap-8 py-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10'>
+          {/* Company Logo */}
+          <div className='flex flex-col items-start justify-center'>
             <img
               src={Logo}
-              alt='Kardi brings 25 years of Indian farm experience'
-              className='w-12.5 md:relative md:left-13'
+              alt='Kardi Dryers'
+              className='w-16 object-contain md:relative left-10'
             />
-            <h1 className='text-white py-2 font-semibold'>
+
+            <p className='mt-3 text-base font-semibold'>
               Kardi Dryers Pvt. Ltd.
-            </h1>
+            </p>
           </div>
-          <div className=' w-full md:mt-0 mt-10'>
-            <h6 className='text-[#ffffff] font-bold  mb-5 '>Quick Links</h6>
 
-            {FooterItem.map(item => (
-              <ul key={item.name} className='text-white text-base'>
-                <li className='mb-1'>
-                  {item.name === 'Download Brochure' ? (
-                    <a
-                      href={item.link}
-                      download='Kardi-Dryers-Brochure.pdf'
-                      className='cursor-pointer  transition-all duration-300 hover:text-[#ff5938]'
-                    >
-                      {item.name}
-                    </a>
-                  ) : (
-                    <Link
-                      to={item.link}
-                      className='cursor-pointer  transition-all duration-300 hover:text-[#ff5938]'
-                    >
-                      {item.name}
-                    </Link>
-                  )}
+          {/* Phone Numbers */}
+          <div>
+            <h3 className='mb-5 text-lg font-semibold'>Contact Us</h3>
+
+            <ul className='space-y-3'>
+              {phoneNumbers.map(phone => (
+                <li key={phone}>
+                  <a
+                    href={`tel:${phone.replace(/\s/g, '')}`}
+                    className='flex items-center gap-3 text-base transition-colors duration-300 hover:text-[#ff5938]'
+                  >
+                    <Phone size={16} className='shrink-0' aria-hidden='true' />
+
+                    {phone}
+                  </a>
                 </li>
-              </ul>
-            ))}
+              ))}
+            </ul>
           </div>
-          <div className=' w-full md:mt-0 mt-10'>
-            <h6 className='text-[#ffffff] font-bold  mb-5 '>Our Products</h6>
-            {ProductItem.map(item => (
-              <>
-                <ul className='text-white text-base'>
-                  <li key={item.name} className='mb-1'>
-                    <Link
-                      to={item.link}
-                      className='cursor-pointer  transition-all duration-300 hover:text-[#ff5938]'
-                    >
-                      {item.name}
-                    </Link>
-                  </li>
-                </ul>
-              </>
-            ))}
+
+          {/* Email Addresses */}
+          <div>
+            <h3 className='mb-5 text-lg font-semibold'>Email Us</h3>
+
+            <ul className='space-y-3'>
+              {emails.map(email => (
+                <li key={email}>
+                  <a
+                    href={`mailto:${email}`}
+                    className='flex items-center gap-3 break-all text-base transition-colors duration-300 hover:text-[#ff5938]'
+                  >
+                    <Mail size={16} className='shrink-0' aria-hidden='true' />
+
+                    {email}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
-          <div className=' w-full md:mt-0 mt-10'>
-            <h6 className='text-[#ffffff] font-bold  mb-5 '>Contact</h6>
-            <ul className='text-white text-base'>
-              <li className='mb-2  text-white/80'>Registered Office</li>
-              <li className='mb-2  cursor-pointer  hover:text-[#ff5938] transition-all duration-300'>
-                284, Avvai Shanmugam Salai, Gopalapuram, <br /> Chennai –
-                600086, INDIA
-              </li>
-            </ul>
-            <ul className='text-white text-base'>
-              <li className='mb-2  text-white/80'>Admin Office</li>
-              <li className='mb-2  cursor-pointer  hover:text-[#ff5938] transition-all duration-300'>
-                SP79, 1<sup>st</sup> Floor, 1<sup>st</sup> Main Road, Ambattur
-                Industrial Estate, Ambattur, Chennai – 600058, INDIA
-              </li>
-            </ul>
-            <ul className='text-white text-base'>
-              <li className='mb-2  text-white/80'>Factory</li>
-              <li className='mb-2  cursor-pointer  hover:text-[#ff5938] transition-all duration-300'>
-                No. 16, AUETAA Industrial Estate, Morai, Veerapuram, Chennai –
-                600055, INDIA
-              </li>
-            </ul>
 
-            <ul className='text-white text-base md:mt-5'>
-              <li className='mb-2  text-white/80'>Call</li>
-              <li className='mb-2  cursor-pointer  hover:text-[#ff5938] transition-all duration-300'>
-                <a href='tel:+919444925948' className='hover:underline'>
-                  +91 94449 25948
-                </a>
-              </li>
-              <li className='mb-2  cursor-pointer  hover:text-[#ff5938] transition-all duration-300'>
-                <a href='tel:+919791664050' className='hover:underline'>
-                  +91 97916 64050
-                </a>
-              </li>
+          {/* Social Media */}
+          <div>
+            <h3 className='mb-5 text-lg font-semibold'>Follow Us</h3>
 
-              <li className='mb-2  cursor-pointer  hover:text-[#ff5938] transition-all duration-300'>
-                <a href='tel:+919094013375' className='hover:underline'>
-                  +91 90940 13375
-                </a>
-              </li>
-            </ul>
-            <ul className='text-white text-base md:mt-5'>
-              <li className='mb-2  text-white/80'>Email</li>
-              <li className='mb-2  cursor-pointer  hover:text-[#ff5938] transition-all duration-300'>
-                <a href='mailto:sales@kardidryers.com'>sales@kardidryers.com</a>
-              </li>
-              <li className='mb-2  cursor-pointer  hover:text-[#ff5938] transition-all duration-300'>
-                <a href='mailto:info@kardidryers.com'>info@kardidryers.com</a>
-              </li>
-            </ul>
-
-            <ul className='text-white text-base md:mt-5'>
-              <li className='mb-2  cursor-pointer  hover:text-[#ff5938] transition-all duration-300'>
+            <div className='flex flex-wrap items-center gap-3'>
+              {socialLinks.map(({ name, icon: Icon, link }) => (
                 <a
-                  className='block py-2 hover:underline'
-                  href='https://www.kardidryers.com'
+                  key={name}
+                  href={link}
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  aria-label={name}
+                  title={name}
+                  className='flex h-11 w-11 items-center justify-center rounded-full border border-white/30 text-lg text-white transition-all duration-300 hover:border-[#ff5938] hover:bg-[#ff5938]'
                 >
-                  www.kardidryers.com
+                  <Icon aria-hidden='true' />
                 </a>
-              </li>
-            </ul>
+              ))}
+            </div>
           </div>
         </div>
-        <div className='footer-bottom mt-5 border-t border-white/20 pt-6 flex flex-col md:flex-row items-center justify-between'>
-          <p className=' text-gray-300'>
-            © 2026 Kardi Dryers Pvt. Ltd. All rights reserved. Website by
-            <a href='https://prismadverto.com/' className='hover:underline'>
-              {' '}
+
+        {/* Footer Bottom */}
+        <div className='mt-5 flex flex-col items-center justify-center gap-3 border-t border-white/20 py-6 text-center md:flex-row md:text-left'>
+          <p className='text-sm text-gray-300'>
+            © {new Date().getFullYear()} Kardi Dryers Pvt. Ltd. All rights
+            reserved. Website by{' '}
+            <a
+              href='https://prismadverto.com/'
+              target='_blank'
+              rel='noopener noreferrer'
+              className='font-medium transition-colors hover:text-[#ff5938]'
+            >
               Prism Adverto
             </a>
           </p>
 
-          <div className='bt-left md:mt-0 mt-5 md:mr-42 mr-0'>
-            <ul className='flex items-center md:gap-6 gap-4 text-white  font-medium'>
-              <li className='cursor-pointer hover:text-green-400 transition-all duration-300'>
-                <RiFacebookFill /> Facebook
-              </li>
-              <li className='cursor-pointer hover:text-green-400 transition-all duration-300'>
-                <a href='https://www.instagram.com/kardipedrottidryers/'>
-                  <BsInstagram /> Instagram
-                </a>
-              </li>
-              <li className='cursor-pointer hover:text-green-400 transition-all duration-300'>
-                <a href='https://x.com/kdryers'>
-                  {' '}
-                  <FaXTwitter /> X{' '}
-                </a>
-              </li>
-              <li className='cursor-pointer hover:text-green-400 transition-all duration-300'>
-                <a href='https://www.linkedin.com/company/kardi-dryers-pvt-ltd/'>
-                  {' '}
-                  <FaLinkedinIn />
-                  Linkedin
-                </a>
-              </li>
-              <li className='cursor-pointer hover:text-green-400 transition-all duration-300'>
-                <a href='https://www.youtube.com/channel/UCohAOeBcT1slBhXNjwr1Yyg'>
-                  {' '}
-                  <FaYoutube />
-                  Youtube
-                </a>
-              </li>
-            </ul>
-          </div>
+         
         </div>
       </footer>
-      <div className=''>
-        <a href='https://wa.me/919791664050'>
-          <div className='floating-icon bg-green-500 max-w-fit md:text-3xl text-4xl p-2 rounded-sm fixed bottom-10 left-5'>
-            <FaWhatsapp />
-          </div>
-        </a>
-      </div>
+
+      {/* Floating WhatsApp Button */}
+      <a
+        href='https://wa.me/919791664050'
+        target='_blank'
+        rel='noopener noreferrer'
+        aria-label='Chat with Kardi Dryers on WhatsApp'
+        className='fixed bottom-6 left-5 z-50 flex h-12 w-12 items-center justify-center rounded-md bg-[#25D366] text-3xl text-white shadow-lg transition-transform duration-300 hover:scale-110'
+      >
+        <FaWhatsapp aria-hidden='true' />
+      </a>
     </>
   )
 }

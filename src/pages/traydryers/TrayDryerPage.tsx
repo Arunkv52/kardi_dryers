@@ -40,7 +40,7 @@ const trayDryer: Product = {
       value: 'Tray dryer'
     },
     { label: 'Crops', value: 'Herbs, Leaves, Fruits & Vegetables' },
-    { label: 'Capacity', value: '50 kg / Per batch and above' }
+    { label: 'Capacity', value: '50 kg / batch and above' }
   ]
 }
 
@@ -148,12 +148,7 @@ export default function TrayDryerPage ({
                 )}
 
                 <div className='mt-10 flex flex-wrap items-center gap-4'>
-                  <a
-                    href='#enquire'
-                    className='bg-[#2B2B26] px-7 py-3.5 tracking-wider text-white transition-colors duration-300 hover:bg-[#A6824F]'
-                  >
-                    Get a Quote
-                  </a>
+                  
                   <a
                     href='#specifications'
                     className='border border-[#C9B98F] px-7 py-3.5 tracking-wider transition-colors duration-300 hover:border-[#A6824F]'

@@ -8,7 +8,7 @@ import {
 } from '../../components/ui/carousel'
 
 import Image1 from '../../assets/about/govt-logo/image-1.webp'
-import Image2 from '../../assets/about/govt-logo/image-2.png'
+import Image2 from '../../assets/about/govt-logo/image-2.webp'
 import Image3 from '../../assets/about/govt-logo/image-3.jpeg'
 import Image4 from '../../assets/about/govt-logo/image-4.png'
 import Image5 from '../../assets/about/govt-logo/image-12.png'
@@ -293,7 +293,7 @@ export default function VerticalTimeline () {
 
           <article className='space-y-3 border-t border-[#D8D2C2]/40 pt-10 md:pt-4'>
             <h3 className='text-2xl font-medium leading-snug'>
-              Our Associate
+              Our Association
             </h3>
 
             <Carousel
@@ -323,8 +323,8 @@ export default function VerticalTimeline () {
               border
               border-gray-100
               bg-white
-              p-4
-              sm:h-35
+              p-1
+              md:h-20
               lg:h-40
               cursor-pointer
             '

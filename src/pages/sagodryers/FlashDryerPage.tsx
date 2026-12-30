@@ -35,8 +35,8 @@ const flashDryer: Product = {
 
   specifications: [
     { label: 'Type', value: 'Flash' },
-    { label: 'Starch', value: 'Sago starch and Corn Starch' },
-    { label: 'Capacity', value: '500 kg / Per Hour and above' },
+    { label: 'Starch', value: 'Sago starch and Corn starch' },
+    { label: 'Capacity', value: '500 kg / hr and above' },
     { label: 'Moisture', value: 'Feed Moisture 45 % final moisture 11 %' },
     {
       label: 'Fuel',
@@ -152,12 +152,7 @@ export default function FlashDryerPage ({
                 )}
 
                 <div className='mt-10 flex flex-wrap items-center gap-4'>
-                  <a
-                    href='#enquire'
-                    className='bg-[#2B2B26] px-7 py-3.5 tracking-wider text-white transition-colors duration-300 hover:bg-[#A6824F]'
-                  >
-                    Get a Quote
-                  </a>
+                 
                   <a
                     href='#specifications'
                     className='border border-[#C9B98F] px-7 py-3.5 tracking-wider transition-colors duration-300 hover:border-[#A6824F]'

@@ -20,7 +20,7 @@ const companyStats = [
     icon: Globe
   },
   {
-    value: '25',
+    value: '25+',
     title: ' Years of Experience (Since 2001)',
     icon: CalendarDays
   }
@@ -45,7 +45,7 @@ const About = () => {
             >
               Kardi Dryers offers custom built agro dryers. <br /> Our dryers protect harvest quality enhances out turn and eliminate drying losses.
             </h2>
-            <Link  to='/about' className='inline-flex py-3 underline'>Our Story</Link>
+            <Link  to='/about' className='inline-flex py-3 underline text-lg'>Our Story</Link>
           </div>
           
         </div>
@@ -65,7 +65,7 @@ const About = () => {
                   delay: prefersReducedMotion ? 0 : index * 0.08,
                   ease: 'easeOut'
                 }}
-                className='group relative min-h-45 overflow-hidden rounded-3xl border border-[#e7e4df] bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#17392c]/10 sm:p-7'
+                className='group relative min-h-35 overflow-hidden rounded-2xl border border-[#e7e4df] bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#17392c]/10 md:p-4'
               >
                 <div className='absolute inset-x-0 top-0 h-1 bg-[#ff5938] opacity-0 transition-opacity duration-300 group-hover:opacity-100' />
 

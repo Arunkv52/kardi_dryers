@@ -259,14 +259,14 @@ const Navbar = () => {
                 src={Logo}
                 alt='Kardi Dryers'
                 className={`cursor-pointer transition-all duration-500 ${
-                  scrolled ? 'w-12' : 'w-15'
+                  scrolled ? 'w-15' : 'w-15'
                 }`}
               />
               <img
                 src={TextLogo}
                 alt='Kardi Dryers'
                 className={`cursor-pointer transition-all duration-500 ${
-                  scrolled ? 'w-23' : 'w-30'
+                  scrolled ? 'w-30' : 'w-30'
                 }`}
               />
              

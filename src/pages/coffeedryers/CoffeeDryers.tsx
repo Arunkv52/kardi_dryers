@@ -71,7 +71,7 @@ const coffeeDryer: Product = {
 
   crops: ['Coffee Parchment', 'Coffee Cherry', 'Green Pepper', 'Black Pepper'],
 
-  capacityRange: '500 kg / Per batch to any capacity',
+  capacityRange: '500 kg / batch to any capacity',
 
   dryingTimeHrs: 24,
   sunDriedHrs: 168, // sun drying typically runs 5-7 days vs 24 hrs harvest-to-storage
@@ -258,7 +258,7 @@ export default function CofeeDryers ({
             <div className='mx-auto grid max-w-7xl text-white grid-cols-1 divide-y divide-[#D8D2C2] px-6 sm:grid-cols-2 sm:divide-y-0 sm:divide-x lg:px-12'>
               <StatBlock value={product.capacityRange} label='Capacity' />
               <StatBlock
-                value={`${product.dryingTimeHrs}* hrs`}
+                value={`${product.dryingTimeHrs}* hr`}
                 label='* Drying time depends on input moisture and ambient conditions.'
               />
             </div>

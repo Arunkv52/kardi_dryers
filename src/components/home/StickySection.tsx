@@ -4,9 +4,9 @@ import { ArrowUpRight } from 'lucide-react'
 
 import Image1 from '../../assets/Home/grain.jpg'
 import Image2 from '../../assets/Home/spice-img.webp'
-import Image3 from '../../assets/Home/coffee.jpg'
+import Image3 from '../../assets/Home/coffee-new.png'
 import Image4 from '../../assets/Home/sago.jpg'
-import Image5 from '../../assets/Home/starch.jpg'
+import Image5 from '../../assets/Home/starch-new.png'
 
 const STICK_TOP = 100
 const STEP = 16
@@ -41,8 +41,8 @@ const stickcards: DryerCard[] = [
       'Pulses',
       'Oilseeds'
     ],
-    capacity: '1–70 T / Per Batch',
-    form: 'Mobile - Standalone',
+    capacity: '1–70 T / Batch',
+    form: 'Mobile / Standalone',
     description: `Even, efficient drying for paddy, maize, millets,
     pulses and oilseeds. Prevents mould and storage losses,
     helping to realise better value for the produce.`
@@ -61,7 +61,7 @@ const stickcards: DryerCard[] = [
       'Clove',
       'Chilli'
     ],
-    capacity: 'Starts from 50 kg upwards',
+    capacity: 'From 50 kg to any capacity',
     description: `Gentle, low-temperature drying that helps
     preserve the natural colour, aroma and essential oils
     of spices.`
@@ -72,7 +72,7 @@ const stickcards: DryerCard[] = [
     link: '/coffee-dryers',
     tint: '#ffffff',
     crops: ['Cherry', 'Parchment'],
-    capacity: '500 kg / Per Batch and above',
+    capacity: 'From 500 kg / batch to any capacity',
     description: `Controlled airflow and temperature ensure
     uniform drying of coffee cherry and parchment to the
     required moisture level, helping preserve flavour,
@@ -84,7 +84,7 @@ const stickcards: DryerCard[] = [
     link: '/sagopearl',
     tint: '#ffffff',
     crops: ['Sago Starch', 'Sago Pearls'],
-    capacity: '500 kg / Per Hour and above',
+    capacity: 'From 500 kg / hr to any capacity',
     description: `Hygienic, continuous drying for sago starch
     and sago pearls. Drying to the optimum moisture level
     helps achieve a better spongy texture and longer
@@ -96,7 +96,7 @@ const stickcards: DryerCard[] = [
     link: '/sagoflash',
     tint: '#ffffff',
     starch: ['Sago Starch', 'Corn Starch', 'Etc.,'],
-    capacity: '500 kg / Per Hour and above',
+    capacity: 'From 500 kg / hr to any capacity',
     description: ``
   }
 ]

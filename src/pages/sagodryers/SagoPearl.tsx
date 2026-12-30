@@ -147,7 +147,11 @@ export default function SagoPearl ({
     <>
       <KardiBackground>
         <div className=''>
-          <img src={SagoImg} alt='Kardi Dryers' className='w-full h-112.5 object-cover' />
+          <img
+            src={SagoImg}
+            alt='Kardi Dryers'
+            className='w-full h-112.5 object-cover'
+          />
         </div>
         <Navbar />
 
@@ -174,7 +178,6 @@ export default function SagoPearl ({
                     className='h-auto w-full object-cover'
                   />
                 </div>
-             
               </motion.div>
 
               <motion.div
@@ -182,28 +185,24 @@ export default function SagoPearl ({
                 transition={{ ...fadeUp.transition, delay: 0.1 } as any}
                 className='flex flex-col justify-center lg:col-span-7'
               >
-                <p className='mb-5 md:text-6xl '>
-                  {product.category}
-                </p>
-                
+                <p className='mb-2 md:text-6xl '>{product.category}</p>
+
                 <p className='mt-6 max-w-xl text-lg leading-relaxed'>
                   {product.tagline}
                 </p>
 
-                <div className='mt-10 flex flex-wrap items-center gap-4'>
-                  <a
-                    href='#enquire'
-                    className='bg-[#2B2B26] px-7 py-3.5  tracking-wider text-white transition-colors duration-300 hover:bg-[#A6824F]'
-                  >
-                    Get a Quote
-                  </a>
-                 
+                <div className='mt-0 flex flex-col flex-wrap items-start gap-2'>
+                  <p>
+                    Hygienic, continuous drying for sago starch and sago pearls.
+                    Drying to the optimum moisture level helps achieve a better
+                    spongy texture and longer shelf life.
+                  </p>
+                  <p><span className='font-bold'>Crops:</span> Sago Starch, Sago Pearls</p>
+                  <p><span className='font-bold'>Capacity:</span> From 500 kg / Hour to any capacity</p>
                 </div>
               </motion.div>
             </div>
           </section>
-
-          
 
           {/* Specifications */}
           {/* <section id='specifications' className='px-6 py-24 lg:px-12'>
@@ -234,21 +233,18 @@ export default function SagoPearl ({
               {...(fadeUp as any)}
               className='mx-auto max-w-6xl text-center'
             >
-              <h2
-                className='text-3xl md:text-4xl'
-              >
+              <h2 className='text-3xl md:text-4xl'>
                 Ready to bring this to your facility?
               </h2>
               <p className='mx-auto mt-4 max-w-xl text-black/80'>
                 Tell us your crop, your volume, and your location — we'll
-                recommend the right configuration of the{' '}
-                {product.name.toLowerCase()}.
+                recommend the right configuration.
               </p>
               <Link
                 to='/contact'
                 className='mt-9 inline-block bg-[#145947] text-white px-8 py-4  tracking-wider  transition-colors duration-300  hover:text-white hover:bg-black'
               >
-                 Get Recommendations
+                Get Recommendations
               </Link>
             </motion.div>
           </section>
@@ -258,5 +254,3 @@ export default function SagoPearl ({
     </>
   )
 }
-
-
