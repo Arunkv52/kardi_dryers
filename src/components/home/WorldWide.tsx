@@ -7,13 +7,13 @@ const WorldWide = () => {
       <div className='md:flex justify-between items-center gap-10 md:px-10 px-5 md:py-10 py-10'>
         <div className='md:w-[40%] w-full'>
           <h2 className='text-white md:text-5xl text-5xl'>
-            Our Product
-            <span className='text-white/50'> Reach</span>
+            Global Reach. 
+            <span className='text-white/50'> Trusted Worldwide.</span>
           </h2>
           <p className='text-base mt-2 text-white'>
-            Dryers installed worldwide including India, Sri Lanka, Indonesia, Tanzania and Uganda with
-            installations across Africa, the Far East and the Middle East.
+           Kardi Dryers has established its presence across India, Sri Lanka, Indonesia, Tanzania and Uganda, delivering reliable agricultural drying solutions to international customers.
           </p>
+          <p>Our commitment goes beyond installations, with dedicated overseas service support, technical assistance and lasting customer relationships.</p>
           <div className='md:mt-5 mt-10'>
             <Link
               to='/about'
