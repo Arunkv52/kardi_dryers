@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import WorldLogo from '../../assets/Home/maps.png'
+import WorldLogo from '../../assets/Home/maps-final.png'
 
 const WorldWide = () => {
   return (
@@ -7,10 +7,11 @@ const WorldWide = () => {
       <div className='md:flex justify-between items-center gap-10 md:px-10 px-5 md:py-10 py-10'>
         <div className='md:w-[40%] w-full'>
           <h2 className='text-white md:text-5xl text-5xl'>
-            Global <span className='text-white/50'>reach</span>
+            Our Product
+            <span className='text-white/50'> Reach</span>
           </h2>
           <p className='text-base mt-2 text-white'>
-            Dryers installed worldwide, including India and Sri Lanka, with
+            Dryers installed worldwide including India, Sri Lanka, Indonesia, Tanzania and Uganda with
             installations across Africa, the Far East and the Middle East.
           </p>
           <div className='md:mt-5 mt-10'>
