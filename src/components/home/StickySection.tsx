@@ -6,7 +6,7 @@ import Image1 from '../../assets/Home/grain.jpg'
 import Image2 from '../../assets/Home/spice-img.webp'
 import Image3 from '../../assets/Home/coffee-new.png'
 import Image4 from '../../assets/Home/sago.jpg'
-import Image5 from '../../assets/Home/starch-new.png'
+import Image5 from '../../assets/Home/cassava-and-corn-flaour.webp'
 
 const STICK_TOP = 100
 const STEP = 16
