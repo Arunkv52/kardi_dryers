@@ -31,7 +31,7 @@ const About = () => {
 
   return (
     <section
-      className=' px-5 py-16 sm:px-8 md:py-24 md:px-10'
+      className=' px-5 py-16 sm:px-8 md:py-18 md:px-10'
     >
       <div className=''>
         <div className='md:flex justify-between items-center gap-0'>
